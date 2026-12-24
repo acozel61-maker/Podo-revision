@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodoRévision — UE 1.3 (Planches Réelles)</title>
+  <title>PodoRévision Strasbourg — Complet (UE 1.3, 3.1, 4.5)</title>
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f4f6f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
-      --rev: #0284c7;
-      --rev-soft: #e0f2fe;
-      --tap: #0f766e;
-      --tap-soft: #ccfbf1;
-      --quiz: #6d28d9;
-      --quiz-soft: #ede9fe;
+      --ue13: #0284c7;
+      --ue13-bg: #e0f2fe;
+      --ue31: #6d28d9;
+      --ue31-bg: #ede9fe;
+      --ue45: #0f766e;
+      --ue45-bg: #ccfbf1;
       --ok: #15803d;
       --err: #b91c1c;
     }
@@ -52,583 +52,383 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .tab-rev.active { background: var(--rev); color: #fff; border-color: var(--rev); font-weight: 600; }
-    .tab-tap.active { background: var(--tap); color: #fff; border-color: var(--tap); font-weight: 600; }
-    .tab-quiz.active { background: var(--quiz); color: #fff; border-color: var(--quiz); font-weight: 600; }
-    .bone-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 600; }
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px;
-      display: grid;
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .banner {
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-    }
-    .banner-rev { background: var(--rev-soft); color: #0c4a6e; border-color: #7dd3fc; }
-    .banner-tap { background: var(--tap-soft); color: #115e59; border-color: #5eead4; }
-    .banner-quiz { background: var(--quiz-soft); color: #4c1d95; border-color: #c4b5fd; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 14px;
-    }
+    .nav-13.active { background: var(--ue13); color: #fff; border-color: var(--ue13); font-weight: 600; }
+    .nav-31.active { background: var(--ue31); color: #fff; border-color: var(--ue31); font-weight: 600; }
+    .nav-45.active { background: var(--ue45); color: #fff; border-color: var(--ue45); font-weight: 600; }
+    .sub-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 600; }
+    main { max-width: 1140px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .banner { border-radius: 10px; padding: 10px 14px; font-weight: 600; border: 1px solid var(--border); }
+    .b-13 { background: var(--ue13-bg); color: #0c4a6e; border-color: #7dd3fc; }
+    .b-31 { background: var(--ue31-bg); color: #4c1d95; border-color: #c4b5fd; }
+    .b-45 { background: var(--ue45-bg); color: #115e59; border-color: #5eead4; }
+    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
     @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
-    .stage {
-      position: relative;
-      width: 100%;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      min-height: 260px;
-    }
-    .stage img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .missing-img {
-      padding: 28px 18px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .stage { position: relative; width: 100%; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-height: 240px; }
+    .stage img { width: 100%; height: auto; display: block; }
+    .missing { padding: 26px 16px; text-align: center; color: var(--muted); }
     .pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--rev);
-      color: #fff;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      user-select: none;
+      position: absolute; transform: translate(-50%, -50%);
+      width: 30px; height: 30px; border-radius: 999px;
+      background: var(--ue13); color: #fff; border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
     .pin.active { background: #0f172a; transform: translate(-50%, -50%) scale(1.12); }
     .pin.ok { background: var(--ok); }
     .pin.err { background: var(--err); }
-    .pin.placed { background: var(--tap); }
+    .pin.placed { background: var(--ue45); }
 
     .list { display: grid; gap: 8px; }
-    .item {
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .item.active { border-color: var(--rev); background: var(--rev-soft); font-weight: 600; }
-    .chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      cursor: pointer;
-      font-size: 0.86rem;
-    }
-    .chip.selected { border-color: var(--tap); outline: 2px solid var(--tap); background: var(--tap-soft); }
+    .item { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; cursor: pointer; }
+    .item.active { border-color: var(--ue13); background: var(--ue13-bg); font-weight: 600; }
+    .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; font-size: 0.85rem; }
+    .chip.selected { border-color: var(--ue45); outline: 2px solid var(--ue45); background: var(--ue45-bg); }
     .chip.used { opacity: 0.4; }
-    .q-opt {
-      width: 100%;
-      text-align: left;
-      margin-top: 8px;
-      padding: 11px 12px;
-      border-radius: 10px;
-    }
-    .q-opt.ok { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 600; }
-    .q-opt.err { background: #fee2e2; border-color: var(--err); color: var(--err); font-weight: 600; }
+    .opt { width: 100%; text-align: left; margin-top: 8px; padding: 11px 12px; border-radius: 10px; }
+    .opt.ok { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .opt.err { background: #fee2e2; border-color: var(--err); color: var(--err); font-weight: 600; }
+    .fiche { border-left: 4px solid var(--ue45); padding: 10px 12px; background: #f8fafc; border-radius: 8px; }
     .muted { color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>PodoRévision — UE 1.3</h1>
+    <h1>PodoRévision — Complet</h1>
     <div class="row">
-      <button id="tab-rev" class="tab-rev active" onclick="setMode('rev')">1. Révision</button>
-      <button id="tab-tap" class="tab-tap" onclick="setMode('tap')">2. Placement</button>
-      <button id="tab-quiz" class="tab-quiz" onclick="setMode('quiz')">3. Quiz renouvelé</button>
+      <button id="nav-13" class="nav-13 active" onclick="setUE('13')">UE 1.3 Anatomie</button>
+      <button id="nav-31" class="nav-31" onclick="setUE('31')">UE 3.1 Quiz & Pièges</button>
+      <button id="nav-45" class="nav-45" onclick="setUE('45')">UE 4.5 Fiches & Exos</button>
     </div>
   </header>
 
   <main>
-    <div class="card">
-      <div class="row" id="bone-bar"></div>
-    </div>
-
-    <div id="banner" class="banner banner-rev">
-      MODE RÉVISION — Touche une pastille numérotée sur ta feuille pour afficher son nom.
-    </div>
-
-    <section id="view-board" class="grid">
+    <!-- UE 1.3 -->
+    <section id="ue-13" style="display:grid; gap:14px;">
+      <div class="banner b-13">UE 1.3 — Planches réelles, fiches de révision, placement & quiz renouvelé</div>
       <div class="card">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <div>
-            <strong id="board-title">Os coxal — Face externe</strong>
-            <div class="muted" id="board-rule"></div>
-          </div>
-          <div class="row">
-            <button id="btn-calib" onclick="toggleCalib()">Régler les points</button>
-            <button onclick="resetPinsForBone()">Réinitialiser</button>
-          </div>
+        <div class="row" id="bone-bar"></div>
+        <div style="height:8px"></div>
+        <div class="row">
+          <button id="m-rev" class="sub-btn active" onclick="setM13('rev')">Révision & Fiche</button>
+          <button id="m-tap" class="sub-btn" onclick="setM13('tap')">Placement</button>
+          <button id="m-quiz" class="sub-btn" onclick="setM13('quiz')">Quiz renouvelé</button>
         </div>
-        <div class="stage" id="stage" onclick="stageClick(event)">
-          <img id="bone-img" alt="Planche anatomique" />
-          <div id="img-fallback" class="missing-img" style="display:none"></div>
-          <div id="pins-layer"></div>
-        </div>
-        <p id="calib-hint" class="muted" style="display:none; margin:8px 0 0;">
-          Mode réglage actif : sélectionne un repère à droite, puis clique exactement dessus sur la photo.
-        </p>
       </div>
 
-      <div class="card">
-        <h3 style="margin-top:0;" id="side-title">Repères numérotés</h3>
-        <div id="side-rev" class="list"></div>
-
-        <div id="side-tap" style="display:none;">
-          <p class="muted" style="margin-top:0;">1. Touche un nom ci-dessous. 2. Touche la pastille correspondante sur la photo.</p>
-          <div class="row" id="tap-bank"></div>
-          <div class="row" style="margin-top:12px;">
-            <button onclick="checkTap()">Corriger</button>
-            <button onclick="clearTap()">Effacer</button>
-            <span id="tap-score" class="muted"></span>
+      <div id="board-13" class="grid">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <div>
+              <strong id="b-title"></strong>
+              <div class="muted" id="b-rule"></div>
+            </div>
+            <div class="row">
+              <button id="btn-calib" onclick="toggleCalib()">Régler les points</button>
+              <button onclick="resetPins()">Reset points</button>
+            </div>
           </div>
+          <div class="stage" id="stage" onclick="stageClick(event)">
+            <img id="b-img" alt="Planche" />
+            <div id="b-missing" class="missing" style="display:none"></div>
+            <div id="pins"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="side-h" style="margin-top:0;">Repères & Fiche</h3>
+          <div id="side-rev" class="list"></div>
+          <div class="fiche" id="fiche-13" style="margin-top:12px;"></div>
+          <div id="side-tap" style="display:none;">
+            <p class="muted" style="margin-top:0;">1. Touche un nom. 2. Touche la pastille sur la photo.</p>
+            <div class="row" id="tap-bank"></div>
+            <div class="row" style="margin-top:12px;">
+              <button onclick="checkTap()">Corriger</button>
+              <button onclick="clearTap()">Effacer</button>
+              <span id="tap-score" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-13" class="card" style="display:none;">
+        <div class="row" style="justify-content:space-between;">
+          <div class="muted" id="q13-meta"></div>
+          <div class="row">
+            <button onclick="startQ13()">Nouvelle série</button>
+            <button onclick="resetSeen('13')">Reset historique</button>
+          </div>
+        </div>
+        <h2 id="q13-q"></h2>
+        <div id="q13-opts"></div>
+        <div class="row" style="margin-top:12px; justify-content:space-between;">
+          <div id="q13-fb" class="muted"></div>
+          <button id="q13-next" onclick="nextQ13()" disabled>Suivante</button>
         </div>
       </div>
     </section>
 
-    <section id="view-quiz" class="card" style="display:none;">
-      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <div class="muted" id="quiz-meta"></div>
-        <div class="row">
-          <button onclick="startQuiz()">Nouvelle série</button>
-          <button onclick="resetHistory()">Reset historique</button>
+    <!-- UE 3.1 -->
+    <section id="ue-31" style="display:none; gap:14px;">
+      <div class="banner b-31">UE 3.1 — Modèles & fondements (Quiz renouvelé + corrections)</div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div class="muted" id="q31-meta"></div>
+          <div class="row">
+            <button onclick="startQ31()">Nouvelle série</button>
+            <button onclick="resetSeen('31')">Reset historique</button>
+          </div>
+        </div>
+        <h2 id="q31-q"></h2>
+        <div id="q31-opts"></div>
+        <div class="row" style="margin-top:12px; justify-content:space-between;">
+          <div id="q31-fb" class="muted"></div>
+          <button id="q31-next" onclick="nextQ31()" disabled>Suivante</button>
         </div>
       </div>
-      <h2 id="quiz-q" style="margin:6px 0 10px;"></h2>
-      <div id="quiz-opts"></div>
-      <div class="row" style="margin-top:14px; justify-content:space-between;">
-        <div id="quiz-fb" class="muted"></div>
-        <button id="quiz-next" onclick="nextQ()" disabled>Question suivante</button>
+      <div class="card">
+        <h3 style="margin-top:0;">5 pièges à corriger en priorité</h3>
+        <div class="list" id="err-31"></div>
+      </div>
+    </section>
+
+    <!-- UE 4.5 -->
+    <section id="ue-45" style="display:none; gap:14px;">
+      <div class="banner b-45">UE 4.5 — Fiches de révision & exercices rapides</div>
+      <div class="card">
+        <h3 style="margin-top:0;">Fiches clés</h3>
+        <div class="list" id="fiches-45"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Exercice rapide (Vrai / Faux ou choix)</h3>
+        <div id="exo-45"></div>
       </div>
     </section>
   </main>
 
   <script>
     const BOARDS = {
-      coxal_ext: {
-        label: "Coxal ext.",
-        title: "Os coxal — Face externe",
-        rule: "Repères osseux + muscles / ligaments",
-        img: "IMG_1270.jpeg",
-        items: [
-          { id: 1, name: "Crête iliaque", x: 48, y: 12 },
-          { id: 2, name: "EIAS", x: 76, y: 27 },
-          { id: 3, name: "EIAI", x: 74, y: 39 },
-          { id: 4, name: "Acétabulum (droit fémoral réfléchi)", x: 52, y: 54 },
-          { id: 5, name: "Tubérosité ischiatique", x: 38, y: 80 }
-        ]
-      },
-      coxal_int: {
-        label: "Coxal int.",
-        title: "Os coxal — Face interne",
-        rule: "Repères osseux + muscles / ligaments",
-        img: "IMG_1271.jpeg",
-        items: [
-          { id: 1, name: "Fosse iliaque (muscle iliaque)", x: 44, y: 26 },
-          { id: 2, name: "Surface auriculaire", x: 72, y: 36 },
-          { id: 3, name: "Ligne arquée", x: 52, y: 52 },
-          { id: 4, name: "Foramen obturé / membrane obturatrice", x: 40, y: 74 }
-        ]
-      },
-      tibia_ant: {
-        label: "Tibia face",
-        title: "Tibia droit — Vue de face",
-        rule: "Muscles, tendons et ligaments",
-        img: "IMG_1272.jpeg",
-        items: [
-          { id: 1, name: "Tubérosité tibiale (tendon patellaire)", x: 50, y: 24 },
-          { id: 2, name: "Patte d'oie (médial)", x: 34, y: 30 },
-          { id: 3, name: "Tibial antérieur", x: 60, y: 54 },
-          { id: 4, name: "Malléole médiale", x: 36, y: 88 }
-        ]
-      },
-      tibia_post: {
-        label: "Tibia post.",
-        title: "Tibia — Face postérieure",
-        rule: "Muscles, tendons et ligaments",
-        img: "IMG_1273.jpeg",
-        items: [
-          { id: 1, name: "Ligne du soléaire", x: 50, y: 30 },
-          { id: 2, name: "Tibial postérieur", x: 52, y: 52 },
-          { id: 3, name: "Long fléchisseur des orteils (LFO)", x: 42, y: 66 },
-          { id: 4, name: "Long fléchisseur de l'hallux (LFH)", x: 62, y: 68 }
-        ]
-      },
-      femur_med: {
-        label: "Fémur méd.",
-        title: "Fémur — Face médiale",
-        rule: "Muscles, tendons et ligaments",
-        img: "IMG_1274.jpeg",
-        items: [
-          { id: 1, name: "Tête fémorale / ligament de la tête", x: 35, y: 22 },
-          { id: 2, name: "Vaste médial", x: 52, y: 54 },
-          { id: 3, name: "Tubercule des adducteurs", x: 46, y: 82 }
-        ]
-      },
-      femur_lat: {
-        label: "Fémur lat.",
-        title: "Fémur — Face latérale",
-        rule: "Muscles, tendons et ligaments",
-        img: "IMG_1275.jpeg",
-        items: [
-          { id: 1, name: "Grand trochanter (fessiers & piriforme)", x: 42, y: 24 },
-          { id: 2, name: "Vaste latéral", x: 54, y: 55 },
-          { id: 3, name: "Gastrocnémiens & plantaire (condyle)", x: 52, y: 86 }
-        ]
-      },
-      fibula: {
-        label: "Fibula (3 faces)",
-        title: "Fibula — Faces externe, postérieure et interne",
-        rule: "Muscles, tendons et ligaments",
-        img: "IMG_1276.jpeg",
-        items: [
-          { id: 1, name: "Long & court fibulaires (face externe)", x: 30, y: 48 },
-          { id: 2, name: "Soléaire / LFH (face postérieure)", x: 52, y: 52 },
-          { id: 3, name: "LEO, LEH & 3e fibulaire (face interne)", x: 74, y: 56 },
-          { id: 4, name: "Malléole latérale & ligaments", x: 52, y: 88 }
-        ]
-      },
-      patella: {
-        label: "Patella",
-        title: "Patella — Insertions & rétinaculums",
-        rule: "À ajouter : photo patella si besoin",
-        img: "patella.jpeg",
-        items: [
-          { id: 1, name: "Tendon quadricipital", x: 50, y: 20 },
-          { id: 2, name: "Rétinaculums patellaires", x: 28, y: 52 },
-          { id: 3, name: "Tendon patellaire", x: 50, y: 82 }
-        ]
-      },
-      calcaneus: {
-        label: "Calcanéus",
-        title: "Calcanéus — Insertions principales",
-        rule: "À ajouter : photo calcanéus si besoin",
-        img: "calcaneus.jpeg",
-        items: [
-          { id: 1, name: "Tendon calcanéen (d'Achille)", x: 24, y: 42 },
-          { id: 2, name: "Abducteur de l'hallux / 5e", x: 56, y: 58 },
-          { id: 3, name: "Aponévrose plantaire", x: 48, y: 78 }
-        ]
-      }
+      coxal_ext: { label: "Coxal ext.", title: "Os coxal — Face externe", rule: "Repères + muscles / ligaments", img: "IMG_1270.jpeg", fiche: "Acétabulum (tendon réfléchi du droit fémoral), EIAS, EIAI, crête iliaque, tubérosité ischiatique.", items: [{ id: 1, name: "Crête iliaque", x: 48, y: 12 }, { id: 2, name: "EIAS", x: 76, y: 27 }, { id: 3, name: "EIAI", x: 74, y: 39 }, { id: 4, name: "Acétabulum", x: 52, y: 54 }, { id: 5, name: "Tubérosité ischiatique", x: 38, y: 80 }] },
+      coxal_int: { label: "Coxal int.", title: "Os coxal — Face interne", rule: "Repères + muscles / ligaments", img: "IMG_1271.jpeg", fiche: "Surface auriculaire (sacro-iliaque), fosse iliaque (muscle iliaque), ligne arquée, foramen obturé.", items: [{ id: 1, name: "Fosse iliaque", x: 44, y: 26 }, { id: 2, name: "Surface auriculaire", x: 72, y: 36 }, { id: 3, name: "Ligne arquée", x: 52, y: 52 }, { id: 4, name: "Foramen obturé", x: 40, y: 74 }] },
+      tibia_ant: { label: "Tibia face", title: "Tibia droit — Vue de face", rule: "Muscles, tendons & ligaments", img: "IMG_1272.jpeg", fiche: "Tubérosité tibiale (tendon patellaire), patte d'oie en médial, tibial antérieur, malléole médiale.", items: [{ id: 1, name: "Tubérosité tibiale", x: 50, y: 24 }, { id: 2, name: "Patte d'oie", x: 34, y: 30 }, { id: 3, name: "Tibial antérieur", x: 60, y: 54 }, { id: 4, name: "Malléole médiale", x: 36, y: 88 }] },
+      tibia_post: { label: "Tibia post.", title: "Tibia — Face postérieure", rule: "Muscles, tendons & ligaments", img: "IMG_1273.jpeg", fiche: "Ligne du soléaire, tibial postérieur, LFO (médial), LFH (latéral).", items: [{ id: 1, name: "Ligne du soléaire", x: 50, y: 30 }, { id: 2, name: "Tibial postérieur", x: 52, y: 52 }, { id: 3, name: "LFO", x: 42, y: 66 }, { id: 4, name: "LFH", x: 62, y: 68 }] },
+      femur_med: { label: "Fémur méd.", title: "Fémur — Face médiale", rule: "Muscles, tendons & ligaments", img: "IMG_1274.jpeg", fiche: "Tête fémorale, vaste médial, tubercule des adducteurs.", items: [{ id: 1, name: "Tête fémorale", x: 35, y: 22 }, { id: 2, name: "Vaste médial", x: 52, y: 54 }, { id: 3, name: "Tubercule des adducteurs", x: 46, y: 82 }] },
+      femur_lat: { label: "Fémur lat.", title: "Fémur — Face latérale", rule: "Muscles, tendons & ligaments", img: "IMG_1275.jpeg", fiche: "Grand trochanter (fessiers & piriforme), vaste latéral, gastrocnémiens & plantaire.", items: [{ id: 1, name: "Grand trochanter", x: 42, y: 24 }, { id: 2, name: "Vaste latéral", x: 54, y: 55 }, { id: 3, name: "Gastrocnémiens", x: 52, y: 86 }] },
+      fibula: { label: "Fibula", title: "Fibula — 3 faces", rule: "Muscles, tendons & ligaments", img: "IMG_1276.jpeg", fiche: "Externe : long & court fibulaires. Postérieure : soléaire / LFH. Interne : LEO, LEH, 3e fibulaire.", items: [{ id: 1, name: "Long & court fibulaires", x: 30, y: 48 }, { id: 2, name: "Soléaire / LFH", x: 52, y: 52 }, { id: 3, name: "LEO, LEH & 3e fibulaire", x: 74, y: 56 }, { id: 4, name: "Malléole latérale", x: 52, y: 88 }] }
     };
 
-    const QUESTIONS = [
-      { id: "q1", board: "coxal_int", q: "Quel repère s'articule avec le sacrum sur la face interne de l'os coxal ?", opts: ["Surface auriculaire", "Acétabulum", "EIAS"], ans: "Surface auriculaire" },
-      { id: "q2", board: "coxal_ext", q: "Quel tendon du droit fémoral passe au-dessus de l'acétabulum ?", opts: ["Tendon réfléchi", "Tendon calcanéen", "Tendon patellaire"], ans: "Tendon réfléchi" },
-      { id: "q3", board: "tibia_ant", q: "Où s'insère la patte d'oie sur le tibia ?", opts: ["Face médiale proximale", "Malléole latérale", "Ligne du soléaire"], ans: "Face médiale proximale" },
-      { id: "q4", board: "tibia_post", q: "Quel repère marque l'insertion du soléaire en arrière du tibia ?", opts: ["Ligne du soléaire", "Tubérosité tibiale", "Surface auriculaire"], ans: "Ligne du soléaire" },
-      { id: "q5", board: "femur_med", q: "Quel muscle recouvre la face médiale du fémur ?", opts: ["Vaste médial", "Tibial postérieur", "Long fibulaire"], ans: "Vaste médial" },
-      { id: "q6", board: "femur_lat", q: "Quel relief proximal reçoit les fessiers et le piriforme ?", opts: ["Grand trochanter", "Malléole médiale", "Tubercule des adducteurs"], ans: "Grand trochanter" },
-      { id: "q7", board: "fibula", q: "Quels muscles longent la face externe de la fibula ?", opts: ["Long et court fibulaires", "Gastrocnémiens", "Sartorius et gracile"], ans: "Long et court fibulaires" },
-      { id: "q8", board: "patella", q: "Quel tendon prolonge la patella vers le tibia ?", opts: ["Tendon patellaire", "Tendon calcanéen", "Ligament sacro-tubéral"], ans: "Tendon patellaire" },
-      { id: "q9", board: "calcaneus", q: "Quel tendon s'insère à la face postérieure du calcanéus ?", opts: ["Tendon calcanéen (d'Achille)", "Tendon quadricipital", "Tendon réfléchi"], ans: "Tendon calcanéen (d'Achille)" }
+    const Q13 = [
+      { id: "13_1", q: "Quel repère s'articule avec le sacrum sur la face interne de l'os coxal ?", opts: ["Surface auriculaire", "Acétabulum", "EIAS"], ans: "Surface auriculaire" },
+      { id: "13_2", q: "Quel tendon du droit fémoral passe au-dessus de l'acétabulum ?", opts: ["Tendon réfléchi", "Tendon calcanéen", "Tendon patellaire"], ans: "Tendon réfléchi" },
+      { id: "13_3", q: "Quel repère marque l'insertion du soléaire en arrière du tibia ?", opts: ["Ligne du soléaire", "Tubérosité tibiale", "Malléole latérale"], ans: "Ligne du soléaire" },
+      { id: "13_4", q: "Quel muscle recouvre la face médiale du fémur ?", opts: ["Vaste médial", "Tibial postérieur", "Long fibulaire"], ans: "Vaste médial" },
+      { id: "13_5", q: "Quels muscles longent la face externe de la fibula ?", opts: ["Long et court fibulaires", "Gastrocnémiens", "Sartorius et gracile"], ans: "Long et court fibulaires" },
+      { id: "13_6", q: "Quel relief proximal reçoit les fessiers et le piriforme sur le fémur ?", opts: ["Grand trochanter", "Malléole médiale", "Tubercule des adducteurs"], ans: "Grand trochanter" }
     ];
 
-    const PIN_STORE = "podo_pins_v3";
-    const SEEN_STORE = "podo_seen_v3";
-    let currentBoard = "coxal_ext";
-    let mode = "rev";
-    let activePinId = 1;
-    let calib = false;
-    let selectedChip = null;
-    let tapAnswers = {};
-    let tapCheck = {};
-    let quizSet = [];
-    let qIdx = 0;
-    let qScore = 0;
-    let qLocked = false;
+    const Q31 = [
+      { id: "31_1", q: "Prérequis matériel associé à la facturation en clé POD ?", opts: ["Un autoclave de classe B", "Un podoscope connecté", "Un scanner plantaire"], ans: "Un autoclave de classe B" },
+      { id: "31_2", q: "Suivi annuel pour un diabète de grade 3 ?", opts: ["8 séances par an", "5 séances par an", "2 séances par an"], ans: "8 séances par an" },
+      { id: "31_3", q: "Événement institutionnel de l'Ordre en 2002 ?", opts: ["Suppression temporaire de l'Ordre", "Convention HAS", "Création du DMP"], ans: "Suppression temporaire de l'Ordre" },
+      { id: "31_4", q: "Adaptation quand une fonction est altérée et suppléée ?", opts: ["Réadaptation fonctionnelle", "Déficience organique", "Cotation NGAP"], ans: "Réadaptation fonctionnelle" },
+      { id: "31_5", q: "Rôle direct du DMP dans la démarche clinique ?", opts: ["Continuité et partage d'infos", "Cotations diabétiques", "Stérilisation"], ans: "Continuité et partage d'infos" },
+      { id: "31_6", q: "Limite dans la définition des actes unguéaux ?", opts: ["L'absence d'effusion de sang", "L'usage d'anesthésie", "La prescription radio"], ans: "L'absence d'effusion de sang" },
+      { id: "31_7", q: "Texte ayant instauré le Diplôme d'État en 1946 ?", opts: ["La loi du 30 avril 1946", "Le décret de 2002", "La charte HAS"], ans: "La loi du 30 avril 1946" },
+      { id: "31_8", q: "Couple d'évaluation en soins instrumentaux à risque ?", opts: ["Facteurs de risque et bénéfice", "Prix et durée", "Couleur et taille"], ans: "Facteurs de risque et bénéfice" },
+      { id: "31_9", q: "Auteur du XVIIIe siècle de L'Art de soigner les pieds ?", opts: ["Laforest", "Paré", "Vesale"], ans: "Laforest" },
+      { id: "31_10", q: "Mode d'exercice majoritaire en France (2019) ?", opts: ["Activité libérale exclusive", "Hospitalier exclusif", "Mixte obligatoire"], ans: "Activité libérale exclusive" }
+    ];
 
-    function loadPinCoords() {
-      try { return JSON.parse(localStorage.getItem(PIN_STORE) || "{}"); } catch { return {}; }
-    }
-    function savePinCoords(data) {
-      localStorage.setItem(PIN_STORE, JSON.stringify(data));
-    }
-    function getItems(boardKey) {
-      const saved = loadPinCoords()[boardKey] || {};
-      return BOARDS[boardKey].items.map(it => saved[it.id] ? { ...it, ...saved[it.id] } : it);
+    const FICHES_45 = [
+      { t: "Hygiène & stérilisation", d: "Traçabilité des cycles, séparation zones sale/propre, contrôle de l'intégrité des sachets." },
+      { t: "Traçabilité & dossier patient", d: "Noter l'anamnèse, l'examen, le geste réalisé, les consignes et le suivi prévu." },
+      { t: "Prévention des risques", d: "Identifier les terrains à risque (diabète, neuropathie, AOMI) avant tout geste." }
+    ];
+
+    const EXOS_45 = [
+      { q: "Avant un soin chez un patient à risque, on vérifie d'abord l'anamnèse et l'état cutané.", a: "Vrai" },
+      { q: "Un sachet de stérilisation humide ou déchiré peut être utilisé s'il sort de l'autoclave.", a: "Faux" },
+      { q: "Les consignes post-soin doivent être adaptées et comprises par le patient.", a: "Vrai" }
+    ];
+
+    const PIN_KEY = "podo_pins_v4";
+    let curBoard = "coxal_ext", m13 = "rev", activePin = 1, calib = false, chip = null, tapAns = {}, tapChk = {};
+    let q13Set = [], q13Idx = 0, q13Score = 0, q13Lock = false;
+    let q31Set = [], q31Idx = 0, q31Score = 0, q31Lock = false;
+
+    function shuffle(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function getSeen(k) { try { return new Set(JSON.parse(localStorage.getItem("seen_" + k) || "[]")); } catch { return new Set(); } }
+    function markSeen(k, id) { const s = getSeen(k); s.add(id); localStorage.setItem("seen_" + k, JSON.stringify([...s])); }
+    function resetSeen(k) { localStorage.removeItem("seen_" + k); if (k === "13") startQ13(); else startQ31(); }
+
+    function setUE(ue) {
+      ["13", "31", "45"].forEach(x => {
+        document.getElementById("nav-" + x).classList.toggle("active", x === ue);
+        document.getElementById("ue-" + x).style.display = x === ue ? "grid" : "none";
+      });
     }
 
-    function initBar() {
+    function init13() {
       const bar = document.getElementById("bone-bar");
       bar.innerHTML = "";
       Object.entries(BOARDS).forEach(([k, b]) => {
         const btn = document.createElement("button");
         btn.id = "bb-" + k;
-        btn.className = "bone-btn" + (k === currentBoard ? " active" : "");
+        btn.className = "sub-btn" + (k === curBoard ? " active" : "");
         btn.textContent = b.label;
         btn.onclick = () => {
-          currentBoard = k;
-          activePinId = BOARDS[k].items[0].id;
-          selectedChip = null;
-          tapAnswers = {};
-          tapCheck = {};
-          document.querySelectorAll(".bone-btn").forEach(x => x.classList.remove("active"));
+          curBoard = k; activePin = 1; chip = null; tapAns = {}; tapChk = {};
+          document.querySelectorAll("#bone-bar button").forEach(x => x.classList.remove("active"));
           btn.classList.add("active");
-          render();
-          if (mode === "quiz") startQuiz();
+          render13();
         };
         bar.appendChild(btn);
       });
+      render13();
+      startQ13();
     }
 
-    function setMode(m) {
-      mode = m;
-      document.getElementById("tab-rev").classList.toggle("active", m === "rev");
-      document.getElementById("tab-tap").classList.toggle("active", m === "tap");
-      document.getElementById("tab-quiz").classList.toggle("active", m === "quiz");
-
-      const banner = document.getElementById("banner");
-      if (m === "rev") {
-        banner.className = "banner banner-rev";
-        banner.textContent = "MODE RÉVISION — Touche une pastille numérotée sur ta feuille pour afficher son nom.";
-      } else if (m === "tap") {
-        banner.className = "banner banner-tap";
-        banner.textContent = "MODE PLACEMENT — Associe chaque nom à la bonne pastille numérotée.";
-      } else {
-        banner.className = "banner banner-quiz";
-        banner.textContent = "MODE QUIZ — Tirage anti-répétition (priorité aux questions jamais vues).";
-      }
-
-      document.getElementById("view-board").style.display = m === "quiz" ? "none" : "grid";
-      document.getElementById("view-quiz").style.display = m === "quiz" ? "block" : "none";
+    function setM13(m) {
+      m13 = m;
+      ["rev", "tap", "quiz"].forEach(x => document.getElementById("m-" + x).classList.toggle("active", x === m));
+      document.getElementById("board-13").style.display = m === "quiz" ? "none" : "grid";
+      document.getElementById("quiz-13").style.display = m === "quiz" ? "block" : "none";
       document.getElementById("side-rev").style.display = m === "rev" ? "grid" : "none";
+      document.getElementById("fiche-13").style.display = m === "rev" ? "block" : "none";
       document.getElementById("side-tap").style.display = m === "tap" ? "block" : "none";
-      document.getElementById("side-title").textContent = m === "rev" ? "Repères numérotés" : "Noms à placer";
-
-      if (m === "quiz" && quizSet.length === 0) startQuiz();
-      render();
+      render13();
     }
 
-    function toggleCalib() {
-      calib = !calib;
-      document.getElementById("btn-calib").textContent = calib ? "Terminer le réglage" : "Régler les points";
-      document.getElementById("calib-hint").style.display = calib ? "block" : "none";
-    }
-
+    function loadPins() { try { return JSON.parse(localStorage.getItem(PIN_KEY) || "{}"); } catch { return {}; } }
+    function toggleCalib() { calib = !calib; document.getElementById("btn-calib").textContent = calib ? "OK réglage" : "Régler les points"; }
     function stageClick(e) {
       if (!calib || e.target.classList.contains("pin")) return;
-      const stage = document.getElementById("stage");
-      const r = stage.getBoundingClientRect();
+      const r = document.getElementById("stage").getBoundingClientRect();
       const x = Math.round(((e.clientX - r.left) / r.width) * 100);
       const y = Math.round(((e.clientY - r.top) / r.height) * 100);
-      const all = loadPinCoords();
-      if (!all[currentBoard]) all[currentBoard] = {};
-      all[currentBoard][activePinId] = { x, y };
-      savePinCoords(all);
-      render();
+      const all = loadPins(); all[curBoard] = all[curBoard] || {}; all[curBoard][activePin] = { x, y };
+      localStorage.setItem(PIN_KEY, JSON.stringify(all)); render13();
     }
+    function resetPins() { const all = loadPins(); delete all[curBoard]; localStorage.setItem(PIN_KEY, JSON.stringify(all)); render13(); }
 
-    function resetPinsForBone() {
-      const all = loadPinCoords();
-      delete all[currentBoard];
-      savePinCoords(all);
-      render();
-    }
-
-    function render() {
-      const b = BOARDS[currentBoard];
-      document.getElementById("board-title").textContent = b.title;
-      document.getElementById("board-rule").textContent = b.rule;
-      const img = document.getElementById("bone-img");
-      const fb = document.getElementById("img-fallback");
-      img.style.display = "block";
-      fb.style.display = "none";
-      img.onerror = () => {
-        img.style.display = "none";
-        fb.style.display = "block";
-        fb.innerHTML = `<strong>Photo non trouvée :</strong> ajoute <code>${b.img}</code> dans ton dépôt GitHub pour afficher cette planche.`;
-      };
+    function render13() {
+      const b = BOARDS[curBoard];
+      document.getElementById("b-title").textContent = b.title;
+      document.getElementById("b-rule").textContent = b.rule;
+      document.getElementById("fiche-13").innerHTML = `<strong>Fiche rapide :</strong> ${b.fiche}`;
+      const img = document.getElementById("b-img"), miss = document.getElementById("b-missing");
+      img.style.display = "block"; miss.style.display = "none";
+      img.onerror = () => { img.style.display = "none"; miss.style.display = "block"; miss.innerHTML = `Image manquante : <code>${b.img}</code>`; };
       img.src = b.img;
 
-      const items = getItems(currentBoard);
-      const layer = document.getElementById("pins-layer");
-      layer.innerHTML = "";
+      const saved = loadPins()[curBoard] || {};
+      const items = b.items.map(it => saved[it.id] ? { ...it, ...saved[it.id] } : it);
+      const pins = document.getElementById("pins"); pins.innerHTML = "";
       items.forEach(it => {
         const p = document.createElement("div");
         let cls = "pin";
-        if (mode === "rev" && it.id === activePinId) cls += " active";
-        if (mode === "tap") {
-          if (tapCheck[it.id] === "ok") cls += " ok";
-          else if (tapCheck[it.id] === "err") cls += " err";
-          else if (tapAnswers[it.id]) cls += " placed";
+        if (m13 === "rev" && it.id === activePin) cls += " active";
+        if (m13 === "tap") {
+          if (tapChk[it.id] === "ok") cls += " ok";
+          else if (tapChk[it.id] === "err") cls += " err";
+          else if (tapAns[it.id]) cls += " placed";
         }
-        p.className = cls;
-        p.style.left = it.x + "%";
-        p.style.top = it.y + "%";
-        p.textContent = it.id;
-        p.onclick = (ev) => {
-          ev.stopPropagation();
-          if (mode === "tap" && selectedChip) {
-            tapAnswers[it.id] = selectedChip;
-            delete tapCheck[it.id];
-            selectedChip = null;
-          } else {
-            activePinId = it.id;
-          }
-          render();
-        };
-        layer.appendChild(p);
+        p.className = cls; p.style.left = it.x + "%"; p.style.top = it.y + "%"; p.textContent = it.id;
+        p.onclick = ev => { ev.stopPropagation(); if (m13 === "tap" && chip) { tapAns[it.id] = chip; delete tapChk[it.id]; chip = null; } else activePin = it.id; render13(); };
+        pins.appendChild(p);
       });
 
-      const list = document.getElementById("side-rev");
-      list.innerHTML = "";
+      const list = document.getElementById("side-rev"); list.innerHTML = "";
       items.forEach(it => {
-        const row = document.createElement("div");
-        row.className = "item" + (it.id === activePinId ? " active" : "");
-        row.innerHTML = `<span><strong>${it.id}.</strong> ${it.name}</span>`;
-        row.onclick = () => { activePinId = it.id; render(); };
-        list.appendChild(row);
+        const d = document.createElement("div"); d.className = "item" + (it.id === activePin ? " active" : "");
+        d.innerHTML = `<strong>${it.id}.</strong> ${it.name}`; d.onclick = () => { activePin = it.id; render13(); }; list.appendChild(d);
       });
 
-      const bank = document.getElementById("tap-bank");
-      bank.innerHTML = "";
-      const used = new Set(Object.values(tapAnswers));
+      const bank = document.getElementById("tap-bank"); bank.innerHTML = "";
+      const used = new Set(Object.values(tapAns));
       items.forEach(it => {
-        const chip = document.createElement("button");
-        chip.className = "chip" + (selectedChip === it.name ? " selected" : "") + (used.has(it.name) ? " used" : "");
-        chip.textContent = it.name;
-        chip.onclick = () => {
-          selectedChip = selectedChip === it.name ? null : it.name;
-          render();
-        };
-        bank.appendChild(chip);
+        const c = document.createElement("button");
+        c.className = "chip" + (chip === it.name ? " selected" : "") + (used.has(it.name) ? " used" : "");
+        c.textContent = it.name; c.onclick = () => { chip = chip === it.name ? null : it.name; render13(); }; bank.appendChild(c);
       });
     }
 
     function checkTap() {
-      const items = getItems(currentBoard);
-      let ok = 0;
-      items.forEach(it => {
-        if (tapAnswers[it.id] === it.name) { tapCheck[it.id] = "ok"; ok++; }
-        else tapCheck[it.id] = "err";
-      });
-      document.getElementById("tap-score").textContent = `Score : ${ok} / ${items.length}`;
-      render();
+      const items = BOARDS[curBoard].items; let ok = 0;
+      items.forEach(it => { if (tapAns[it.id] === it.name) { tapChk[it.id] = "ok"; ok++; } else tapChk[it.id] = "err"; });
+      document.getElementById("tap-score").textContent = `${ok} / ${items.length}`; render13();
     }
+    function clearTap() { tapAns = {}; tapChk = {}; chip = null; document.getElementById("tap-score").textContent = ""; render13(); }
 
-    function clearTap() {
-      tapAnswers = {};
-      tapCheck = {};
-      selectedChip = null;
-      document.getElementById("tap-score").textContent = "";
-      render();
-    }
-
-    function shuffle(arr) {
-      const c = [...arr];
-      for (let i = c.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [c[i], c[j]] = [c[j], c[i]];
+    function buildQuizRunner(bank, key, prefix) {
+      let set = [], idx = 0, score = 0, lock = false;
+      function start() {
+        const seen = getSeen(key);
+        const pool = shuffle(bank);
+        set = [...pool.filter(q => !seen.has(q.id)), ...pool.filter(q => seen.has(q.id))].slice(0, 5);
+        idx = 0; score = 0; render();
       }
-      return c;
+      function render() {
+        const it = set[idx]; if (!it) return; lock = false;
+        document.getElementById(prefix + "-meta").textContent = `Q ${idx + 1}/${set.length} • Score ${score} • Vues ${getSeen(key).size}/${bank.length}`;
+        document.getElementById(prefix + "-q").textContent = it.q;
+        document.getElementById(prefix + "-fb").textContent = "";
+        const next = document.getElementById(prefix + "-next"); next.disabled = true;
+        const wrap = document.getElementById(prefix + "-opts"); wrap.innerHTML = "";
+        shuffle(it.opts).forEach(o => {
+          const btn = document.createElement("button"); btn.className = "opt"; btn.textContent = o;
+          btn.onclick = () => {
+            if (lock) return; lock = true; markSeen(key, it.id);
+            [...wrap.children].forEach(b => { if (b.textContent === it.ans) b.classList.add("ok"); else if (b === btn) b.classList.add("err"); b.disabled = true; });
+            if (o === it.ans) { score++; document.getElementById(prefix + "-fb").textContent = "Bonne réponse."; }
+            else document.getElementById(prefix + "-fb").textContent = "À retenir : " + it.ans;
+            next.disabled = false; next.textContent = idx === set.length - 1 ? "Nouvelle série" : "Suivante";
+          };
+          wrap.appendChild(btn);
+        });
+      }
+      function next() { if (idx < set.length - 1) { idx++; render(); } else start(); }
+      return { start, next };
     }
 
-    function getSeen() {
-      try { return new Set(JSON.parse(localStorage.getItem(SEEN_STORE) || "[]")); } catch { return new Set(); }
-    }
-    function markSeen(id) {
-      const s = getSeen();
-      s.add(id);
-      localStorage.setItem(SEEN_STORE, JSON.stringify([...s]));
-    }
-    function resetHistory() {
-      localStorage.removeItem(SEEN_STORE);
-      startQuiz();
+    const r13 = buildQuizRunner(Q13, "13", "q13");
+    const r31 = buildQuizRunner(Q31, "31", "q31");
+    function startQ13() { r13.start(); } function nextQ13() { r13.next(); }
+    function startQ31() { r31.start(); } function nextQ31() { r31.next(); }
+
+    function init31() {
+      const err = document.getElementById("err-31");
+      [
+        ["Clé POD", "Autoclave de classe B"],
+        ["Diabète grade 3", "8 séances par an"],
+        ["Ordre 2002", "Suppression temporaire de l'Ordre"],
+        ["Fonction altérée", "Réadaptation fonctionnelle"],
+        ["DMP", "Continuité et partage d'infos"]
+      ].forEach(([k, v]) => {
+        const d = document.createElement("div"); d.className = "item"; d.innerHTML = `<strong>${k}</strong><span>${v}</span>`; err.appendChild(d);
+      });
+      r31.start();
     }
 
-    function startQuiz() {
-      const seen = getSeen();
-      const first = shuffle(QUESTIONS.filter(q => q.board === currentBoard));
-      const rest = shuffle(QUESTIONS.filter(q => q.board !== currentBoard));
-      const pool = [...first, ...rest];
-      const unseen = pool.filter(q => !seen.has(q.id));
-      const old = pool.filter(q => seen.has(q.id));
-      quizSet = (unseen.length >= 5 ? unseen : [...unseen, ...old]).slice(0, 5);
-      qIdx = 0;
-      qScore = 0;
-      renderQ();
-    }
-
-    function renderQ() {
-      const item = quizSet[qIdx];
-      if (!item) return;
-      qLocked = false;
-      document.getElementById("quiz-meta").textContent =
-        `Question ${qIdx + 1} / ${quizSet.length} • Score : ${qScore} • Vues : ${getSeen().size}/${QUESTIONS.length}`;
-      document.getElementById("quiz-q").textContent = item.q;
-      document.getElementById("quiz-fb").textContent = "";
-      document.getElementById("quiz-next").disabled = true;
-
-      const wrap = document.getElementById("quiz-opts");
-      wrap.innerHTML = "";
-      shuffle(item.opts).forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "q-opt";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (qLocked) return;
-          qLocked = true;
-          markSeen(item.id);
-          [...wrap.children].forEach(b => {
-            if (b.textContent === item.ans) b.classList.add("ok");
-            else if (b === btn) b.classList.add("err");
-            b.disabled = true;
-          });
-          if (opt === item.ans) {
-            qScore++;
-            document.getElementById("quiz-fb").textContent = "Bonne réponse.";
-          } else {
-            document.getElementById("quiz-fb").textContent = `À retenir : ${item.ans}`;
-          }
-          const nxt = document.getElementById("quiz-next");
-          nxt.disabled = false;
-          nxt.textContent = qIdx === quizSet.length - 1 ? "Nouvelle série" : "Question suivante";
-        };
-        wrap.appendChild(btn);
+    function init45() {
+      const f = document.getElementById("fiches-45");
+      FICHES_45.forEach(x => { const d = document.createElement("div"); d.className = "fiche"; d.innerHTML = `<strong>${x.t}</strong><div class="muted">${x.d}</div>`; f.appendChild(d); });
+      const e = document.getElementById("exo-45");
+      EXOS_45.forEach(x => {
+        const box = document.createElement("div"); box.className = "item"; box.style.display = "block";
+        const fb = document.createElement("span"); fb.className = "muted"; fb.style.marginLeft = "10px";
+        box.innerHTML = `<div>${x.q}</div>`;
+        ["Vrai", "Faux"].forEach(rep => {
+          const btn = document.createElement("button"); btn.textContent = rep; btn.style.marginTop = "8px"; btn.style.marginRight = "6px";
+          btn.onclick = () => { fb.textContent = rep === x.a ? "OK" : "Non (" + x.a + ")"; };
+          box.appendChild(btn);
+        });
+        box.appendChild(fb); e.appendChild(box);
       });
     }
 
-    function nextQ() {
-      if (qIdx < quizSet.length - 1) { qIdx++; renderQ(); }
-      else startQuiz();
-    }
-
-    initBar();
-    render();
+    init13(); init31(); init45();
   </script>
 </body>
 </html>
