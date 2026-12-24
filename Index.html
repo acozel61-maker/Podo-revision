@@ -237,3 +237,36 @@
     function makeQuiz(elId,bank){
       let order=[],idx=0,score=0;
       function start(){ order=[...bank].sort(()=>Math.random()-.5); idx=0; score=0; render(); }
+      function render(){
+        const [q,opts,ans,why]=order[idx];
+        const el=document.getElementById(elId);
+        el.innerHTML='<div class="muted">Q '+(idx+1)+'/'+order.length+' • Score '+score+'</div><h3>'+q+'</h3><div id="'+elId+'_o"></div><div id="'+elId+'_d" class="box" style="display:none"></div><div class="row" style="margin-top:12px"><button onclick="this.parentNode.parentNode.dispatchEvent(new Event(\'nxt\'))">Suivante / Relancer</button></div>';
+        const oWrap=document.getElementById(elId+'_o');
+        opts.forEach((o,i)=>{
+          const btn=document.createElement('button'); btn.className='opt'; btn.textContent=o;
+          btn.onclick=()=>{
+            const ok=i===ans; if(ok)score++;
+            [...oWrap.children].forEach((b,j)=>{ if(j===ans)b.classList.add('ok'); else if(b===btn)b.classList.add('err'); b.disabled=true; });
+            const d=document.getElementById(elId+'_d'); d.style.display='block'; d.className='box '+(ok?'ok':'err');
+            d.innerHTML='<strong>'+(ok?'Bonne réponse':'Mauvaise réponse')+'</strong> — '+why;
+          };
+          oWrap.appendChild(btn);
+        });
+        el.addEventListener('nxt',()=>{ idx=(idx+1)%order.length; if(idx===0)score=0; render(); },{once:true});
+      }
+      start();
+    }
+
+    const bonesBar=document.getElementById('bones');
+    B.forEach((b,i)=>{ const btn=document.createElement('button'); btn.textContent=b.n; btn.onclick=()=>{ bi=i; pin=0; put={}; chk={}; draw13(); }; bonesBar.appendChild(btn); });
+    const c13=document.getElementById('c13'); B.forEach(b=>{ const d=document.createElement('div'); d.className='fiche'; d.innerHTML='<strong>'+b.t+'</strong><div class="muted">'+b.f+'</div>'; c13.appendChild(d); });
+    const c31=document.getElementById('c31'); [['Clé POD','Autoclave de classe B (pas le podoscope).'],['Diabète grade 3','8 séances/an.'],['Ordre 2002','Suppression temporaire.'],['Réadaptation fonctionnelle','Adaptation quand la fonction est altérée.'],['DMP','Continuité et partage d’infos.']].forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche'; d.innerHTML='<strong>'+t+'</strong><div class="muted">'+f+'</div>'; c31.appendChild(d); });
+    const c45=document.getElementById('c45'); [['Hygiène','Séparation sale/propre, sachets intacts, traçabilité.'],['Anamnèse','Terrain, diabète, AOMI, neuropathie avant le geste.'],['Traçabilité','Noter le soin, le suivi et vérifier la compréhension.']].forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche'; d.innerHTML='<strong>'+t+'</strong><div class="muted">'+f+'</div>'; c45.appendChild(d); });
+    const e45=document.getElementById('e45'); E45.forEach(([q,a,w])=>{ const d=document.createElement('div'); d.className='item'; d.style.cursor='default'; d.innerHTML='<div><strong>'+q+'</strong></div><div class="row" style="margin-top:8px"></div><div class="muted" style="margin-top:6px"></div>'; const r=d.children[1],m=d.children[2]; ['Vrai','Faux'].forEach(v=>{ const b=document.createElement('button'); b.textContent=v; b.onclick=()=>{ m.textContent=(v===a?'OK : ':'Réponse '+a+' — ')+w; }; r.appendChild(b); }); e45.appendChild(d); });
+
+    draw13();
+    makeQuiz('v13-quiz',Q13);
+    makeQuiz('v31-q',Q31);
+  </script>
+</body>
+</html>
