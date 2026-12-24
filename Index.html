@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodoRévision Strasbourg — Cours, Planches & Quiz détaillés</title>
+  <title>PodoRévision Strasbourg — Cours & Quiz</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -58,18 +58,18 @@
     .nav-31.active { background: var(--ue31); color: #fff; border-color: var(--ue31); font-weight: 600; }
     .nav-45.active { background: var(--ue45); color: #fff; border-color: var(--ue45); font-weight: 600; }
     .sub-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 600; }
-    main { max-width: 1160px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .banner { border-radius: 10px; padding: 10px 14px; font-weight: 600; border: 1px solid var(--border); }
     .b-13 { background: var(--ue13-bg); color: #0c4a6e; border-color: #7dd3fc; }
     .b-31 { background: var(--ue31-bg); color: #4c1d95; border-color: #c4b5fd; }
     .b-45 { background: var(--ue45-bg); color: #115e59; border-color: #5eead4; }
-    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .grid-13 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 900px) { .grid-13 { grid-template-columns: 1fr; } }
 
-    .stage { position: relative; width: 100%; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-height: 240px; }
+    .stage { position: relative; width: 100%; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-height: 260px; }
     .stage img { width: 100%; height: auto; display: block; }
-    .missing { padding: 26px 16px; text-align: center; color: var(--muted); }
+    .missing { padding: 28px 16px; text-align: center; color: var(--muted); }
     .pin {
       position: absolute; transform: translate(-50%, -50%);
       width: 30px; height: 30px; border-radius: 999px;
@@ -115,7 +115,7 @@
       <div class="banner b-13">UE 1.3 — Planches réelles, fiches de cours, placement & quiz expliqué</div>
       <div class="card">
         <div class="row" id="bone-bar"></div>
-        <div style="height:8px"></div>
+        <div style="height:10px"></div>
         <div class="row">
           <button id="m-rev" class="sub-btn active" onclick="setM13('rev')">Planches & Placement</button>
           <button id="m-cours" class="sub-btn" onclick="setM13('cours')">Cours (Fiches UE 1.3)</button>
@@ -123,11 +123,11 @@
         </div>
       </div>
 
-      <div id="board-13" class="grid">
+      <div id="board-13" class="grid-13">
         <div class="card">
           <div class="row" style="justify-content:space-between; margin-bottom:10px;">
             <div>
-              <strong id="b-title"></strong>
+              <strong id="b-title">Os coxal — Face externe</strong>
               <div class="muted" id="b-rule"></div>
             </div>
             <div class="row">
@@ -139,3 +139,107 @@
             <img id="b-img" alt="Planche" />
             <div id="b-missing" class="missing" style="display:none"></div>
             <div id="pins"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+            <h3 style="margin:0;">Repères</h3>
+            <div class="row">
+              <button id="sub-rev" class="sub-btn active" onclick="setSide13('rev')">Lecture</button>
+              <button id="sub-tap" class="sub-btn" onclick="setSide13('tap')">Tap-to-place</button>
+            </div>
+          </div>
+          <div id="side-rev" class="list"></div>
+          <div class="fiche" id="fiche-13" style="margin-top:12px;"></div>
+          <div id="side-tap" style="display:none;">
+            <p class="muted" style="margin-top:0;">1. Touche un nom. 2. Touche la pastille sur la photo.</p>
+            <div class="row" id="tap-bank"></div>
+            <div class="row" style="margin-top:12px;">
+              <button onclick="checkTap()">Corriger</button>
+              <button onclick="clearTap()">Effacer</button>
+              <span id="tap-score" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cours-13" class="card" style="display:none;">
+        <h3 style="margin-top:0;">Fiches de cours UE 1.3 (synthèse par planche)</h3>
+        <div class="list" id="cours-13-list"></div>
+      </div>
+
+      <div id="quiz-13" class="card" style="display:none;">
+        <div class="row" style="justify-content:space-between;">
+          <div class="muted" id="q13-meta"></div>
+          <div class="row">
+            <button onclick="startQ13()">Nouvelle série</button>
+            <button onclick="resetSeen('13')">Reset historique</button>
+          </div>
+        </div>
+        <h2 id="q13-q"></h2>
+        <div id="q13-opts"></div>
+        <div id="q13-detail" class="detail-box" style="display:none;"></div>
+        <div class="row" style="margin-top:12px; justify-content:flex-end;">
+          <button id="q13-next" onclick="nextQ13()" disabled>Suivante</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UE 3.1 -->
+    <section id="ue-31" style="display:none; gap:14px;">
+      <div class="banner b-31">UE 3.1 — Cours complet, quiz renouvelé avec explications & 5 pièges</div>
+      <div class="card">
+        <div class="row">
+          <button id="m31-quiz" class="sub-btn active" onclick="setM31('quiz')">Quiz expliqué</button>
+          <button id="m31-cours" class="sub-btn" onclick="setM31('cours')">Cours (Fiches UE 3.1)</button>
+        </div>
+      </div>
+
+      <div id="quiz-31-wrap" style="display:grid; gap:14px;">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;">
+            <div class="muted" id="q31-meta"></div>
+            <div class="row">
+              <button onclick="startQ31()">Nouvelle série</button>
+              <button onclick="resetSeen('31')">Reset historique</button>
+            </div>
+          </div>
+          <h2 id="q31-q"></h2>
+          <div id="q31-opts"></div>
+          <div id="q31-detail" class="detail-box" style="display:none;"></div>
+          <div class="row" style="margin-top:12px; justify-content:flex-end;">
+            <button id="q31-next" onclick="nextQ31()" disabled>Suivante</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">5 pièges à corriger en priorité</h3>
+          <div class="list" id="err-31"></div>
+        </div>
+      </div>
+
+      <div id="cours-31-wrap" class="card" style="display:none;">
+        <h3 style="margin-top:0;">Fiches de cours UE 3.1 (Modèles & fondements)</h3>
+        <div class="list" id="cours-31-list"></div>
+      </div>
+    </section>
+
+    <!-- UE 4.5 -->
+    <section id="ue-45" style="display:none; gap:14px;">
+      <div class="banner b-45">UE 4.5 — Cours détaillé & exercices corrigés</div>
+      <div class="card">
+        <h3 style="margin-top:0;">Fiches de cours UE 4.5</h3>
+        <div class="list" id="fiches-45"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Exercices (Vrai / Faux avec explication)</h3>
+        <div class="list" id="exo-45"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOARDS = {
+      coxal_ext: { label: "Coxal ext.", title: "Os coxal — Face externe", rule: "Repères + muscles / ligaments", img: "IMG_1270.jpeg", fiche: "Vue latérale : acétabulum (tendon réfléchi du droit fémoral au-dessus), EIAS, EIAI, crête iliaque (fessiers), tubérosité ischiatique (ischio-jambiers).", items: [{ id: 1, name: "Crête iliaque", x: 48, y: 12 }, { id: 2, name: "EIAS", x: 76, y: 27 }, { id: 3, name: "EIAI", x: 74, y: 39 }, { id: 4, name: "Acétabulum", x: 52, y: 54 }, { id: 5, name: "Tubérosité ischiatique", x: 38, y: 80 }] },
+      coxal_int: { label: "Coxal int.", title: "Os coxal — Face interne", rule: "Repères + muscles / ligaments", img: "IMG_1271.jpeg", fiche: "Vue médiale : fosse iliaque (muscle iliaque), surface auriculaire (articulation sacro-iliaque), ligne arquée, foramen obturé (membrane obturatrice).", items: [{ id: 1, name: "Fosse iliaque", x: 44, y: 26 }, { id: 2, name: "Surface auriculaire", x: 72, y: 36 }, { id: 3, name: "Ligne arquée", x: 52, y: 52 }, { id: 4, name: "Foramen obturé", x: 40, y: 74 }] },
+      tibia_ant: { label: "Tibia face", title: "Tibia droit — Vue de face", rule: "Muscles, tendons & ligaments", img: "IMG_1272.jpeg", fiche: "Tubérosité tibiale (tendon patellaire), patte d'oie en médial (sart
