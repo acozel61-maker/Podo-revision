@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodoRévision Strasbourg — Schémas 2D & Révision</title>
+  <title>PodoRévision Strasbourg — UE 1.3 (Révision & Quiz)</title>
   <style>
     :root {
-      --bg: #0f141b;
-      --panel: #171f29;
-      --panel-2: #1f2a38;
-      --text: #eef3f8;
-      --muted: #9fb0c3;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --err: #ef4444;
-      --warn: #f59e0b;
-      --border: #2c3b4e;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --rev: #0284c7;
+      --rev-bg: #e0f2fe;
+      --quiz: #7c3aed;
+      --quiz-bg: #ede9fe;
+      --ok: #15803d;
+      --err: #b91c1c;
     }
     * { box-sizing: border-box; }
     body {
@@ -29,8 +30,8 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(15, 20, 27, 0.95);
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
       padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
@@ -38,431 +39,416 @@
       align-items: center;
       justify-content: space-between;
     }
-    h1 { font-size: 1.05rem; margin: 0; }
-    .tabs, .subtabs, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    h1 { margin: 0; font-size: 1.05rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button {
-      background: var(--panel-2);
-      color: var(--text);
       border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 0.9rem;
       cursor: pointer;
     }
-    button.active {
-      background: var(--accent);
-      color: #08131a;
-      border-color: var(--accent);
+    .mode-btn.active-rev {
+      background: var(--rev);
+      color: #fff;
+      border-color: var(--rev);
+      font-weight: 600;
+    }
+    .mode-btn.active-quiz {
+      background: var(--quiz);
+      color: #fff;
+      border-color: var(--quiz);
+      font-weight: 600;
+    }
+    .bone-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
       font-weight: 600;
     }
     main {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 16px;
       display: grid;
       gap: 16px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
+    .banner {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
     }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    .banner-rev { background: var(--rev-bg); color: #0c4a6e; border-color: #7dd3fc; }
+    .banner-quiz { background: var(--quiz-bg); color: #4c1d95; border-color: #c4b5fd; }
     .card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
     }
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
     svg {
       width: 100%;
       height: auto;
-      background: #101720;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
       display: block;
     }
-    .bone-outline {
-      fill: #273444;
-      stroke: #cbd5e1;
-      stroke-width: 2.2;
-    }
-    .landmark-dot {
-      fill: #f8fafc;
-      stroke: #0f172a;
-      stroke-width: 1.5;
-    }
-    .layer-zone {
-      opacity: 0.32;
-      stroke: #ffffff;
-      stroke-width: 1.2;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-    .layer-zone.active {
-      opacity: 0.88;
-      stroke-width: 2.4;
-    }
-    .layer-zone.hidden-layer {
-      display: none;
-    }
-    .slot-box {
-      fill: #0b1118;
-      stroke: var(--warn);
-      stroke-width: 2;
-      stroke-dasharray: 5 3;
-      cursor: pointer;
-    }
-    .slot-box.ok { stroke: var(--ok); stroke-dasharray: none; fill: rgba(34,197,94,0.18); }
-    .slot-box.err { stroke: var(--err); stroke-dasharray: none; fill: rgba(239,68,68,0.18); }
-    .slot-text {
-      fill: var(--text);
-      font-size: 11px;
-      pointer-events: none;
-    }
-    .bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .bone-shape { fill: #e2e8f0; stroke: #334155; stroke-width: 2.2; }
+    .zone { opacity: 0.35; stroke: #0f172a; stroke-width: 1.4; cursor: pointer; }
+    .zone.active { opacity: 0.88; stroke-width: 2.6; }
+    .zone.hidden { display: none; }
+    .slot { fill: #fef9c3; stroke: #ca8a04; stroke-width: 2; stroke-dasharray: 5 3; cursor: pointer; }
+    .slot.ok { fill: #dcfce7; stroke: var(--ok); stroke-dasharray: none; }
+    .slot.err { fill: #fee2e2; stroke: var(--err); stroke-dasharray: none; }
     .chip {
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--panel-2);
       border: 1px solid var(--border);
+      background: #f8fafc;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
-    .chip.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
+    .chip.selected { border-color: var(--quiz); outline: 2px solid var(--quiz); background: var(--quiz-bg); }
     .chip.used { opacity: 0.4; }
+    .q-option {
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .q-option.ok { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .q-option.err { background: #fee2e2; border-color: var(--err); color: var(--err); font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .list { display: grid; gap: 8px; }
-    .item {
-      padding: 10px;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+    .list-item {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
       align-items: center;
-    }
-    .badge-ok { color: var(--ok); font-weight: 600; }
-    .badge-err { color: var(--err); font-weight: 600; }
-    textarea {
-      width: 100%;
-      min-height: 120px;
-      background: #0c1117;
-      color: var(--text);
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
-      font-family: inherit;
+      background: #f8fafc;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>PodoRévision Strasbourg — 2D Net</h1>
-    <div class="tabs">
-      <button id="tab-ue13" class="active" onclick="setTab('ue13')">UE 1.3 Anatomie (2D)</button>
-      <button id="tab-ue31" onclick="setTab('ue31')">UE 3.1 Erreurs & Coach</button>
+    <h1>PodoRévision — UE 1.3 Anatomie</h1>
+    <div class="row">
+      <button id="btn-rev" class="mode-btn active-rev" onclick="setSection('rev')">1. Révision (Schémas & Calques)</button>
+      <button id="btn-quiz" class="mode-btn" onclick="setSection('quiz')">2. Quiz (Questions renouvelées)</button>
     </div>
   </header>
 
-  <main id="view-ue13">
+  <main>
     <div class="card">
-      <div class="subtabs" id="bone-buttons"></div>
-      <div style="height:8px"></div>
-      <div class="subtabs">
-        <button id="mode-layers" class="active" onclick="setMode('layers')">Calques 2D</button>
-        <button id="mode-tap" onclick="setMode('tap')">Schéma à trous (Tap-to-place)</button>
-        <button onclick="toggleAllLayers()">Afficher / Masquer tout</button>
-        <button onclick="resetTap()">Réinitialiser trous</button>
-      </div>
+      <div class="row" id="bone-bar"></div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h2 id="bone-title">Os coxal</h2>
-        <p class="muted" id="bone-rule"></p>
-        <svg id="schema-svg" viewBox="0 0 640 360" aria-label="Schéma anatomique 2D"></svg>
-        <div id="tap-bank-wrap" style="display:none">
-          <p class="muted" style="margin:10px 0 4px">1. Touche un terme, puis touche une zone en pointillés sur le schéma.</p>
-          <div class="bank" id="tap-bank"></div>
-          <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
-            <button onclick="checkTap()">Vérifier</button>
-            <span id="tap-score" class="muted"></span>
+    <!-- SECTION REVISION -->
+    <section id="section-rev" style="display:grid; gap:14px;">
+      <div class="banner banner-rev">MODE RÉVISION — Lecture libre des repères, calques et placement guidé</div>
+      <div class="grid">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <div>
+              <h2 id="rev-title" style="margin:0;">Os coxal</h2>
+              <div class="muted" id="rev-rule"></div>
+            </div>
+            <div class="row">
+              <button id="rev-mode-layers" class="bone-btn active" onclick="setRevMode('layers')">Calques</button>
+              <button id="rev-mode-tap" class="bone-btn" onclick="setRevMode('tap')">Tap-to-place</button>
+            </div>
+          </div>
+          <svg id="rev-svg" viewBox="0 0 640 350"></svg>
+          <div id="tap-area" style="display:none; margin-top:10px;">
+            <div class="row" id="tap-bank"></div>
+            <div class="row" style="margin-top:10px;">
+              <button onclick="checkTap()">Corriger le schéma</button>
+              <button onclick="resetTap()">Effacer</button>
+              <span id="tap-result" class="muted"></span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card">
-        <h3>Calques & repères</h3>
-        <div class="list" id="layer-list"></div>
-        <h3 style="margin-top:14px">Prompt rapide pour l'IA</h3>
-        <textarea id="ai-prompt-13" readonly></textarea>
-        <div style="margin-top:8px">
-          <button onclick="copyPrompt('ai-prompt-13')">Copier le prompt</button>
+        <div class="card">
+          <h3 style="margin-top:0;">Calques de l'os</h3>
+          <div class="list" id="layer-controls"></div>
         </div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <main id="view-ue31" style="display:none">
-    <div class="card">
-      <h2>UE 3.1 — Points à corriger en priorité</h2>
-      <div class="list" id="ue31-errors"></div>
-    </div>
-    <div class="card">
-      <h3>Prompt oral / quiz à coller</h3>
-      <textarea id="ai-prompt-31" readonly></textarea>
-      <div style="margin-top:8px; display:flex; gap:8px;">
-        <button onclick="copyPrompt('ai-prompt-31')">Copier le prompt UE 3.1</button>
-        <button onclick="speakSummary()">Lire à voix haute</button>
+    <!-- SECTION QUIZ -->
+    <section id="section-quiz" style="display:none; gap:14px;">
+      <div class="banner banner-quiz">MODE QUIZ — Tirage anti-répétition (priorité aux questions jamais vues)</div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <div class="muted" id="quiz-meta">Question 1 / 5</div>
+          <div class="row">
+            <button onclick="startNewQuizSeries()">Nouvelle série (sans répétition)</button>
+            <button onclick="resetQuestionHistory()">Reset historique</button>
+          </div>
+        </div>
+        <h2 id="quiz-question" style="margin:8px 0 12px;"></h2>
+        <div id="quiz-options"></div>
+        <div class="row" style="margin-top:14px; justify-content:space-between;">
+          <div id="quiz-feedback" class="muted"></div>
+          <button id="quiz-next" onclick="nextQuestion()" disabled>Question suivante</button>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <script>
     const BONES = {
       coxal: {
-        name: "Os coxal (Face externe & interne)",
-        rule: "Règle : repères osseux + muscles / ligaments.",
-        landmarks: [
-          { x: 155, y: 78, label: "Crête iliaque" },
-          { x: 225, y: 120, label: "EIAS" },
-          { x: 232, y: 165, label: "EIAI" },
-          { x: 175, y: 215, label: "Acétabulum" },
-          { x: 145, y: 295, label: "Tubérosité ischiatique" },
-          { x: 470, y: 155, label: "Surface auriculaire" },
-          { x: 430, y: 245, label: "Ligne arquée" }
-        ],
+        label: "Os coxal",
+        rule: "Repères osseux + muscles / ligaments (face externe & interne)",
         layers: [
-          { id: "fessiers", name: "Glutéaux (grand, moyen, petit)", color: "#ef4444", d: "M85,95 Q165,45 235,115 L195,180 L95,170 Z" },
-          { id: "droit_fem", name: "Droit fémoral (direct / réfléchi)", color: "#f59e0b", d: "M215,155 L252,172 L225,205 L198,185 Z" },
-          { id: "iliaque", name: "Muscle iliaque (face interne)", color: "#3b82f6", d: "M375,110 Q450,70 495,130 L450,220 L385,205 Z" },
-          { id: "obturateur", name: "Obturateur interne / membrane", color: "#10b981", d: "M425,250 L505,255 L495,315 L418,308 Z" }
+          { id: "gluteaux", name: "Glutéaux (grand, moyen, petit)", color: "#ef4444", d: "M90,90 Q165,45 235,115 L195,175 L95,165 Z" },
+          { id: "droit_fem", name: "Droit fémoral (direct / réfléchi)", color: "#f59e0b", d: "M212,152 L248,170 L225,202 L198,182 Z" },
+          { id: "iliaque", name: "Muscle iliaque (face interne)", color: "#3b82f6", d: "M375,105 Q450,70 495,130 L450,215 L385,200 Z" },
+          { id: "obturateur", name: "Obturateur interne / membrane", color: "#10b981", d: "M425,245 L505,250 L495,308 L418,302 Z" }
+        ],
+        landmarks: [
+          { x: 155, y: 78, text: "Crête iliaque" },
+          { x: 225, y: 120, text: "EIAS" },
+          { x: 175, y: 215, text: "Acétabulum" },
+          { x: 465, y: 150, text: "Surface auriculaire" }
         ],
         slots: [
-          { x: 265, y: 65, answer: "Crête iliaque" },
-          { x: 265, y: 125, answer: "EIAS" },
-          { x: 265, y: 215, answer: "Acétabulum" },
-          { x: 525, y: 155, answer: "Surface auriculaire" }
+          { x: 265, y: 65, ans: "Crête iliaque" },
+          { x: 265, y: 125, ans: "EIAS" },
+          { x: 265, y: 215, ans: "Acétabulum" },
+          { x: 520, y: 150, ans: "Surface auriculaire" }
         ]
       },
       femur: {
-        name: "Fémur (Muscles & insertions)",
-        rule: "Règle : muscles, tendons et ligaments uniquement.",
-        landmarks: [],
+        label: "Fémur",
+        rule: "Muscles, tendons et ligaments uniquement",
         layers: [
-          { id: "piriforme", name: "Piriforme & moyen fessier", color: "#ef4444", d: "M220,75 L315,75 L305,115 L235,115 Z" },
-          { id: "vastes", name: "Vaste latéral / médial / intermédiaire", color: "#38bdf8", d: "M250,120 L315,120 L335,285 L235,285 Z" },
-          { id: "gastro", name: "Gastrocnémiens & plantaire", color: "#a855f7", d: "M225,285 L345,285 L335,335 L235,335 Z" }
+          { id: "piri", name: "Piriforme & moyen fessier", color: "#ef4444", d: "M220,75 L315,75 L305,115 L235,115 Z" },
+          { id: "vastes", name: "Vastes (latéral, médial, intermédiaire)", color: "#0284c7", d: "M250,120 L315,120 L335,280 L235,280 Z" },
+          { id: "gastro", name: "Gastrocnémiens & plantaire", color: "#8b5cf6", d: "M225,282 L345,282 L335,330 L235,330 Z" }
         ],
+        landmarks: [],
         slots: [
-          { x: 365, y: 95, answer: "Piriforme & moyen fessier" },
-          { x: 365, y: 205, answer: "Vaste latéral / médial / intermédiaire" },
-          { x: 365, y: 310, answer: "Gastrocnémiens & plantaire" }
+          { x: 365, y: 95, ans: "Piriforme & moyen fessier" },
+          { x: 365, y: 205, ans: "Vastes (latéral, médial, intermédiaire)" },
+          { x: 365, y: 305, ans: "Gastrocnémiens & plantaire" }
         ]
       },
       patella: {
-        name: "Patella (Insertions & rétinaculums)",
-        rule: "Règle : muscles, tendons et ligaments uniquement.",
-        landmarks: [],
+        label: "Patella",
+        rule: "Insertions tendineuses & rétinaculums",
         layers: [
-          { id: "quad", name: "Tendon quadricipital (droit fémoral + vastes)", color: "#ef4444", d: "M250,55 L390,55 L370,125 L270,125 Z" },
-          { id: "retin", name: "Rétinaculums patellaires médial & latéral", color: "#f59e0b", d: "M185,155 L265,145 L265,220 L185,230 Z" },
-          { id: "pat_lig", name: "Tendon patellaire", color: "#22c55e", d: "M275,230 L365,230 L350,325 L290,325 Z" }
+          { id: "quad", name: "Tendon quadricipital", color: "#ef4444", d: "M250,55 L390,55 L370,125 L270,125 Z" },
+          { id: "ret", name: "Rétinaculums patellaires", color: "#f59e0b", d: "M185,155 L265,145 L265,220 L185,230 Z" },
+          { id: "lig", name: "Tendon patellaire", color: "#16a34a", d: "M275,230 L365,230 L350,320 L290,320 Z" }
         ],
+        landmarks: [],
         slots: [
-          { x: 420, y: 90, answer: "Tendon quadricipital (droit fémoral + vastes)" },
-          { x: 420, y: 185, answer: "Rétinaculums patellaires médial & latéral" },
-          { x: 420, y: 280, answer: "Tendon patellaire" }
+          { x: 415, y: 90, ans: "Tendon quadricipital" },
+          { x: 415, y: 185, ans: "Rétinaculums patellaires" },
+          { x: 415, y: 275, ans: "Tendon patellaire" }
         ]
       },
       tibia: {
-        name: "Tibia (Muscles & insertions)",
-        rule: "Règle : muscles, tendons et ligaments uniquement.",
-        landmarks: [],
+        label: "Tibia",
+        rule: "Muscles, tendons et ligaments uniquement",
         layers: [
-          { id: "patte_oie", name: "Patte d'oie (sartorius, gracile, semi-tendineux)", color: "#f59e0b", d: "M330,115 L395,120 L385,175 L325,170 Z" },
-          { id: "tib_ant", name: "Tibial antérieur", color: "#38bdf8", d: "M240,175 L295,175 L285,295 L245,295 Z" },
-          { id: "soleaire", name: "Soléaire / LFO / LFH (postérieur)", color: "#ef4444", d: "M310,180 L365,180 L360,305 L315,305 Z" }
+          { id: "oie", name: "Patte d'oie", color: "#f59e0b", d: "M330,115 L395,120 L385,175 L325,170 Z" },
+          { id: "ta", name: "Tibial antérieur", color: "#0284c7", d: "M240,175 L295,175 L285,295 L245,295 Z" },
+          { id: "sol", name: "Soléaire / LFO / LFH", color: "#ef4444", d: "M310,180 L365,180 L360,305 L315,305 Z" }
         ],
+        landmarks: [],
         slots: [
-          { x: 425, y: 145, answer: "Patte d'oie (sartorius, gracile, semi-tendineux)" },
-          { x: 425, y: 230, answer: "Tibial antérieur" },
-          { x: 425, y: 295, answer: "Soléaire / LFO / LFH (postérieur)" }
+          { x: 420, y: 145, ans: "Patte d'oie" },
+          { x: 420, y: 235, ans: "Tibial antérieur" },
+          { x: 420, y: 295, ans: "Soléaire / LFO / LFH" }
         ]
       },
       fibula: {
-        name: "Fibula (Muscles & ligaments)",
-        rule: "Règle : muscles, tendons et ligaments uniquement.",
-        landmarks: [],
+        label: "Fibula",
+        rule: "Muscles, tendons et ligaments uniquement",
         layers: [
-          { id: "fibulaires", name: "Long & court fibulaires", color: "#ef4444", d: "M250,95 L295,95 L290,265 L255,265 Z" },
-          { id: "extenseurs", name: "LEO, LEH & 3e fibulaire", color: "#3b82f6", d: "M310,120 L350,120 L345,265 L315,265 Z" },
-          { id: "lig_lat", name: "Ligaments talo-fibulaires & calcanéo-fibulaire", color: "#22c55e", d: "M255,275 L345,275 L330,335 L270,335 Z" }
+          { id: "fib", name: "Long & court fibulaires", color: "#ef4444", d: "M250,95 L295,95 L290,265 L255,265 Z" },
+          { id: "ext", name: "LEO, LEH & 3e fibulaire", color: "#2563eb", d: "M310,120 L350,120 L345,265 L315,265 Z" },
+          { id: "ligf", name: "Ligaments latéraux de cheville", color: "#16a34a", d: "M255,275 L345,275 L330,330 L270,330 Z" }
         ],
+        landmarks: [],
         slots: [
-          { x: 390, y: 150, answer: "Long & court fibulaires" },
-          { x: 390, y: 215, answer: "LEO, LEH & 3e fibulaire" },
-          { x: 390, y: 305, answer: "Ligaments talo-fibulaires & calcanéo-fibulaire" }
+          { x: 390, y: 150, ans: "Long & court fibulaires" },
+          { x: 390, y: 215, ans: "LEO, LEH & 3e fibulaire" },
+          { x: 390, y: 300, ans: "Ligaments latéraux de cheville" }
         ]
       },
       calcaneus: {
-        name: "Calcanéus (Insertions principales)",
-        rule: "Règle : muscles, tendons et aponévroses uniquement.",
-        landmarks: [],
+        label: "Calcanéus",
+        rule: "Insertions tendineuses & plantaires",
         layers: [
-          { id: "achille", name: "Tendon calcanéen (d'Achille)", color: "#ef4444", d: "M120,125 L195,125 L215,210 L145,220 Z" },
-          { id: "plantaire", name: "Aponévrose plantaire & court fléchisseur", color: "#f59e0b", d: "M165,245 L445,245 L430,295 L180,295 Z" },
-          { id: "abd_hal", name: "Abducteur de l'hallux / 5e orteil", color: "#22c55e", d: "M210,190 L435,190 L445,235 L220,235 Z" }
+          { id: "ach", name: "Tendon calcanéen", color: "#ef4444", d: "M120,125 L195,125 L215,210 L145,220 Z" },
+          { id: "abd", name: "Abducteur de l'hallux / 5e", color: "#16a34a", d: "M210,190 L435,190 L445,235 L220,235 Z" },
+          { id: "apo", name: "Aponévrose plantaire", color: "#f59e0b", d: "M165,245 L445,245 L430,295 L180,295 Z" }
         ],
+        landmarks: [],
         slots: [
-          { x: 470, y: 165, answer: "Tendon calcanéen (d'Achille)" },
-          { x: 470, y: 220, answer: "Abducteur de l'hallux / 5e orteil" },
-          { x: 470, y: 275, answer: "Aponévrose plantaire & court fléchisseur" }
+          { x: 470, y: 165, ans: "Tendon calcanéen" },
+          { x: 470, y: 215, ans: "Abducteur de l'hallux / 5e" },
+          { x: 470, y: 270, ans: "Aponévrose plantaire" }
         ]
       }
     };
 
-    const UE31_ERRORS = [
-      { q: "Clé POD", mine: "Podoscope connecté", ok: "Autoclave de classe B" },
-      { q: "Diabète grade 3", mine: "5 séances / an", ok: "8 séances / an" },
-      { q: "Ordre (2002)", mine: "Convention HAS", ok: "Suppression temporaire de l'Ordre" },
-      { q: "Adaptation fonction", mine: "Déficience organique", ok: "Réadaptation fonctionnelle" },
-      { q: "Rôle du DMP", mine: "Cotations diabète", ok: "Continuité et partage d'infos" }
+    const QUESTION_BANK = [
+      { id: "q1", bone: "coxal", q: "Quel repère se situe sur la face interne de l'os coxal ?", opts: ["Surface auriculaire", "Épine iliaque antéro-inférieure", "Tubérosité ischiatique"], ans: "Surface auriculaire" },
+      { id: "q2", bone: "coxal", q: "Quel tendon du droit fémoral s'insère au-dessus de l'acétabulum ?", opts: ["Tendon réfléchi", "Tendon patellaire", "Ligament sacro-tubéral"], ans: "Tendon réfléchi" },
+      { id: "q3", bone: "femur", q: "Quels muscles s'insèrent sur la face postérieure des condyles fémoraux ?", opts: ["Gastrocnémiens", "Tibial antérieur", "Long fibulaire"], ans: "Gastrocnémiens" },
+      { id: "q4", bone: "patella", q: "Quelle structure prolonge la patella vers la tubérosité tibiale ?", opts: ["Tendon patellaire", "Ligne arquée", "Membrane interosseuse"], ans: "Tendon patellaire" },
+      { id: "q5", bone: "tibia", q: "Quels muscles forment la patte d'oie sur le tibia ?", opts: ["Sartorius, gracile, semi-tendineux", "Piriforme, obturateur, carré", "Long et court fibulaires"], ans: "Sartorius, gracile, semi-tendineux" },
+      { id: "q6", bone: "fibula", q: "Quel muscle longe la face externe de la fibula avec le long fibulaire ?", opts: ["Court fibulaire", "Soléaire", "Muscle iliaque"], ans: "Court fibulaire" },
+      { id: "q7", bone: "calcaneus", q: "Quel tendon s'insère sur la face postérieure du calcanéus ?", opts: ["Tendon calcanéen", "Tendon quadricipital", "Biceps fémoral"], ans: "Tendon calcanéen" },
+      { id: "q8", bone: "coxal", q: "Quelle structure ferme en grande partie le foramen obturé ?", opts: ["Membrane obturatrice", "Labrum acétabulaire", "Rétinaculum"], ans: "Membrane obturatrice" }
     ];
 
+    const STORAGE_KEY = "podorevision_ue13_seen_v1";
     let currentBone = "coxal";
-    let mode = "layers";
+    let section = "rev";
+    let revMode = "layers";
     let hiddenLayers = new Set();
     let activeLayer = null;
     let selectedChip = null;
-    let placedSlots = {};
+    let placed = {};
+    let quizSeries = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
 
-    function init() {
-      const wrap = document.getElementById("bone-buttons");
-      Object.entries(BONES).forEach(([key, b]) => {
-        const btn = document.createElement("button");
-        btn.id = "bone-" + key;
-        btn.textContent = b.name.split(" ")[0] + (key === "coxal" ? " coxal" : "");
-        if (key === currentBone) btn.classList.add("active");
-        btn.onclick = () => selectBone(key);
-        wrap.appendChild(btn);
-      });
-
-      const errList = document.getElementById("ue31-errors");
-      UE31_ERRORS.forEach(e => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `<div><strong>${e.q}</strong><div class="muted"><span class="badge-err">Erreur :</span> ${e.mine}</div></div><div class="badge-ok">${e.ok}</div>`;
-        errList.appendChild(div);
-      });
-
-      document.getElementById("ai-prompt-31").value =
-        "Interroge-moi à l'oral sur l'UE 3.1 en pédicurie-podologie, une question à la fois, en insistant sur mes erreurs : " +
-        UE31_ERRORS.map(e => `${e.q} (${e.ok})`).join(", ") + ".";
-
-      render();
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function setTab(tab) {
-      document.getElementById("tab-ue13").classList.toggle("active", tab === "ue13");
-      document.getElementById("tab-ue31").classList.toggle("active", tab === "ue31");
-      document.getElementById("view-ue13").style.display = tab === "ue13" ? "" : "none";
-      document.getElementById("view-ue31").style.display = tab === "ue31" ? "" : "none";
+    function getSeenIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+
+    function saveSeenId(id) {
+      const seen = getSeenIds();
+      seen.add(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...seen]));
+    }
+
+    function resetQuestionHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      startNewQuizSeries();
+    }
+
+    function initBonesBar() {
+      const bar = document.getElementById("bone-bar");
+      bar.innerHTML = "";
+      Object.entries(BONES).forEach(([key, b]) => {
+        const btn = document.createElement("button");
+        btn.id = "bonebtn-" + key;
+        btn.className = "bone-btn" + (key === currentBone ? " active" : "");
+        btn.textContent = b.label;
+        btn.onclick = () => selectBone(key);
+        bar.appendChild(btn);
+      });
     }
 
     function selectBone(key) {
       currentBone = key;
       activeLayer = null;
       selectedChip = null;
-      placedSlots = {};
-      document.querySelectorAll("#bone-buttons button").forEach(b => b.classList.remove("active"));
-      document.getElementById("bone-" + key).classList.add("active");
-      render();
+      placed = {};
+      document.querySelectorAll(".bone-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("bonebtn-" + key)?.classList.add("active");
+      renderRevision();
+      startNewQuizSeries();
     }
 
-    function setMode(m) {
-      mode = m;
-      document.getElementById("mode-layers").classList.toggle("active", m === "layers");
-      document.getElementById("mode-tap").classList.toggle("active", m === "tap");
-      document.getElementById("tap-bank-wrap").style.display = m === "tap" ? "" : "none";
-      render();
+    function setSection(sec) {
+      section = sec;
+      document.getElementById("btn-rev").className = "mode-btn" + (sec === "rev" ? " active-rev" : "");
+      document.getElementById("btn-quiz").className = "mode-btn" + (sec === "quiz" ? " active-quiz" : "");
+      document.getElementById("section-rev").style.display = sec === "rev" ? "grid" : "none";
+      document.getElementById("section-quiz").style.display = sec === "quiz" ? "grid" : "none";
+      if (sec === "quiz" && quizSeries.length === 0) startNewQuizSeries();
     }
 
-    function toggleAllLayers() {
+    function setRevMode(m) {
+      revMode = m;
+      document.getElementById("rev-mode-layers").classList.toggle("active", m === "layers");
+      document.getElementById("rev-mode-tap").classList.toggle("active", m === "tap");
+      document.getElementById("tap-area").style.display = m === "tap" ? "block" : "none";
+      renderRevision();
+    }
+
+    function renderRevision() {
       const bone = BONES[currentBone];
-      const allHidden = bone.layers.every(l => hiddenLayers.has(l.id));
-      hiddenLayers.clear();
-      if (!allHidden) bone.layers.forEach(l => hiddenLayers.add(l.id));
-      render();
-    }
+      document.getElementById("rev-title").textContent = bone.label;
+      document.getElementById("rev-rule").textContent = bone.rule;
 
-    function resetTap() {
-      placedSlots = {};
-      selectedChip = null;
-      document.getElementById("tap-score").textContent = "";
-      render();
-    }
-
-    function render() {
-      const bone = BONES[currentBone];
-      document.getElementById("bone-title").textContent = bone.name;
-      document.getElementById("bone-rule").textContent = bone.rule;
-
-      const svg = document.getElementById("schema-svg");
+      const svg = document.getElementById("rev-svg");
       svg.innerHTML = "";
-
       if (currentBone === "coxal") {
-        svg.innerHTML += `<ellipse cx="165" cy="195" rx="115" ry="135" class="bone-outline"/>`;
-        svg.innerHTML += `<ellipse cx="445" cy="195" rx="105" ry="130" class="bone-outline"/>`;
-        svg.innerHTML += `<text x="165" y="34" fill="#9fb0c3" font-size="13" text-anchor="middle">Face externe</text>`;
-        svg.innerHTML += `<text x="445" y="34" fill="#9fb0c3" font-size="13" text-anchor="middle">Face interne</text>`;
+        svg.innerHTML += `<ellipse cx="165" cy="190" rx="115" ry="130" class="bone-shape"/>`;
+        svg.innerHTML += `<ellipse cx="445" cy="190" rx="105" ry="125" class="bone-shape"/>`;
+        svg.innerHTML += `<text x="165" y="34" text-anchor="middle" fill="#334155" font-size="13">Face externe</text>`;
+        svg.innerHTML += `<text x="445" y="34" text-anchor="middle" fill="#334155" font-size="13">Face interne</text>`;
       } else {
-        svg.innerHTML += `<rect x="215" y="45" width="165" height="295" rx="48" class="bone-outline"/>`;
+        svg.innerHTML += `<rect x="215" y="45" width="165" height="285" rx="46" class="bone-shape"/>`;
       }
 
       bone.layers.forEach(l => {
-        const isHidden = hiddenLayers.has(l.id);
-        const isActive = activeLayer === l.id;
-        svg.innerHTML += `<path d="${l.d}" fill="${l.color}" class="layer-zone ${isHidden ? "hidden-layer" : ""} ${isActive ? "active" : ""}" onclick="toggleLayer('${l.id}')"/>`;
+        const cls = "zone" + (hiddenLayers.has(l.id) ? " hidden" : "") + (activeLayer === l.id ? " active" : "");
+        svg.innerHTML += `<path d="${l.d}" fill="${l.color}" class="${cls}" onclick="toggleLayer('${l.id}')"/>`;
       });
 
-      if (mode === "layers") {
+      if (revMode === "layers") {
         bone.landmarks.forEach(pt => {
-          svg.innerHTML += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" class="landmark-dot"/>`;
-          svg.innerHTML += `<text x="${pt.x + 8}" y="${pt.y + 4}" fill="#e2e8f0" font-size="11">${pt.label}</text>`;
+          svg.innerHTML += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="#0f172a"/>`;
+          svg.innerHTML += `<text x="${pt.x + 8}" y="${pt.y + 4}" fill="#0f172a" font-size="11" font-weight="600">${pt.text}</text>`;
         });
       } else {
-        bone.slots.forEach((s, idx) => {
-          const val = placedSlots[idx] || "";
-          const cls = s._status ? "slot-box " + s._status : "slot-box";
-          svg.innerHTML += `<rect x="${s.x}" y="${s.y - 18}" width="155" height="28" rx="6" class="${cls}" onclick="placeInSlot(${idx})"/>`;
-          svg.innerHTML += `<text x="${s.x + 8}" y="${s.y}" class="slot-text">${val ? val.slice(0, 24) : "Zone " + (idx + 1)}</text>`;
+        bone.slots.forEach((s, i) => {
+          const val = placed[i] || "";
+          const cls = "slot" + (s._st ? " " + s._st : "");
+          svg.innerHTML += `<rect x="${s.x}" y="${s.y - 17}" width="155" height="28" rx="6" class="${cls}" onclick="placeSlot(${i})"/>`;
+          svg.innerHTML += `<text x="${s.x + 8}" y="${s.y + 1}" fill="#0f172a" font-size="11">${val ? val.slice(0, 23) : "Zone " + (i + 1)}</text>`;
         });
       }
 
-      const list = document.getElementById("layer-list");
+      const list = document.getElementById("layer-controls");
       list.innerHTML = "";
       bone.layers.forEach(l => {
         const isHidden = hiddenLayers.has(l.id);
         const row = document.createElement("div");
-        row.className = "item";
+        row.className = "list-item";
         row.innerHTML = `<span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${l.color};margin-right:8px;"></span>${l.name}</span>`;
         const btn = document.createElement("button");
         btn.textContent = isHidden ? "Afficher" : "Masquer";
         btn.onclick = () => {
           if (hiddenLayers.has(l.id)) hiddenLayers.delete(l.id);
           else hiddenLayers.add(l.id);
-          render();
+          renderRevision();
         };
         row.appendChild(btn);
         list.appendChild(row);
@@ -470,64 +456,122 @@
 
       const bank = document.getElementById("tap-bank");
       bank.innerHTML = "";
-      const usedSet = new Set(Object.values(placedSlots));
+      const used = new Set(Object.values(placed));
       bone.slots.forEach(s => {
-        const chip = document.createElement("div");
-        chip.className = "chip" + (selectedChip === s.answer ? " selected" : "") + (usedSet.has(s.answer) ? " used" : "");
-        chip.textContent = s.answer;
+        const chip = document.createElement("button");
+        chip.className = "chip" + (selectedChip === s.ans ? " selected" : "") + (used.has(s.ans) ? " used" : "");
+        chip.textContent = s.ans;
         chip.onclick = () => {
-          selectedChip = selectedChip === s.answer ? null : s.answer;
-          render();
+          selectedChip = selectedChip === s.ans ? null : s.ans;
+          renderRevision();
         };
         bank.appendChild(chip);
       });
-
-      document.getElementById("ai-prompt-13").value =
-        `Fais-moi réviser à l'oral l'os suivant : ${bone.name}. Pose-moi 3 questions courtes (insertions, pièges, orientation) et attends ma réponse.`;
     }
 
     function toggleLayer(id) {
       activeLayer = activeLayer === id ? null : id;
-      render();
+      renderRevision();
     }
 
-    function placeInSlot(idx) {
+    function placeSlot(i) {
       if (!selectedChip) return;
-      delete BONES[currentBone].slots[idx]._status;
-      placedSlots[idx] = selectedChip;
+      delete BONES[currentBone].slots[i]._st;
+      placed[i] = selectedChip;
       selectedChip = null;
-      render();
+      renderRevision();
     }
 
     function checkTap() {
       const slots = BONES[currentBone].slots;
       let ok = 0;
-      slots.forEach((s, idx) => {
-        if (placedSlots[idx] === s.answer) {
-          s._status = "ok";
-          ok++;
-        } else {
-          s._status = "err";
-        }
+      slots.forEach((s, i) => {
+        if (placed[i] === s.ans) { s._st = "ok"; ok++; }
+        else { s._st = "err"; }
       });
-      document.getElementById("tap-score").textContent = `Score : ${ok} / ${slots.length}`;
-      render();
+      document.getElementById("tap-result").textContent = `Score : ${ok} / ${slots.length}`;
+      renderRevision();
     }
 
-    function copyPrompt(id) {
-      const el = document.getElementById(id);
-      navigator.clipboard?.writeText(el.value);
+    function resetTap() {
+      placed = {};
+      selectedChip = null;
+      BONES[currentBone].slots.forEach(s => delete s._st);
+      document.getElementById("tap-result").textContent = "";
+      renderRevision();
     }
 
-    function speakSummary() {
-      if (!("speechSynthesis" in window)) return;
-      const u = new SpeechSynthesisUtterance(document.getElementById("ai-prompt-31").value);
-      u.lang = "fr-FR";
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
+    function startNewQuizSeries() {
+      const seen = getSeenIds();
+      const boneSpecific = QUESTION_BANK.filter(q => q.bone === currentBone);
+      const others = QUESTION_BANK.filter(q => q.bone !== currentBone);
+      const pool = [...shuffle(boneSpecific), ...shuffle(others)];
+
+      const unseen = pool.filter(q => !seen.has(q.id));
+      const alreadySeen = pool.filter(q => seen.has(q.id));
+      const ordered = unseen.length >= 5 ? unseen : [...unseen, ...alreadySeen];
+
+      quizSeries = ordered.slice(0, 5);
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
     }
 
-    init();
+    function renderQuiz() {
+      const item = quizSeries[quizIndex];
+      if (!item) return;
+      quizAnswered = false;
+      const seenCount = getSeenIds().size;
+      document.getElementById("quiz-meta").textContent =
+        `Question ${quizIndex + 1} / ${quizSeries.length} • Score : ${quizScore} • Déjà vues : ${seenCount}/${QUESTION_BANK.length}`;
+      document.getElementById("quiz-question").textContent = item.q;
+      document.getElementById("quiz-feedback").textContent = "";
+      document.getElementById("quiz-next").disabled = true;
+
+      const wrap = document.getElementById("quiz-options");
+      wrap.innerHTML = "";
+      shuffle(item.opts).forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "q-option";
+        btn.textContent = opt;
+        btn.onclick = () => answerQuiz(btn, opt, item);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function answerQuiz(btn, opt, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      saveSeenId(item.id);
+      const buttons = [...document.querySelectorAll(".q-option")];
+      buttons.forEach(b => {
+        if (b.textContent === item.ans) b.classList.add("ok");
+        else if (b === btn) b.classList.add("err");
+        b.disabled = true;
+      });
+      if (opt === item.ans) {
+        quizScore++;
+        document.getElementById("quiz-feedback").textContent = "Bonne réponse.";
+      } else {
+        document.getElementById("quiz-feedback").textContent = `À retenir : ${item.ans}`;
+      }
+      document.getElementById("quiz-next").disabled = false;
+      document.getElementById("quiz-next").textContent =
+        quizIndex === quizSeries.length - 1 ? "Relancer une série" : "Question suivante";
+    }
+
+    function nextQuestion() {
+      if (quizIndex < quizSeries.length - 1) {
+        quizIndex++;
+        renderQuiz();
+      } else {
+        startNewQuizSeries();
+      }
+    }
+
+    initBonesBar();
+    renderRevision();
+    startNewQuizSeries();
   </script>
 </body>
 </html>
