@@ -3,243 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodoRévision Strasbourg — Cours & Quiz</title>
+  <title>PodoRévision Strasbourg</title>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --ue13: #0284c7;
-      --ue13-bg: #e0f2fe;
-      --ue31: #6d28d9;
-      --ue31-bg: #ede9fe;
-      --ue45: #0f766e;
-      --ue45-bg: #ccfbf1;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --err: #b91c1c;
-      --err-bg: #fee2e2;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 2px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    h1 { margin: 0; font-size: 1.05rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .nav-13.active { background: var(--ue13); color: #fff; border-color: var(--ue13); font-weight: 600; }
-    .nav-31.active { background: var(--ue31); color: #fff; border-color: var(--ue31); font-weight: 600; }
-    .nav-45.active { background: var(--ue45); color: #fff; border-color: var(--ue45); font-weight: 600; }
-    .sub-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 600; }
-    main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .banner { border-radius: 10px; padding: 10px 14px; font-weight: 600; border: 1px solid var(--border); }
-    .b-13 { background: var(--ue13-bg); color: #0c4a6e; border-color: #7dd3fc; }
-    .b-31 { background: var(--ue31-bg); color: #4c1d95; border-color: #c4b5fd; }
-    .b-45 { background: var(--ue45-bg); color: #115e59; border-color: #5eead4; }
-    .grid-13 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-    @media (max-width: 900px) { .grid-13 { grid-template-columns: 1fr; } }
-
-    .stage { position: relative; width: 100%; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-height: 260px; }
-    .stage img { width: 100%; height: auto; display: block; }
-    .missing { padding: 28px 16px; text-align: center; color: var(--muted); }
-    .pin {
-      position: absolute; transform: translate(-50%, -50%);
-      width: 30px; height: 30px; border-radius: 999px;
-      background: var(--ue13); color: #fff; border: 2px solid #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    }
-    .pin.active { background: #0f172a; transform: translate(-50%, -50%) scale(1.12); }
-    .pin.ok { background: var(--ok); }
-    .pin.err { background: var(--err); }
-    .pin.placed { background: var(--ue45); }
-
-    .list { display: grid; gap: 8px; }
-    .item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; cursor: pointer; }
-    .item.active { border-color: var(--ue13); background: var(--ue13-bg); font-weight: 600; }
-    .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; font-size: 0.85rem; }
-    .chip.selected { border-color: var(--ue45); outline: 2px solid var(--ue45); background: var(--ue45-bg); }
-    .chip.used { opacity: 0.4; }
-    .opt { width: 100%; text-align: left; margin-top: 8px; padding: 11px 12px; border-radius: 10px; }
-    .opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
-    .opt.err { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 600; }
-    .fiche { border-left: 4px solid var(--ue45); padding: 12px 14px; background: #f8fafc; border-radius: 8px; }
-    .detail-box { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; }
-    .detail-box.ok { background: var(--ok-bg); border-color: #86efac; color: #14532d; }
-    .detail-box.err { background: var(--err-bg); border-color: #fca5a5; color: #7f1d1d; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    ul { margin: 6px 0 0 18px; padding: 0; }
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f4f6f9;color:#0f172a}
+    header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #cbd5e1;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:1.05rem}
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    button{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:8px;padding:8px 12px;font-size:.9rem;cursor:pointer}
+    button.on{background:#0284c7;color:#fff;border-color:#0284c7;font-weight:600}
+    button.on31{background:#6d28d9;color:#fff;border-color:#6d28d9;font-weight:600}
+    button.on45{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:600}
+    button.dark{background:#0f172a;color:#fff;border-color:#0f172a;font-weight:600}
+    main{max-width:1140px;margin:0 auto;padding:16px;display:grid;gap:14px}
+    .card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px}
+    .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .stage{position:relative;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc;min-height:240px}
+    .stage img{display:block;width:100%;height:auto}
+    .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:999px;background:#0284c7;color:#fff;border:2px solid #fff;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .pin.active{background:#0f172a}
+    .pin.ok{background:#15803d}.pin.err{background:#b91c1c}.pin.put{background:#0f766e}
+    .list{display:grid;gap:8px}
+    .item{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer}
+    .item.active{background:#e0f2fe;border-color:#0284c7;font-weight:600}
+    .fiche{border-left:4px solid #0f766e;background:#f8fafc;padding:12px;border-radius:8px}
+    .opt{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 12px;border-radius:10px}
+    .opt.ok{background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600}
+    .opt.err{background:#fee2e2;border-color:#b91c1c;color:#7f1d1d;font-weight:600}
+    .box{margin-top:12px;padding:12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc}
+    .box.ok{background:#dcfce7;color:#14532d}.box.err{background:#fee2e2;color:#7f1d1d}
+    .muted{color:#475569;font-size:.9rem}
+    #errlog{display:none;background:#fee2e2;color:#7f1d1d;border:1px solid #b91c1c;padding:10px;border-radius:8px}
   </style>
 </head>
 <body>
   <header>
-    <h1>PodoRévision — Cours & Quiz</h1>
+    <h1>PodoRévision Strasbourg</h1>
     <div class="row">
-      <button id="nav-13" class="nav-13 active" onclick="setUE('13')">UE 1.3 Anatomie</button>
-      <button id="nav-31" class="nav-31" onclick="setUE('31')">UE 3.1 Modèles & Fondements</button>
-      <button id="nav-45" class="nav-45" onclick="setUE('45')">UE 4.5 Fiches & Exos</button>
+      <button id="t13" class="on" onclick="tab('13')">UE 1.3 Anatomie</button>
+      <button id="t31" onclick="tab('31')">UE 3.1 Quiz & Cours</button>
+      <button id="t45" onclick="tab('45')">UE 4.5 Fiches & Exos</button>
     </div>
   </header>
 
   <main>
-    <!-- UE 1.3 -->
-    <section id="ue-13" style="display:grid; gap:14px;">
-      <div class="banner b-13">UE 1.3 — Planches réelles, fiches de cours, placement & quiz expliqué</div>
+    <div id="errlog"></div>
+
+    <section id="s13" style="display:grid;gap:14px">
       <div class="card">
-        <div class="row" id="bone-bar"></div>
-        <div style="height:10px"></div>
-        <div class="row">
-          <button id="m-rev" class="sub-btn active" onclick="setM13('rev')">Planches & Placement</button>
-          <button id="m-cours" class="sub-btn" onclick="setM13('cours')">Cours (Fiches UE 1.3)</button>
-          <button id="m-quiz" class="sub-btn" onclick="setM13('quiz')">Quiz renouvelé</button>
+        <div class="row" id="bones"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="m13-board" class="dark" onclick="mode13('board')">Planches & Placement</button>
+          <button id="m13-cours" onclick="mode13('cours')">Cours UE 1.3</button>
+          <button id="m13-quiz" onclick="mode13('quiz')">Quiz UE 1.3</button>
         </div>
       </div>
 
-      <div id="board-13" class="grid-13">
+      <div id="v13-board" class="grid">
         <div class="card">
-          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-            <div>
-              <strong id="b-title">Os coxal — Face externe</strong>
-              <div class="muted" id="b-rule"></div>
-            </div>
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <strong id="btitle"></strong>
             <div class="row">
-              <button id="btn-calib" onclick="toggleCalib()">Régler les points</button>
-              <button onclick="resetPins()">Reset points</button>
+              <button id="calbtn" onclick="cal=!cal;this.textContent=cal?'OK réglage':'Régler points'">Régler points</button>
+              <button onclick="resetCoords()">Reset points</button>
             </div>
           </div>
-          <div class="stage" id="stage" onclick="stageClick(event)">
-            <img id="b-img" alt="Planche" />
-            <div id="b-missing" class="missing" style="display:none"></div>
+          <div class="stage" id="stage" onclick="clickStage(event)">
+            <img id="bimg" alt="Planche" />
             <div id="pins"></div>
           </div>
+          <div id="imgmsg" class="muted" style="margin-top:8px"></div>
         </div>
 
         <div class="card">
-          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-            <h3 style="margin:0;">Repères</h3>
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <strong>Repères</strong>
             <div class="row">
-              <button id="sub-rev" class="sub-btn active" onclick="setSide13('rev')">Lecture</button>
-              <button id="sub-tap" class="sub-btn" onclick="setSide13('tap')">Tap-to-place</button>
+              <button id="sub-rev" class="dark" onclick="sub13('rev')">Lecture</button>
+              <button id="sub-tap" onclick="sub13('tap')">Tap-to-place</button>
             </div>
           </div>
-          <div id="side-rev" class="list"></div>
-          <div class="fiche" id="fiche-13" style="margin-top:12px;"></div>
-          <div id="side-tap" style="display:none;">
-            <p class="muted" style="margin-top:0;">1. Touche un nom. 2. Touche la pastille sur la photo.</p>
-            <div class="row" id="tap-bank"></div>
-            <div class="row" style="margin-top:12px;">
+          <div id="rev-list" class="list"></div>
+          <div id="fiche13" class="fiche" style="margin-top:12px"></div>
+          <div id="tap-box" style="display:none">
+            <div class="row" id="chips"></div>
+            <div class="row" style="margin-top:12px">
               <button onclick="checkTap()">Corriger</button>
               <button onclick="clearTap()">Effacer</button>
-              <span id="tap-score" class="muted"></span>
+              <span id="tapres" class="muted"></span>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="cours-13" class="card" style="display:none;">
-        <h3 style="margin-top:0;">Fiches de cours UE 1.3 (synthèse par planche)</h3>
-        <div class="list" id="cours-13-list"></div>
-      </div>
-
-      <div id="quiz-13" class="card" style="display:none;">
-        <div class="row" style="justify-content:space-between;">
-          <div class="muted" id="q13-meta"></div>
-          <div class="row">
-            <button onclick="startQ13()">Nouvelle série</button>
-            <button onclick="resetSeen('13')">Reset historique</button>
-          </div>
-        </div>
-        <h2 id="q13-q"></h2>
-        <div id="q13-opts"></div>
-        <div id="q13-detail" class="detail-box" style="display:none;"></div>
-        <div class="row" style="margin-top:12px; justify-content:flex-end;">
-          <button id="q13-next" onclick="nextQ13()" disabled>Suivante</button>
-        </div>
-      </div>
+      <div id="v13-cours" class="card" style="display:none"><div class="list" id="c13"></div></div>
+      <div id="v13-quiz" class="card" style="display:none"></div>
     </section>
 
-    <!-- UE 3.1 -->
-    <section id="ue-31" style="display:none; gap:14px;">
-      <div class="banner b-31">UE 3.1 — Cours complet, quiz renouvelé avec explications & 5 pièges</div>
+    <section id="s31" style="display:none;gap:14px">
       <div class="card">
         <div class="row">
-          <button id="m31-quiz" class="sub-btn active" onclick="setM31('quiz')">Quiz expliqué</button>
-          <button id="m31-cours" class="sub-btn" onclick="setM31('cours')">Cours (Fiches UE 3.1)</button>
+          <button id="m31-q" class="dark" onclick="mode31('q')">Quiz UE 3.1</button>
+          <button id="m31-c" onclick="mode31('c')">Cours UE 3.1</button>
         </div>
       </div>
-
-      <div id="quiz-31-wrap" style="display:grid; gap:14px;">
-        <div class="card">
-          <div class="row" style="justify-content:space-between;">
-            <div class="muted" id="q31-meta"></div>
-            <div class="row">
-              <button onclick="startQ31()">Nouvelle série</button>
-              <button onclick="resetSeen('31')">Reset historique</button>
-            </div>
-          </div>
-          <h2 id="q31-q"></h2>
-          <div id="q31-opts"></div>
-          <div id="q31-detail" class="detail-box" style="display:none;"></div>
-          <div class="row" style="margin-top:12px; justify-content:flex-end;">
-            <button id="q31-next" onclick="nextQ31()" disabled>Suivante</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;">5 pièges à corriger en priorité</h3>
-          <div class="list" id="err-31"></div>
-        </div>
-      </div>
-
-      <div id="cours-31-wrap" class="card" style="display:none;">
-        <h3 style="margin-top:0;">Fiches de cours UE 3.1 (Modèles & fondements)</h3>
-        <div class="list" id="cours-31-list"></div>
-      </div>
+      <div id="v31-q" class="card"></div>
+      <div id="v31-c" class="card" style="display:none"><div class="list" id="c31"></div></div>
     </section>
 
-    <!-- UE 4.5 -->
-    <section id="ue-45" style="display:none; gap:14px;">
-      <div class="banner b-45">UE 4.5 — Cours détaillé & exercices corrigés</div>
-      <div class="card">
-        <h3 style="margin-top:0;">Fiches de cours UE 4.5</h3>
-        <div class="list" id="fiches-45"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0;">Exercices (Vrai / Faux avec explication)</h3>
-        <div class="list" id="exo-45"></div>
-      </div>
+    <section id="s45" style="display:none;gap:14px">
+      <div class="card"><h3 style="margin-top:0">Fiches UE 4.5</h3><div class="list" id="c45"></div></div>
+      <div class="card"><h3 style="margin-top:0">Exercices Vrai / Faux</h3><div class="list" id="e45"></div></div>
     </section>
   </main>
 
   <script>
-    const BOARDS = {
-      coxal_ext: { label: "Coxal ext.", title: "Os coxal — Face externe", rule: "Repères + muscles / ligaments", img: "IMG_1270.jpeg", fiche: "Vue latérale : acétabulum (tendon réfléchi du droit fémoral au-dessus), EIAS, EIAI, crête iliaque (fessiers), tubérosité ischiatique (ischio-jambiers).", items: [{ id: 1, name: "Crête iliaque", x: 48, y: 12 }, { id: 2, name: "EIAS", x: 76, y: 27 }, { id: 3, name: "EIAI", x: 74, y: 39 }, { id: 4, name: "Acétabulum", x: 52, y: 54 }, { id: 5, name: "Tubérosité ischiatique", x: 38, y: 80 }] },
-      coxal_int: { label: "Coxal int.", title: "Os coxal — Face interne", rule: "Repères + muscles / ligaments", img: "IMG_1271.jpeg", fiche: "Vue médiale : fosse iliaque (muscle iliaque), surface auriculaire (articulation sacro-iliaque), ligne arquée, foramen obturé (membrane obturatrice).", items: [{ id: 1, name: "Fosse iliaque", x: 44, y: 26 }, { id: 2, name: "Surface auriculaire", x: 72, y: 36 }, { id: 3, name: "Ligne arquée", x: 52, y: 52 }, { id: 4, name: "Foramen obturé", x: 40, y: 74 }] },
-      tibia_ant: { label: "Tibia face", title: "Tibia droit — Vue de face", rule: "Muscles, tendons & ligaments", img: "IMG_1272.jpeg", fiche: "Tubérosité tibiale (tendon patellaire), patte d'oie en médial (sart
+    window.onerror = function(m){ const e=document.getElementById('errlog'); e.style.display='block'; e.textContent='Erreur : '+m; };
+
+    const B = [
+      {k:'coxal_ext',n:'Coxal ext',t:'Os coxal — Face externe',img:'IMG_1270.jpeg',f:'Acétabulum (tendon réfléchi droit fémoral), EIAS, EIAI, crête iliaque, tubérosité ischiatique.',p:[[48,12,'Crête iliaque'],[76,27,'EIAS'],[74,39,'EIAI'],[52,54,'Acétabulum'],[38,80,'Tubérosité ischiatique']]},
+      {k:'coxal_int',n:'Coxal int',t:'Os coxal — Face interne',img:'IMG_1271.jpeg',f:'Fosse iliaque (muscle iliaque), surface auriculaire (sacro-iliaque), ligne arquée, foramen obturé.',p:[[44,26,'Fosse iliaque'],[72,36,'Surface auriculaire'],[52,52,'Ligne arquée'],[40,74,'Foramen obturé']]},
+      {k:'tibia_ant',n:'Tibia face',t:'Tibia droit — Vue de face',img:'IMG_1272.jpeg',f:'Tubérosité tibiale (tendon patellaire), patte d’oie, tibial antérieur, malléole médiale.',p:[[50,24,'Tubérosité tibiale'],[34,30,'Patte d’oie'],[60,54,'Tibial antérieur'],[36,88,'Malléole médiale']]},
+      {k:'tibia_post',n:'Tibia post',t:'Tibia — Face postérieure',img:'IMG_1273.jpeg',f:'Ligne du soléaire, tibial postérieur, LFO (médial), LFH (latéral).',p:[[50,30,'Ligne du soléaire'],[52,52,'Tibial postérieur'],[42,66,'LFO'],[62,68,'LFH']]},
+      {k:'femur_med',n:'Fémur méd',t:'Fémur — Face médiale',img:'IMG_1274.jpeg',f:'Tête fémorale, vaste médial, tubercule des adducteurs.',p:[[35,22,'Tête fémorale'],[52,54,'Vaste médial'],[46,82,'Tubercule des adducteurs']]},
+      {k:'femur_lat',n:'Fémur lat',t:'Fémur — Face latérale',img:'IMG_1275.jpeg',f:'Grand trochanter (fessiers & piriforme), vaste latéral, gastrocnémiens.',p:[[42,24,'Grand trochanter'],[54,55,'Vaste latéral'],[52,86,'Gastrocnémiens']]},
+      {k:'fibula',n:'Fibula',t:'Fibula — 3 faces',img:'IMG_1276.jpeg',f:'Externe : long & court fibulaires. Post : soléaire/LFH. Interne : LEO, LEH, 3e fibulaire.',p:[[30,48,'Long & court fibulaires'],[52,52,'Soléaire / LFH'],[74,56,'LEO, LEH & 3e fibulaire'],[52,88,'Malléole latérale']]}
+    ];
+
+    const Q13 = [
+      ['Quel repère s’articule avec le sacrum sur la face interne de l’os coxal ?',['Surface auriculaire','Acétabulum','EIAS'],0,'La surface auriculaire forme l’articulation sacro-iliaque.'],
+      ['Quel tendon du droit fémoral passe au-dessus de l’acétabulum ?',['Tendon réfléchi','Tendon calcanéen','Tendon patellaire'],0,'Deux chefs : direct (EIAI) et réfléchi (supra-acétabulaire).'],
+      ['Quel repère marque l’insertion du soléaire en arrière du tibia ?',['Ligne du soléaire','Tubérosité tibiale','Malléole latérale'],0,'La ligne du soléaire traverse obliquement la face postérieure.'],
+      ['Quel muscle recouvre la face médiale du fémur ?',['Vaste médial','Tibial postérieur','Long fibulaire'],0,'Le vaste médial appartient au quadriceps fémoral.'],
+      ['Quels muscles longent la face externe de la fibula ?',['Long et court fibulaires','Gastrocnémiens','Sartorius et gracile'],0,'Loge latérale de jambe : long et court fibulaires.']
+    ];
+
+    const Q31 = [
+      ['Prérequis matériel de la clé POD ?',['Autoclave de classe B','Podoscope connecté','Scanner plantaire'],0,'Piège : clé POD = autoclave de classe B, pas le podoscope.'],
+      ['Suivi annuel diabète grade 3 ?',['8 séances / an','5 séances / an','2 séances / an'],0,'Grade 3 : jusqu’à 8 séances/an (vs 5 pour grade 2).'],
+      ['Événement de l’Ordre en 2002 ?',['Suppression temporaire','Convention HAS','Création DMP'],0,'En 2002, l’Ordre a connu une suppression temporaire.'],
+      ['Fonction altérée et suppléée ?',['Réadaptation fonctionnelle','Déficience organique','Cotation NGAP'],0,'Adaptation et compensation = réadaptation fonctionnelle.'],
+      ['Rôle direct du DMP ?',['Continuité & partage d’infos','Cotations diabétiques','Stérilisation'],0,'Le DMP sert à la coordination pluriprofessionnelle.']
+    ];
+
+    const E45 = [
+      ['Avant un soin à risque, on vérifie l’anamnèse et l’état cutané.','Vrai','Permet d’adapter le geste au terrain.'],
+      ['Un sachet humide ou déchiré reste utilisable.','Faux','La barrière stérile est compromise.'],
+      ['Les consignes post-soin doivent être comprises par le patient.','Vrai','Indispensable pour la prévention.']
+    ];
+
+    let bi=0, sub='rev', pin=0, cal=false, chip=null, put={}, chk={}, coords={};
+
+    function tab(x){
+      ['13','31','45'].forEach(k=>{
+        document.getElementById('s'+k).style.display=k===x?'grid':'none';
+        const btn=document.getElementById('t'+k);
+        btn.className=k===x?(k==='13'?'on':k==='31'?'on31':'on45'):'';
+      });
+    }
+    function mode13(m){
+      ['board','cours','quiz'].forEach(k=>{
+        document.getElementById('v13-'+k).style.display=k===m?(k==='board'?'grid':'block'):'none';
+        document.getElementById('m13-'+k).className=k===m?'dark':'';
+      });
+    }
+    function sub13(s){
+      sub=s;
+      document.getElementById('sub-rev').className=s==='rev'?'dark':'';
+      document.getElementById('sub-tap').className=s==='tap'?'dark':'';
+      document.getElementById('rev-list').style.display=s==='rev'?'grid':'none';
+      document.getElementById('fiche13').style.display=s==='rev'?'block':'none';
+      document.getElementById('tap-box').style.display=s==='tap'?'block':'none';
+      draw13();
+    }
+    function mode31(m){
+      document.getElementById('v31-q').style.display=m==='q'?'block':'none';
+      document.getElementById('v31-c').style.display=m==='c'?'block':'none';
+      document.getElementById('m31-q').className=m==='q'?'dark':'';
+      document.getElementById('m31-c').className=m==='c'?'dark':'';
+    }
+    function clickStage(e){
+      if(!cal||e.target.classList.contains('pin'))return;
+      const r=document.getElementById('stage').getBoundingClientRect();
+      const x=Math.round(((e.clientX-r.left)/r.width)*100);
+      const y=Math.round(((e.clientY-r.top)/r.height)*100);
+      coords[B[bi].k+'_'+pin]=[x,y]; draw13();
+    }
+    function resetCoords(){ B[bi].p.forEach((_,i)=>delete coords[B[bi].k+'_'+i]); draw13(); }
+
+    function draw13(){
+      const b=B[bi];
+      document.querySelectorAll('#bones button').forEach((btn,i)=>btn.className=i===bi?'dark':'');
+      document.getElementById('btitle').textContent=b.t;
+      document.getElementById('fiche13').innerHTML='<strong>Fiche :</strong> '+b.f;
+      const img=document.getElementById('bimg');
+      const msg=document.getElementById('imgmsg');
+      msg.textContent='';
+      img.onerror=()=>{ msg.textContent='Photo non chargée : vérifie '+b.img+' à la racine du dépôt.'; };
+      img.src=b.img;
+
+      const pins=document.getElementById('pins'); pins.innerHTML='';
+      const list=document.getElementById('rev-list'); list.innerHTML='';
+      const chips=document.getElementById('chips'); chips.innerHTML='';
+      const used=new Set(Object.values(put));
+
+      b.p.forEach(([dx,dy,name],i)=>{
+        const [x,y]=coords[b.k+'_'+i]||[dx,dy];
+        const p=document.createElement('div');
+        let c='pin';
+        if(sub==='rev'&&i===pin)c+=' active';
+        if(sub==='tap'){ if(chk[i]==='ok')c+=' ok'; else if(chk[i]==='err')c+=' err'; else if(put[i])c+=' put'; }
+        p.className=c; p.style.left=x+'%'; p.style.top=y+'%'; p.textContent=i+1;
+        p.onclick=ev=>{ ev.stopPropagation(); if(sub==='tap'&&chip){ put[i]=chip; delete chk[i]; chip=null; } else pin=i; draw13(); };
+        pins.appendChild(p);
+
+        const it=document.createElement('div');
+        it.className='item'+(i===pin?' active':'');
+        it.innerHTML='<strong>'+(i+1)+'.</strong> '+name;
+        it.onclick=()=>{ pin=i; draw13(); };
+        list.appendChild(it);
+
+        const ch=document.createElement('button');
+        ch.textContent=name;
+        ch.style.opacity=used.has(name)?'.4':'1';
+        ch.className=chip===name?'dark':'';
+        ch.onclick=()=>{ chip=chip===name?null:name; draw13(); };
+        chips.appendChild(ch);
+      });
+    }
+    function checkTap(){ let ok=0; B[bi].p.forEach(([, ,n],i)=>{ if(put[i]===n){chk[i]='ok';ok++;}else chk[i]='err'; }); document.getElementById('tapres').textContent=ok+'/'+B[bi].p.length; draw13(); }
+    function clearTap(){ put={}; chk={}; chip=null; document.getElementById('tapres').textContent=''; draw13(); }
+
+    function makeQuiz(elId,bank){
+      let order=[],idx=0,score=0;
+      function start(){ order=[...bank].sort(()=>Math.random()-.5); idx=0; score=0; render(); }
