@@ -1,1222 +1,533 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PodoRévision Strasbourg — Plateforme Complète &amp; Anatomie 3D Interactive</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodoRévision Strasbourg — Schémas 2D & Révision</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --bg-elevated: #111b2e;
-      --surface: #152238;
-      --surface-2: #1c2c47;
-      --border: #263a5a;
-      --border-light: #35507a;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --cyan: #22d3ee;
-      --emerald: #10b981;
-      --teal: #14b8a6;
-      --teal-soft: rgba(20, 184, 166, 0.16);
-      --origin: #fb7185;
-      --insertion: #60a5fa;
-      --ligament: #fbbf24;
-      --nerve: #a78bfa;
-      --landmark: #2dd4bf;
-      --success: #22c55e;
-      --success-bg: rgba(34, 197, 94, 0.16);
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.16);
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg: #0f141b;
+      --panel: #171f29;
+      --panel-2: #1f2a38;
+      --text: #eef3f8;
+      --muted: #9fb0c3;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #f59e0b;
+      --border: #2c3b4e;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: var(--font);
-      background: radial-gradient(circle at 20% 0%, #13213a 0%, var(--bg) 55%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      padding-bottom: 48px;
+      line-height: 1.45;
     }
-
-    /* En-tête */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(11, 18, 32, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+      background: rgba(15, 20, 27, 0.95);
       border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 12px 16px 0 16px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--teal), var(--cyan));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #062127;
-      font-weight: 900;
-      font-size: 15px;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
-      flex-shrink: 0;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Navigation principale UE */
-    .ue-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .ue-tabs::-webkit-scrollbar { display: none; }
-    .ue-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 10px 16px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-      font-family: var(--font);
-    }
-    .ue-tab:hover { color: var(--text); }
-    .ue-tab.active {
-      color: var(--cyan);
-      border-bottom-color: var(--cyan);
-    }
-
-    /* Conteneur */
-    .container {
-      max-width: 1400px;
-      margin: 18px auto;
-      padding: 0 16px;
-    }
-
-    /* Sous-barre os (UE 1.3) */
-    .bone-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .bone-tabs::-webkit-scrollbar { display: none; }
-    .bone-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-      font-family: var(--font);
-    }
-    .bone-tab:hover { border-color: var(--teal); color: var(--text); }
-    .bone-tab.active {
-      background: var(--teal-soft);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.16);
-    }
-
-    /* Barre de mode */
-    .mode-bar {
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
     }
-    .segmented {
-      display: inline-flex;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 14px;
-      gap: 4px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font);
-      transition: all 0.2s ease;
-    }
-    .seg-btn.active {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.28), rgba(34, 211, 238, 0.2));
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45);
-    }
-    .scope-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    /* Grille 3 colonnes type Anatomy 3D */
-    .anatomy-grid {
-      display: grid;
-      grid-template-columns: 265px minmax(0, 1.35fr) 330px;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 1120px) {
-      .anatomy-grid { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .panel-title {
-      margin: 0 0 12px 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    /* Contrôles calques gauche */
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .toggle-row input {
-      accent-color: var(--cyan);
-      width: 17px;
-      height: 17px;
-      cursor: pointer;
-    }
-    .slider-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 10px 0 12px 0;
-    }
-    .slider-box label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .slider-box input[type="range"] {
-      width: 100%;
-      accent-color: var(--cyan);
-    }
-
-    /* Boutons de vue */
-    .view-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .chip-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font);
-      transition: all 0.18s ease;
-    }
-    .chip-btn:hover { border-color: var(--cyan); color: var(--text); }
-    .chip-btn.active {
-      background: var(--teal-soft);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Scène SVG 3D */
-    .svg-stage {
-      background: radial-gradient(circle at 50% 42%, #192b49 0%, #0d1627 72%);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-    .svg-stage svg {
-      width: 100%;
-      max-width: 520px;
-      height: auto;
-      max-height: 540px;
-      display: block;
-      user-select: none;
-    }
-
-    .layer-shape {
-      cursor: pointer;
-      transition: opacity 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
-    }
-    .layer-shape:hover { opacity: 0.9 !important; stroke-width: 3 !important; }
-    .layer-shape.selected {
-      opacity: 0.96 !important;
-      stroke: #ffffff !important;
-      stroke-width: 3 !important;
-      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.7));
-    }
-    .layer-shape.dimmed { opacity: 0.16 !important; }
-
-    .landmark-dot {
-      cursor: pointer;
-      transition: r 0.2s ease, fill 0.2s ease;
-    }
-    .landmark-dot.selected {
-      fill: #ffffff !important;
-      stroke: var(--cyan) !important;
-      stroke-width: 3.5 !important;
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .dot-leg { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-
-    /* Panneau droit : Fiche & Liste */
-    .detail-card {
-      background: linear-gradient(180deg, rgba(20, 184, 166, 0.14) 0%, rgba(17, 27, 46, 0.9) 100%);
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .detail-card h3 {
-      margin: 0 0 6px 0;
-      font-size: 16px;
-      color: #ffffff;
-    }
-    .cat-pill {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .cat-muscle { background: rgba(251, 113, 133, 0.18); color: #fda4af; }
-    .cat-ligament { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
-    .cat-landmark { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
-    .cat-nerve { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
-
-    .memo-box {
-      margin-top: 8px;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      color: #fde68a;
-    }
-    .items-list {
-      display: grid;
-      gap: 6px;
-      max-height: 360px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .item-btn {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+    h1 { font-size: 1.05rem; margin: 0; }
+    .tabs, .subtabs, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      background: var(--panel-2);
       color: var(--text);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
       cursor: pointer;
-      font-family: var(--font);
-      transition: all 0.16s ease;
     }
-    .item-btn:hover { border-color: var(--teal); }
-    .item-btn.selected {
-      background: var(--teal-soft);
-      border-color: var(--cyan);
-      color: #ffffff;
+    button.active {
+      background: var(--accent);
+      color: #08131a;
+      border-color: var(--accent);
+      font-weight: 600;
     }
-    .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-
-    /* Mode 2 : Schéma à trous (Tap-to-place) */
-    .quiz-pin { cursor: pointer; }
-    .quiz-pin circle {
-      fill: #0f172a;
-      stroke: var(--cyan);
-      stroke-width: 2.5;
-      transition: all 0.2s ease;
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
     }
-    .quiz-pin.active circle { fill: rgba(34, 211, 238, 0.25); stroke: #ffffff; stroke-width: 3.5; }
-    .quiz-pin.filled circle { fill: #1e3a5f; stroke: #60a5fa; }
-    .quiz-pin.correct circle { fill: rgba(34, 197, 94, 0.28); stroke: var(--success); }
-    .quiz-pin.wrong circle { fill: rgba(239, 68, 68, 0.28); stroke: var(--danger); }
-    .quiz-pin text {
-      fill: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      text-anchor: middle;
-      dominant-baseline: central;
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    svg {
+      width: 100%;
+      height: auto;
+      background: #101720;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: block;
+    }
+    .bone-outline {
+      fill: #273444;
+      stroke: #cbd5e1;
+      stroke-width: 2.2;
+    }
+    .landmark-dot {
+      fill: #f8fafc;
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .layer-zone {
+      opacity: 0.32;
+      stroke: #ffffff;
+      stroke-width: 1.2;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .layer-zone.active {
+      opacity: 0.88;
+      stroke-width: 2.4;
+    }
+    .layer-zone.hidden-layer {
+      display: none;
+    }
+    .slot-box {
+      fill: #0b1118;
+      stroke: var(--warn);
+      stroke-width: 2;
+      stroke-dasharray: 5 3;
+      cursor: pointer;
+    }
+    .slot-box.ok { stroke: var(--ok); stroke-dasharray: none; fill: rgba(34,197,94,0.18); }
+    .slot-box.err { stroke: var(--err); stroke-dasharray: none; fill: rgba(239,68,68,0.18); }
+    .slot-text {
+      fill: var(--text);
+      font-size: 11px;
       pointer-events: none;
     }
-
-    .bank-wrap {
+    .bank {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .bank-chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-light);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--font);
-    }
-    .bank-chip.selected { background: var(--cyan); color: #062127; border-color: var(--cyan); }
-    .bank-chip.used { opacity: 0.35; text-decoration: line-through; }
-
-    .slot-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      cursor: pointer;
-      margin-bottom: 6px;
-    }
-    .slot-row.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
-    .slot-row.correct { border-color: var(--success); background: var(--success-bg); }
-    .slot-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
-    .slot-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--teal);
-      color: #062127;
-      font-weight: 800;
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--teal), var(--cyan));
-      color: #062127;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: var(--font);
-    }
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border-light);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: var(--font);
-    }
-    .score-box {
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--teal-soft);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
-      font-weight: 700;
-      font-size: 13.5px;
     }
-
-    /* Sections UE 3.1 et UE 4.5 */
-    .ue-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .fiche-card {
-      background: var(--surface);
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 0.85rem;
     }
-    .fiche-card h3 {
-      margin: 0 0 8px 0;
-      color: var(--cyan);
-      font-size: 15.5px;
-    }
-    .fiche-card p, .fiche-card li {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      margin: 4px 0;
-    }
-
-    /* Flashcards 3D */
-    .flashcard-wrap {
-      max-width: 680px;
-      margin: 10px auto 24px auto;
-      perspective: 1000px;
-    }
-    .flashcard {
-      background: var(--surface-2);
-      border: 1.5px solid var(--border-light);
-      border-radius: 18px;
-      min-height: 190px;
-      padding: 26px;
+    .chip.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
+    .chip.used { opacity: 0.4; }
+    .list { display: grid; gap: 8px; }
+    .item {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.2s ease;
     }
-    .flashcard:hover { border-color: var(--cyan); }
-    .flashcard-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--emerald);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .flashcard-text { font-size: 17px; font-weight: 600; color: #ffffff; }
-    .flashcard-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 12px; }
-
-    /* Quiz rapide UE 3.1 / 4.5 */
-    .qcm-opt {
-      display: block;
+    .badge-ok { color: var(--ok); font-weight: 600; }
+    .badge-err { color: var(--err); font-weight: 600; }
+    textarea {
       width: 100%;
-      text-align: left;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      min-height: 120px;
+      background: #0c1117;
       color: var(--text);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-family: var(--font);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
     }
-    .qcm-opt:hover { border-color: var(--cyan); }
-    .qcm-opt.correct { background: var(--success-bg); border-color: var(--success); }
-    .qcm-opt.wrong { background: var(--danger-bg); border-color: var(--danger); }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <header>
+    <h1>PodoRévision Strasbourg — 2D Net</h1>
+    <div class="tabs">
+      <button id="tab-ue13" class="active" onclick="setTab('ue13')">UE 1.3 Anatomie (2D)</button>
+      <button id="tab-ue31" onclick="setTab('ue31')">UE 3.1 Erreurs & Coach</button>
+    </div>
+  </header>
 
-<header>
-  <div class="header-inner">
-    <div class="brand-row">
-      <div class="brand">
-        <div class="logo">PR</div>
-        <div>
-          <h1>PodoRévision Strasbourg — Plateforme Complète</h1>
-          <p>1ère année Pédicurie-Podologie • Anatomie 3D Interactive, UE 3.1 &amp; UE 4.5</p>
+  <main id="view-ue13">
+    <div class="card">
+      <div class="subtabs" id="bone-buttons"></div>
+      <div style="height:8px"></div>
+      <div class="subtabs">
+        <button id="mode-layers" class="active" onclick="setMode('layers')">Calques 2D</button>
+        <button id="mode-tap" onclick="setMode('tap')">Schéma à trous (Tap-to-place)</button>
+        <button onclick="toggleAllLayers()">Afficher / Masquer tout</button>
+        <button onclick="resetTap()">Réinitialiser trous</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="bone-title">Os coxal</h2>
+        <p class="muted" id="bone-rule"></p>
+        <svg id="schema-svg" viewBox="0 0 640 360" aria-label="Schéma anatomique 2D"></svg>
+        <div id="tap-bank-wrap" style="display:none">
+          <p class="muted" style="margin:10px 0 4px">1. Touche un terme, puis touche une zone en pointillés sur le schéma.</p>
+          <div class="bank" id="tap-bank"></div>
+          <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+            <button onclick="checkTap()">Vérifier</button>
+            <span id="tap-score" class="muted"></span>
+          </div>
         </div>
       </div>
-      <div id="globalStats" class="scope-pill">Progression locale sauvegardée</div>
-    </div>
-    <nav class="ue-tabs" role="tablist">
-      <button class="ue-tab active" data-ue="ue13" onclick="switchUE('ue13')">UE 1.3 • Anatomie 3D</button>
-      <button class="ue-tab" data-ue="ue31" onclick="switchUE('ue31')">UE 3.1 • Modèles &amp; fondements</button>
-      <button class="ue-tab" data-ue="ue45" onclick="switchUE('ue45')">UE 4.5 • Soin instrumental</button>
-    </nav>
-  </div>
-</header>
 
-<main class="container">
-  <!-- ===================== UE 1.3 : ANATOMIE 3D ===================== -->
-  <section id="sec-ue13">
-    <div class="bone-tabs" id="boneTabs"></div>
-
-    <div class="mode-bar">
-      <div class="segmented">
-        <button class="seg-btn active" id="btnModeExplore" onclick="setMode('explore')">Mode 1 : Calques Transparents</button>
-        <button class="seg-btn" id="btnModeQuiz" onclick="setMode('quiz')">Mode 2 : Schéma à trous (Tap-to-place)</button>
-      </div>
-      <span class="scope-pill" id="boneScopePill"></span>
-    </div>
-
-    <div class="anatomy-grid">
-      <!-- Colonne gauche : Contrôles des calques -->
-      <aside class="panel" id="leftControls"></aside>
-
-      <!-- Colonne centre : Scène SVG 3D -->
-      <section class="panel">
-        <div class="view-bar" id="viewBar"></div>
-        <div class="svg-stage" id="svgStage"></div>
-        <div class="legend-row">
-          <span class="dot-leg"><span class="dot" style="background:var(--landmark)"></span>Repère osseux</span>
-          <span class="dot-leg"><span class="dot" style="background:var(--origin)"></span>Muscle / Origine</span>
-          <span class="dot-leg"><span class="dot" style="background:var(--insertion)"></span>Terminaison / Tendon</span>
-          <span class="dot-leg"><span class="dot" style="background:var(--ligament)"></span>Ligament / Capsule</span>
-          <span class="dot-leg"><span class="dot" style="background:var(--nerve)"></span>Nerf</span>
+      <div class="card">
+        <h3>Calques & repères</h3>
+        <div class="list" id="layer-list"></div>
+        <h3 style="margin-top:14px">Prompt rapide pour l'IA</h3>
+        <textarea id="ai-prompt-13" readonly></textarea>
+        <div style="margin-top:8px">
+          <button onclick="copyPrompt('ai-prompt-13')">Copier le prompt</button>
         </div>
-      </section>
-
-      <!-- Colonne droite : Fiche / Liste / Banque Tap-to-place -->
-      <aside class="panel" id="rightPanel"></aside>
+      </div>
     </div>
-  </section>
+  </main>
 
-  <!-- ===================== UE 3.1 : MODÈLES & FONDEMENTS ===================== -->
-  <section id="sec-ue31" class="hidden"></section>
-
-  <!-- ===================== UE 4.5 : SOIN INSTRUMENTAL ===================== -->
-  <section id="sec-ue45" class="hidden"></section>
-</main>
-
-<script>
-// ============================================================================
-// DÉFINITIONS SVG 3D PARTAGÉES (Dégradés & Ombres portées type Anatomy 3D)
-// ============================================================================
-const SVG_DEFS = `
-  <defs>
-    <linearGradient id="bone3d" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f7efe1"/>
-      <stop offset="45%" stop-color="#e3d2b6"/>
-      <stop offset="100%" stop-color="#b9a07c"/>
-    </linearGradient>
-    <radialGradient id="cartilage3d" cx="35%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="60%" stop-color="#93c5fd"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.7"/>
-    </radialGradient>
-    <filter id="shadow3d" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-  </defs>
-`;
-
-// ============================================================================
-// DONNÉES ANATOMIQUES COMPLÈTES (6 OS)
-// ============================================================================
-const BONES = {
-  coxal: {
-    id: 'coxal',
-    label: 'Os Coxal',
-    scope: 'Repères osseux + Muscles + Ligaments',
-    hasLandmarks: true,
-    views: [
-      { id: 'lat', label: 'Face externe (latérale)' },
-      { id: 'med', label: 'Face interne (médiale)' }
-    ],
-    baseSvg: {
-      lat: `
-        <g filter="url(#shadow3d)">
-          <path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M125,95 C145,42 255,34 322,80 C355,105 362,155 332,195 C315,218 322,252 308,282 C296,306 278,330 258,350 L216,358 L174,386 C158,395 138,384 142,360 L150,320 C130,300 112,265 130,232 C145,198 104,145 125,95 Z"/>
-          <circle fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="2" cx="216" cy="242" r="38"/>
-          <circle fill="none" stroke="#1e3a8a" stroke-width="1.5" opacity="0.55" cx="216" cy="242" r="24"/>
-          <ellipse fill="#0d1627" stroke="#8c7352" stroke-width="2.2" cx="244" cy="318" rx="25" ry="19"/>
-          <path fill="none" stroke="#9e8563" stroke-width="1.6" stroke-dasharray="4 3" d="M138,132 C188,118 268,124 324,148"/>
-          <path fill="none" stroke="#9e8563" stroke-width="1.6" stroke-dasharray="4 3" d="M150,176 C198,166 258,172 308,186"/>
-        </g>`,
-      med: `
-        <g filter="url(#shadow3d)">
-          <path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M125,95 C145,42 255,34 322,80 C355,105 362,155 332,195 C315,218 322,252 308,282 C296,306 278,330 258,350 L216,358 L174,386 C158,395 138,384 142,360 L150,320 C130,300 112,265 130,232 C145,198 104,145 125,95 Z"/>
-          <path fill="none" stroke="#8c7352" stroke-width="2" d="M142,148 C186,196 255,215 314,212"/>
-          <path fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="2" d="M278,120 C308,112 326,136 318,162 C308,182 282,175 278,148 Z"/>
-          <ellipse fill="#0d1627" stroke="#8c7352" stroke-width="2.2" cx="244" cy="318" rx="25" ry="19"/>
-        </g>`
-    },
-    items: [
-      // Repères osseux (Os coxal uniquement)
-      { id: 'cx-l1', name: 'Crête iliaque', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 226, y: 56, desc: 'Bord supérieur convexe en S de l’aile iliaque.', memo: 'Repère de L4-L5.' },
-      { id: 'cx-l2', name: 'Lignes glutéales sup./ant.', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 224, y: 126, desc: 'Séparent les zones d’insertion des 3 muscles fessiers.', memo: 'Grand > Moyen > Petit d’arrière en avant.' },
-      { id: 'cx-l3', name: 'EIPS', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 326, y: 98, desc: 'Épine iliaque postéro-supérieure.', memo: 'Fossette sacrée (L5-S2).' },
-      { id: 'cx-l4', name: 'EIPI', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 332, y: 158, desc: 'Épine iliaque postéro-inférieure.', memo: 'Au-dessus de la grande incisure ischiatique.' },
-      { id: 'cx-l5', name: 'EIAS', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 124, y: 102, desc: 'Épine iliaque antéro-supérieure.', memo: 'Sartorius + TFL + ligament inguinal.' },
-      { id: 'cx-l6', name: 'EIAI', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 134, y: 162, desc: 'Épine iliaque antéro-inférieure.', memo: 'Tendon direct du droit fémoral.' },
-      { id: 'cx-l7', name: 'Limbus acétabulaire', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 184, y: 220, desc: 'Rebord osseux périphérique de l’acétabulum.', memo: 'Porte le labrum.' },
-      { id: 'cx-l8', name: 'Acétabulum', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 216, y: 242, desc: 'Cavité articulaire recevant la tête fémorale.', memo: 'Union Ilium + Ischium + Pubis.' },
-      { id: 'cx-l9', name: 'Foramen obturé', cat: 'landmark', view: 'lat', color: '#2dd4bf', x: 244, y: 318, desc: 'Orifice entre ischium et pubis.', memo: 'Fermé par la membrane obturatrice.' },
-      { id: 'cx-l10', name: 'Surface auriculaire', cat: 'landmark', view: 'med', color: '#2dd4bf', x: 298, y: 146, desc: 'Surface articulaire avec le sacrum.', memo: 'Articulation sacro-iliaque.' },
-      { id: 'cx-l11', name: 'Ligne arquée', cat: 'landmark', view: 'med', color: '#2dd4bf', x: 222, y: 204, desc: 'Ligne oblique séparant grand et petit bassin.', memo: 'Détroit supérieur.' },
-      { id: 'cx-l12', name: 'Surface symphysaire', cat: 'landmark', view: 'med', color: '#2dd4bf', x: 152, y: 362, desc: 'Articulation avec l’os coxal opposé.', memo: 'Symphyse pubienne.' },
-      // Muscles & Ligaments (Face externe)
-      { id: 'cx-m1', name: 'Grand fessier', cat: 'muscle', view: 'lat', color: '#fb7185', shape: 'path', d: 'M280,78 C318,96 335,142 308,166 C282,155 270,118 280,78 Z', desc: 'Origine : en arrière de la ligne glutéale postérieure.', memo: 'Extension + rotation latérale de hanche.' },
-      { id: 'cx-m2', name: 'Moyen fessier', cat: 'muscle', view: 'lat', color: '#f97316', shape: 'path', d: 'M172,72 C228,60 272,72 282,118 C242,135 190,130 165,112 Z', desc: 'Origine : entre lignes glutéales sup. et ant.', memo: 'Abducteur clé (stabilise le bassin).' },
-      { id: 'cx-m3', name: 'Petit fessier', cat: 'muscle', view: 'lat', color: '#eab308', shape: 'path', d: 'M158,136 C205,126 258,136 268,174 C232,190 176,184 152,168 Z', desc: 'Origine : sous la ligne glutéale antérieure.', memo: 'Abduction + rotation médiale.' },
-      { id: 'cx-m4', name: 'TFL & Sartorius', cat: 'muscle', view: 'lat', color: '#ec4899', shape: 'ellipse', cx: 128, cy: 108, rx: 14, ry: 18, desc: 'Origines sur l’EIAS (TFL latéral, Sartorius en avant).', memo: 'EIAS = double insertion.' },
-      { id: 'cx-m5', name: 'Droit fémoral (direct & réfléchi)', cat: 'muscle', view: 'lat', color: '#ef4444', shape: 'ellipse', cx: 144, cy: 168, rx: 15, ry: 12, desc: 'Tendon direct sur EIAI + réfléchi au-dessus de l’acétabulum.', memo: 'Seul chef bi-articulaire du quadriceps.' },
-      { id: 'cx-m6', name: 'Jumeaux sup./inf. & Carré fémoral', cat: 'muscle', view: 'lat', color: '#06b6d4', shape: 'ellipse', cx: 308, cy: 256, rx: 15, ry: 18, desc: 'Pelvi-trochantériens autour de la tubérosité ischiatique.', memo: 'Rotateurs latéraux de hanche.' },
-      { id: 'cx-m7', name: 'Ischio-jambiers (Biceps, Semi-T, Semi-M)', cat: 'muscle', view: 'lat', color: '#e11d48', shape: 'ellipse', cx: 294, cy: 300, rx: 22, ry: 16, desc: 'Origine sur la tubérosité ischiatique.', memo: 'Extension de hanche + flexion du genou.' },
-      { id: 'cx-m8', name: 'Adducteurs (Long, Court, Grand) & Pectiné/Gracile', cat: 'muscle', view: 'lat', color: '#14b8a6', shape: 'path', d: 'M172,342 L252,336 L236,368 L170,376 Z', desc: 'Origine : branche ischio-pubienne et pubis.', memo: 'Grand add. : faisceaux ant. et post.' },
-      { id: 'cx-m9', name: 'Obturateur externe', cat: 'muscle', view: 'lat', color: '#3b82f6', shape: 'ellipse', cx: 244, cy: 318, rx: 20, ry: 13, desc: 'Face externe de la membrane obturatrice.', memo: 'Rotateur latéral.' },
-      { id: 'cx-g1', name: 'Ligaments sacro-tubéral & sacro-épineux', cat: 'ligament', view: 'lat', color: '#fbbf24', shape: 'ellipse', cx: 320, cy: 215, rx: 10, ry: 14, desc: 'Stabilisent l’articulation sacro-iliaque.', memo: 'Ferment les incisures ischiatiques.' },
-      { id: 'cx-g2', name: 'Ligaments ilio-fémoral, pubo-fémoral & tête fémorale', cat: 'ligament', view: 'lat', color: '#f59e0b', shape: 'ellipse', cx: 216, cy: 242, rx: 28, ry: 10, desc: 'Maintiennent la tête fémorale dans l’acétabulum.', memo: 'Capsule + labrum acétabulaire.' },
-      // Face interne
-      { id: 'cx-m10', name: 'Muscle iliaque', cat: 'muscle', view: 'med', color: '#fb7185', shape: 'path', d: 'M140,108 C178,72 246,74 268,120 C272,165 232,190 176,178 C142,165 130,132 140,108 Z', desc: 'Origine : toute la fosse iliaque interne.', memo: 'Fléchisseur majeur de la hanche.' },
-      { id: 'cx-m11', name: 'Obturateur interne & Membrane obturatrice', cat: 'muscle', view: 'med', color: '#60a5fa', shape: 'ellipse', cx: 244, cy: 318, rx: 22, ry: 15, desc: 'Face interne du foramen obturé.', memo: 'Sort par la petite incisure ischiatique.' },
-      { id: 'cx-g3', name: 'Ligaments ilio-lombaire & ilio-sacrés', cat: 'ligament', view: 'med', color: '#fbbf24', shape: 'ellipse', cx: 298, cy: 112, rx: 18, ry: 12, desc: 'Antérieur et interosseux autour de la surface auriculaire.', memo: 'Renforcent la sacro-iliaque.' },
-      { id: 'cx-g4', name: 'Ligaments sacro-ischiatique, inguinal & arqué sous-pubien', cat: 'ligament', view: 'med', color: '#f59e0b', shape: 'ellipse', cx: 184, cy: 358, rx: 18, ry: 10, desc: 'Renforcent la symphyse pubienne et le bassin.', memo: 'Repère inférieur du pubis.' }
-    ]
-  },
-
-  femur: {
-    id: 'femur',
-    label: 'Fémur',
-    scope: 'Muscles, insertions & ligaments',
-    hasLandmarks: false,
-    views: [
-      { id: 'ant', label: 'Face antérieure' },
-      { id: 'post', label: 'Face postérieure' }
-    ],
-    baseSvg: {
-      ant: `
-        <g filter="url(#shadow3d)">
-          <path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M225,52 C248,46 270,62 266,88 C264,102 252,110 238,112 L212,126 C204,132 198,120 194,104 C188,82 162,84 156,112 C152,132 162,152 178,164 L188,365 C180,390 156,412 160,440 C164,462 192,468 206,456 C214,450 226,450 236,456 C254,466 278,456 276,432 C274,408 250,388 238,362 L216,160 C228,154 242,140 246,126"/>
-          <circle fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="2" cx="246" cy="76" r="24"/>
-          <path fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="1.8" d="M168,425 C195,436 242,436 268,425 C270,448 250,460 234,452 C222,446 212,446 202,452 C184,462 164,448 168,425 Z"/>
-        </g>`,
-      post: `
-        <g filter="url(#shadow3d)">
-          <path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M225,52 C248,46 270,62 266,88 C264,102 252,110 238,112 L212,126 C204,132 198,120 194,104 C188,82 162,84 156,112 C152,132 162,152 178,164 L188,365 C180,390 156,412 160,440 C164,462 192,468 206,456 C214,450 226,450 236,456 C254,466 278,456 276,432 C274,408 250,388 238,362 L216,160 C228,154 242,140 246,126"/>
-          <circle fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="2" cx="246" cy="76" r="24"/>
-          <line stroke="#8c7352" stroke-width="3" x1="206" y1="168" x2="210" y2="355"/>
-          <path fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="1.8" d="M174,412 C188,408 202,422 200,444 C196,460 172,460 166,440 Z"/>
-          <path fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="1.8" d="M242,412 C258,408 272,422 268,444 C264,460 238,458 236,438 Z"/>
-        </g>`
-    },
-    items: [
-      { id: 'fm-1', name: 'Piriforme & Moyen fessier', cat: 'muscle', view: 'ant', color: '#60a5fa', shape: 'ellipse', cx: 170, cy: 106, rx: 16, ry: 18, desc: 'Terminaisons sur le grand trochanter.', memo: 'Abducteur + rotateur latéral.' },
-      { id: 'fm-2', name: 'Vaste latéral', cat: 'muscle', view: 'ant', color: '#f97316', shape: 'path', d: 'M174,158 L194,166 L196,356 L176,348 Z', desc: 'Bord latéral de la diaphyse fémorale.', memo: 'Chef externe du quadriceps.' },
-      { id: 'fm-3', name: 'Vaste intermédiaire', cat: 'muscle', view: 'ant', color: '#fb7185', shape: 'rect', x: 192, y: 188, width: 32, height: 142, rx: 12, desc: '2/3 sup. de la face antérieure.', memo: 'Plan profond du quadriceps.' },
-      { id: 'fm-4', name: 'Vaste médial', cat: 'muscle', view: 'ant', color: '#ef4444', shape: 'path', d: 'M216,178 L234,186 L236,365 L218,358 Z', desc: 'Ligne intertrochantérique et lèvre médiale.', memo: 'Stabilise la patella en dedans.' },
-      { id: 'fm-5', name: 'Muscles articulaires du genou', cat: 'muscle', view: 'ant', color: '#2dd4bf', shape: 'ellipse', cx: 210, cy: 368, rx: 14, ry: 10, desc: 'Distal de la face antérieure.', memo: 'Relève la bourse supra-patellaire.' },
-      { id: 'fm-6', name: 'Capsule antérieure & Grand adducteur', cat: 'ligament', view: 'ant', color: '#fbbf24', shape: 'ellipse', cx: 244, cy: 392, rx: 14, ry: 12, desc: 'Tubercule de l’adducteur (condyle médial).', memo: 'Repère interne du genou.' },
-      { id: 'fm-7', name: 'Grand fessier & Carré fémoral', cat: 'muscle', view: 'post', color: '#60a5fa', shape: 'path', d: 'M172,144 L198,154 L202,216 L176,204 Z', desc: 'Tubérosité glutéale et crête intertrochantérique.', memo: 'Branche latérale de trifurcation.' },
-      { id: 'fm-8', name: 'Ilio-psoas & Pectiné', cat: 'muscle', view: 'post', color: '#3b82f6', shape: 'ellipse', cx: 222, cy: 168, rx: 13, ry: 18, desc: 'Petit trochanter et crête pectinéale.', memo: 'Fléchisseurs de hanche.' },
-      { id: 'fm-9', name: 'Gastrocnémiens (méd./lat.) & Plantaire', cat: 'muscle', view: 'post', color: '#fb7185', shape: 'path', d: 'M172,386 L194,386 L194,412 L172,412 Z M234,386 L256,386 L256,412 L234,412 Z', desc: 'Au-dessus des condyles médial et latéral.', memo: 'Triceps sural (bi-articulaire).' },
-      { id: 'fm-10', name: 'LCA & LCP', cat: 'ligament', view: 'post', color: '#fbbf24', shape: 'ellipse', cx: 218, cy: 428, rx: 18, ry: 12, desc: 'Fosse intercondylaire (faces axiales des condyles).', memo: 'Pivots centraux du genou.' }
-    ]
-  },
-
-  patella: {
-    id: 'patella',
-    label: 'Patella',
-    scope: 'Muscles, tendons & ligaments',
-    hasLandmarks: false,
-    views: [
-      { id: 'ant', label: 'Face antérieure' },
-      { id: 'post', label: 'Face postérieure' }
-    ],
-    baseSvg: {
-      ant: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.4" d="M168,140 C205,112 275,112 312,140 C338,162 332,226 300,268 C275,300 258,332 240,336 C222,332 205,300 180,268 C148,226 142,162 168,140 Z"/></g>`,
-      post: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.4" d="M168,140 C205,112 275,112 312,140 C338,162 332,226 300,268 C275,300 258,332 240,336 C222,332 205,300 180,268 C148,226 142,162 168,140 Z"/><path fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="2" d="M174,158 C210,136 270,136 306,158 C320,185 310,235 280,260 C250,275 230,275 200,260 C170,235 160,185 174,158 Z"/><line stroke="#1e3a8a" stroke-width="2" x1="242" y1="142" x2="242" y2="270"/></g>`
-    },
-    items: [
-      { id: 'pt-1', name: 'Tendon quadricipital (Droit fémoral)', cat: 'muscle', view: 'ant', color: '#fb7185', shape: 'rect', x: 206, y: 66, width: 68, height: 68, rx: 10, desc: 'Base supérieure de la patella.', memo: 'Plan superficiel.' },
-      { id: 'pt-2', name: 'Vaste latéral', cat: 'muscle', view: 'ant', color: '#f97316', shape: 'path', d: 'M206,112 C158,128 148,175 168,224 L202,192 Z', desc: 'Bord supéro-latéral.', memo: 'Rétinaculum latéral.' },
-      { id: 'pt-3', name: 'Vaste médial', cat: 'muscle', view: 'ant', color: '#60a5fa', shape: 'path', d: 'M274,112 C322,128 332,175 312,224 L278,192 Z', desc: 'Bord supéro-médial.', memo: 'Stabilisateur médial clé.' },
-      { id: 'pt-4', name: 'Tendon patellaire', cat: 'muscle', view: 'ant', color: '#14b8a6', shape: 'rect', x: 212, y: 318, width: 56, height: 96, rx: 8, desc: 'Apex (pointe) de la patella vers la tubérosité tibiale.', memo: 'Transmet l’extension.' },
-      { id: 'pt-5', name: 'Rétinaculums / Lig. MPFL & LPFL', cat: 'ligament', view: 'ant', color: '#fbbf24', shape: 'ellipse', cx: 162, cy: 196, rx: 18, ry: 30, desc: 'Ailerons patellaires et ligaments patello-fémoraux/tibiaux.', memo: 'Anti-luxation latérale.' },
-      { id: 'pt-6', name: 'Vaste intermédiaire (plan profond)', cat: 'muscle', view: 'post', color: '#fb7185', shape: 'rect', x: 204, y: 120, width: 72, height: 28, rx: 8, desc: 'Versant postérieur de la base.', memo: 'Plan le plus profond.' },
-      { id: 'pt-7', name: 'Corps adipeux de Hoffa', cat: 'ligament', view: 'post', color: '#fbbf24', shape: 'ellipse', cx: 240, cy: 294, rx: 32, ry: 22, desc: 'Zone non articulaire inférieure (apex).', memo: 'Coussin graisseux intra-articulaire.' }
-    ]
-  },
-
-  tibia: {
-    id: 'tibia',
-    label: 'Tibia',
-    scope: 'Muscles, insertions & ligaments',
-    hasLandmarks: false,
-    views: [
-      { id: 'ant', label: 'Face antérieure' },
-      { id: 'post', label: 'Face postérieure' }
-    ],
-    baseSvg: {
-      ant: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M168,85 C195,70 285,70 312,85 C326,95 322,126 296,142 C276,154 268,172 266,204 L262,390 C268,408 278,420 276,438 C272,452 248,452 238,442 L222,442 C214,458 192,464 188,442 L192,402 L194,198 C192,168 182,152 164,140 C148,124 152,96 168,85 Z"/></g>`,
-      post: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M168,85 C195,70 285,70 312,85 C326,95 322,126 296,142 C276,154 268,172 266,204 L262,390 C268,408 278,420 276,438 C272,452 248,452 238,442 L222,442 C214,458 192,464 188,442 L192,402 L194,198 C192,168 182,152 164,140 C148,124 152,96 168,85 Z"/><line stroke="#8c7352" stroke-width="3" x1="286" y1="158" x2="196" y2="232"/></g>`
-    },
-    items: [
-      { id: 'tb-1', name: 'Tendon patellaire', cat: 'muscle', view: 'ant', color: '#60a5fa', shape: 'ellipse', cx: 240, cy: 148, rx: 18, ry: 20, desc: 'Tubérosité tibiale antérieure.', memo: 'Terminaison du quadriceps.' },
-      { id: 'tb-2', name: 'Patte d’oie (Sartorius, Gracile, Semi-T)', cat: 'muscle', view: 'ant', color: '#10b981', shape: 'path', d: 'M186,152 L212,164 L214,218 L188,205 Z', desc: 'Face antéro-médiale supérieure.', memo: 'Mnémo : SGT.' },
-      { id: 'tb-3', name: 'Tibial antérieur', cat: 'muscle', view: 'ant', color: '#fb7185', shape: 'rect', x: 246, y: 175, width: 16, height: 155, rx: 7, desc: '2/3 sup. face latérale.', memo: 'Dorsiflexion + inversion.' },
-      { id: 'tb-4', name: 'Tractus ilio-tibial & LCL/Biceps fémoral', cat: 'ligament', view: 'ant', color: '#fbbf24', shape: 'ellipse', cx: 294, cy: 112, rx: 16, ry: 12, desc: 'Tubercule de Gerdy (antéro-latéral).', memo: 'LLI en médial.' },
-      { id: 'tb-5', name: 'Capsule talo-crurale & Lig. tibio-fibulaire', cat: 'ligament', view: 'ant', color: '#f59e0b', shape: 'ellipse', cx: 242, cy: 432, rx: 24, ry: 10, desc: 'Extrémité distale (mortaises).', memo: 'Stabilité de la cheville.' },
-      { id: 'tb-6', name: 'Semi-membraneux (tendon direct)', cat: 'muscle', view: 'post', color: '#60a5fa', shape: 'ellipse', cx: 200, cy: 112, rx: 20, ry: 14, desc: 'Face postérieure du condyle médial.', memo: 'Fléchisseur + RM genou.' },
-      { id: 'tb-7', name: 'Poplité', cat: 'muscle', view: 'post', color: '#06b6d4', shape: 'path', d: 'M200,148 L268,148 L244,198 L200,206 Z', desc: 'Au-dessus de la ligne du soléaire.', memo: 'Déverrouille le genou.' },
-      { id: 'tb-8', name: 'Soléaire', cat: 'muscle', view: 'post', color: '#f97316', shape: 'path', d: 'M286,158 L196,232 L202,248 L292,174 Z', desc: 'Ligne oblique du soléaire.', memo: 'Flexion plantaire.' },
-      { id: 'tb-9', name: 'Long fléchisseur des orteils (LFO)', cat: 'muscle', view: 'post', color: '#ef4444', shape: 'rect', x: 200, y: 246, width: 22, height: 115, rx: 8, desc: '1/3 moyen face postérieure, en dedans.', memo: 'Flexion II-V.' },
-      { id: 'tb-10', name: 'Tibial postérieur & Membrane interosseuse', cat: 'muscle', view: 'post', color: '#a78bfa', shape: 'rect', x: 230, y: 226, width: 22, height: 128, rx: 8, desc: 'Face postérieure en dehors du LFO.', memo: 'Inversion + soutien arche médiale.' }
-    ]
-  },
-
-  fibula: {
-    id: 'fibula',
-    label: 'Fibula',
-    scope: 'Muscles, nerfs & ligaments',
-    hasLandmarks: false,
-    views: [
-      { id: 'lat', label: 'Face externe' },
-      { id: 'post', label: 'Face postérieure' },
-      { id: 'med', label: 'Face interne' }
-    ],
-    baseSvg: {
-      lat: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M225,75 C255,66 268,90 256,120 L250,395 C262,415 260,446 240,456 C220,452 214,424 224,395 L220,122 C208,100 212,80 225,75 Z"/></g>`,
-      post: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M225,75 C255,66 268,90 256,120 L250,395 C262,415 260,446 240,456 C220,452 214,424 224,395 L220,122 C208,100 212,80 225,75 Z"/></g>`,
-      med: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M225,75 C255,66 268,90 256,120 L250,395 C262,415 260,446 240,456 C220,452 214,424 224,395 L220,122 C208,100 212,80 225,75 Z"/></g>`
-    },
-    items: [
-      { id: 'fb-1', name: 'Biceps fémoral & LLE', cat: 'muscle', view: 'lat', color: '#60a5fa', shape: 'ellipse', cx: 238, cy: 90, rx: 22, ry: 18, desc: 'Tête de la fibula.', memo: 'Terminaison tendineuse.' },
-      { id: 'fb-2', name: 'Long fibulaire', cat: 'muscle', view: 'lat', color: '#fb7185', shape: 'rect', x: 224, y: 122, width: 26, height: 118, rx: 10, desc: '2/3 sup. face externe.', memo: 'Éverseur + voûte plantaire.' },
-      { id: 'fb-3', name: 'Court fibulaire', cat: 'muscle', view: 'lat', color: '#f97316', shape: 'rect', x: 224, y: 248, width: 26, height: 120, rx: 10, desc: '2/3 inf. face externe.', memo: 'Éverseur.' },
-      { id: 'fb-4', name: 'Nerfs fibulaires profond & superficiel', cat: 'nerve', view: 'lat', color: '#a78bfa', shape: 'ellipse', cx: 236, cy: 118, rx: 24, ry: 8, desc: 'Contournent le col de la fibula.', memo: 'Zone vulnérable (steppage).' },
-      { id: 'fb-5', name: 'Lig. tibio-fib., talo-fib. ant. & calcanéo-fib.', cat: 'ligament', view: 'lat', color: '#fbbf24', shape: 'ellipse', cx: 240, cy: 432, rx: 20, ry: 14, desc: 'Malléole latérale.', memo: 'Entorse de cheville.' },
-      { id: 'fb-6', name: 'Soléaire', cat: 'muscle', view: 'post', color: '#14b8a6', shape: 'rect', x: 224, y: 116, width: 26, height: 78, rx: 10, desc: '1/4 sup. face postérieure.', memo: 'Triceps sural.' },
-      { id: 'fb-7', name: 'Long fléchisseur de l’hallux (LFH)', cat: 'muscle', view: 'post', color: '#e11d48', shape: 'rect', x: 224, y: 204, width: 26, height: 155, rx: 10, desc: '2/3 inf. face postérieure.', memo: 'Propulsion du gros orteil.' },
-      { id: 'fb-8', name: 'Tibial postérieur & Membrane interosseuse', cat: 'muscle', view: 'med', color: '#8b5cf6', shape: 'rect', x: 224, y: 165, width: 24, height: 140, rx: 8, desc: 'Face interne (interosseuse).', memo: 'Inversion.' },
-      { id: 'fb-9', name: 'LEO, LEH & 3e fibulaire', cat: 'muscle', view: 'med', color: '#fb7185', shape: 'rect', x: 214, y: 280, width: 14, height: 95, rx: 5, desc: 'Loge antérieure.', memo: 'Dorsiflexion des orteils.' }
-    ]
-  },
-
-  calcaneus: {
-    id: 'calcaneus',
-    label: 'Calcanéus',
-    scope: 'Muscles, tendons & passages',
-    hasLandmarks: false,
-    views: [
-      { id: 'lat', label: 'Vue latérale' },
-      { id: 'med', label: 'Vue médiale' }
-    ],
-    baseSvg: {
-      lat: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M88,200 C88,165 135,158 188,168 L272,148 C306,142 326,158 338,188 L372,188 C392,188 402,216 396,258 C388,292 346,306 278,300 L146,294 C106,290 88,256 88,200 Z"/><ellipse fill="url(#cartilage3d)" stroke="#60a5fa" stroke-width="1.8" cx="272" cy="160" rx="34" ry="12"/></g>`,
-      med: `<g filter="url(#shadow3d)"><path fill="url(#bone3d)" stroke="#8c7352" stroke-width="2.2" d="M88,200 C88,165 135,158 188,168 L272,148 C306,142 326,158 338,188 L372,188 C392,188 402,216 396,258 C388,292 346,306 278,300 L146,294 C106,290 88,256 88,200 Z"/></g>`
-    },
-    items: [
-      { id: 'ca-1', name: 'Tendon calcanéen (d’Achille)', cat: 'muscle', view: 'lat', color: '#60a5fa', shape: 'rect', x: 374, y: 205, width: 24, height: 68, rx: 10, desc: '1/3 moyen de la face postérieure.', memo: 'Terminaison du triceps sural.' },
-      { id: 'ca-2', name: 'Court extenseur des orteils', cat: 'muscle', view: 'lat', color: '#fb7185', shape: 'ellipse', cx: 132, cy: 174, rx: 28, ry: 16, desc: 'Face dorsale antéro-latérale.', memo: 'Muscle pédieux.' },
-      { id: 'ca-3', name: 'Abducteur du 5e orteil & Aponévrose plantaire', cat: 'muscle', view: 'lat', color: '#f97316', shape: 'ellipse', cx: 342, cy: 288, rx: 32, ry: 14, desc: 'Processus latéral de la tubérosité.', memo: 'Soutien plantaire.' },
-      { id: 'ca-4', name: 'Tendons fibulaires & Lig. calcanéo-fibulaire', cat: 'ligament', view: 'lat', color: '#fbbf24', shape: 'ellipse', cx: 240, cy: 228, rx: 26, ry: 12, desc: 'Trochlée fibulaire.', memo: 'Long sous la trochlée.' },
-      { id: 'ca-5', name: 'Plantaire', cat: 'muscle', view: 'med', color: '#3b82f6', shape: 'ellipse', cx: 382, cy: 210, rx: 12, ry: 16, desc: 'Bord médial du tendon d’Achille.', memo: 'Muscle inconstant.' },
-      { id: 'ca-6', name: 'Court fléchisseur des orteils & Abducteur hallux', cat: 'muscle', view: 'med', color: '#10b981', shape: 'ellipse', cx: 308, cy: 286, rx: 38, ry: 14, desc: 'Processus médial de la tubérosité.', memo: 'Arche médiale.' },
-      { id: 'ca-7', name: 'Carré plantaire', cat: 'muscle', view: 'med', color: '#a78bfa', shape: 'ellipse', cx: 242, cy: 256, rx: 30, ry: 16, desc: 'Face médiale/inférieure.', memo: 'Réaxe le LFO.' },
-      { id: 'ca-8', name: 'LFH (sous le sustentaculum tali)', cat: 'ligament', view: 'med', color: '#fbbf24', shape: 'ellipse', cx: 226, cy: 196, rx: 24, ry: 11, desc: 'Gouttière sous le sustentaculum tali.', memo: 'Passage clé à retenir.' }
-    ]
-  }
-};
-
-// ============================================================================
-// DONNÉES UE 3.1 & UE 4.5
-// ============================================================================
-const UE_DATA = {
-  ue31: {
-    title: 'UE 3.1 • Modèles & fondements de la podologie',
-    fiches: [
-      { h: 'Cadre légal & Ordre', li: ['Loi du 30 avril 1946 : création de la profession de pédicure-podologue.', 'Ordre national créé en 2002 (déontologie, discipline, inscription).', 'Exercice libéral exclusif possible, secret professionnel et DMP (Dossier Médical Partagé).'] },
-      { h: 'Soins diabétiques (Clé POD)', li: ['Diabète grade 3 : jusqu’à 8 séances par an prises en charge.', 'Règle absolue : absence d’effusion de sang lors des soins d’hygiène/soins instrumentaux courants.', 'Prévention et dépistage des facteurs de risque vs bénéfices.'] },
-      { h: 'Hygiène & Stérilisation', li: ['Autoclave de classe B (vide fractionné) obligatoire pour les instruments creux/emballés.', 'Traçabilité complète du cycle de stérilisation.', 'Réadaptation fonctionnelle et approche centrée sur le patient (Laforest).'] }
-    ],
-    flashcards: [
-      { q: 'Quelle loi historique encadre la création de la profession de pédicure-podologue ?', a: 'La loi du 30 avril 1946.' },
-      { q: 'En quelle année l’Ordre des Pédicures-Podologues a-t-il été créé ?', a: 'En 2002.' },
-      { q: 'Combien de séances par an pour un patient diabétique de grade 3 (clé POD) ?', a: '8 séances par an (prise en charge Assurance Maladie).' },
-      { q: 'Quel type d’autoclave est requis pour une stérilisation optimale ?', a: 'Autoclave de classe B.' }
-    ],
-    qcm: [
-      { q: 'Quel est le nombre maximal de séances prises en charge par an pour un diabète de grade 3 ?', opts: ['4 séances', '6 séances', '8 séances', '12 séances'], ans: 2 },
-      { q: 'Quelle règle caractérise la sécurité du soin courant chez le patient à risque ?', opts: ['Anesthésie locale', 'Absence d’effusion de sang', 'Antibiothérapie systématique', 'Incision profonde'], ans: 1 }
-    ]
-  },
-  ue45: {
-    title: 'UE 4.5 • Soin instrumental',
-    fiches: [
-      { h: 'Sécurité & Asepsie', li: ['Lavage des mains / SHA avant et après chaque patient.', 'Port des EPI adaptés (gants, masque, lunettes selon le risque).', 'Tri strict des déchets DASRI / DAOM et désinfection du plan de travail.'] },
-      { h: 'Démarche clinique', li: ['Recueil de données : antécédents (diabète, artérite, anticoagulants), motif de consultation.', 'Inspection cutanée et unguéale, palpation, évaluation vasculaire et neurologique.', 'Choix de l’instrument adapté et respect des règles d’absence d’effusion de sang.'] }
-    ],
-    flashcards: [
-      { q: 'Que vérifie-t-on en priorité avant un soin instrumental ?', a: 'Les antécédents à risque (diabète, artérite, neuropathie, anticoagulants) et l’intégrité cutanée.' },
-      { q: 'Où jette-t-on les lames et déchets piquants/coupants ?', a: 'Dans le collecteur OPCT (filière DASRI).' }
-    ],
-    qcm: [
-      { q: 'Quel collecteur est utilisé pour éliminer une lame de bistouri ?', opts: ['Sac jaune souple', 'Sac noir DAOM', 'Boîte OPCT (DASRI)', 'Bac de décontamination'], ans: 2 }
-    ]
-  }
-};
-
-// ============================================================================
-// ÉTAT GLOBAL & SAUVEGARDE LOCALE
-// ============================================================================
-const STORAGE_KEY = 'podo_revision_strasbourg_v2';
-const state = {
-  ue: 'ue13',
-  boneId: 'coxal',
-  viewId: 'lat',
-  mode: 'explore', // 'explore' | 'quiz'
-  showLandmarks: true,
-  showMuscles: true,
-  showLigaments: true,
-  opacity: 0.55,
-  selectedId: null,
-  quizAssign: {},
-  selectedBankId: null,
-  activeSlotId: null,
-  quizChecked: false,
-  quizHint: '',
-  fcIdx: { ue31: 0, ue45: 0 },
-  fcFlip: { ue31: false, ue45: false },
-  scores: {}
-};
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.scores) state.scores = parsed.scores;
-    }
-  } catch (e) {}
-}
-function saveScores() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ scores: state.scores }));
-  } catch (e) {}
-}
-
-function switchUE(ue) {
-  state.ue = ue;
-  document.querySelectorAll('.ue-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.ue === ue));
-  document.getElementById('sec-ue13').classList.toggle('hidden', ue !== 'ue13');
-  document.getElementById('sec-ue31').classList.toggle('hidden', ue !== 'ue31');
-  document.getElementById('sec-ue45').classList.toggle('hidden', ue !== 'ue45');
-  if (ue === 'ue31' || ue === 'ue45') renderUE(ue);
-}
-
-function selectBone(boneId) {
-  state.boneId = boneId;
-  state.viewId = BONES[boneId].views[0].id;
-  state.selectedId = null;
-  resetQuiz(false);
-  renderAnatomy();
-}
-
-function setMode(mode) {
-  state.mode = mode;
-  document.getElementById('btnModeExplore').classList.toggle('active', mode === 'explore');
-  document.getElementById('btnModeQuiz').classList.toggle('active', mode === 'quiz');
-  state.selectedId = null;
-  state.selectedBankId = null;
-  state.activeSlotId = null;
-  state.quizChecked = false;
-  state.quizHint = '';
-  renderAnatomy();
-}
-
-function setView(viewId) {
-  state.viewId = viewId;
-  state.selectedId = null;
-  state.activeSlotId = null;
-  renderAnatomy();
-}
-
-function getVisibleItems() {
-  const bone = BONES[state.boneId];
-  return bone.items.filter(it => {
-    if (it.view !== state.viewId) return false;
-    if (state.mode === 'explore') {
-      if (it.cat === 'landmark' && !state.showLandmarks) return false;
-      if (it.cat === 'muscle' && !state.showMuscles) return false;
-      if ((it.cat === 'ligament' || it.cat === 'nerve') && !state.showLigaments) return false;
-    }
-    return true;
-  });
-}
-
-function getItemCenter(it) {
-  if (it.cat === 'landmark') return { x: it.x, y: it.y };
-  if (it.shape === 'ellipse') return { x: it.cx, y: it.cy };
-  if (it.shape === 'rect') return { x: it.x + it.width / 2, y: it.y + it.height / 2 };
-  const nums = (it.d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
-  let sx = 0, sy = 0, c = 0;
-  for (let i = 0; i + 1 < nums.length; i += 2) { sx += nums[i]; sy += nums[i + 1]; c++; }
-  return c ? { x: sx / c, y: sy / c } : { x: 220, y: 220 };
-}
-
-function renderAnatomy() {
-  const bone = BONES[state.boneId];
-  document.getElementById('boneTabs').innerHTML = Object.values(BONES).map(b =>
-    `<button class="bone-tab ${b.id === state.boneId ? 'active' : ''}" onclick="selectBone('${b.id}')">${b.label}</button>`
-  ).join('');
-  document.getElementById('boneScopePill').textContent = bone.label + ' • ' + bone.scope;
-
-  // Vues
-  document.getElementById('viewBar').innerHTML = bone.views.map(v =>
-    `<button class="chip-btn ${v.id === state.viewId ? 'active' : ''}" onclick="setView('${v.id}')">${v.label}</button>`
-  ).join('');
-
-  // Contrôles gauche
-  const best = state.scores[`${state.boneId}_${state.viewId}`];
-  document.getElementById('leftControls').innerHTML = `
-    <h2 class="panel-title">Calques &amp; Options</h2>
-    ${bone.hasLandmarks ? `
-    <label class="toggle-row">
-      <span>Repères osseux</span>
-      <input type="checkbox" ${state.showLandmarks ? 'checked' : ''} onchange="state.showLandmarks=this.checked;renderAnatomy();">
-    </label>` : ''}
-    <label class="toggle-row">
-      <span>Muscles / Tendons</span>
-      <input type="checkbox" ${state.showMuscles ? 'checked' : ''} onchange="state.showMuscles=this.checked;renderAnatomy();">
-    </label>
-    <label class="toggle-row">
-      <span>Ligaments / Capsules / Nerfs</span>
-      <input type="checkbox" ${state.showLigaments ? 'checked' : ''} onchange="state.showLigaments=this.checked;renderAnatomy();">
-    </label>
-    <div class="slider-box">
-      <label><span>Transparence calques</span><span>${Math.round(state.opacity * 100)}%</span></label>
-      <input type="range" min="0" max="100" value="${Math.round(state.opacity * 100)}" oninput="state.opacity=this.value/100;renderAnatomy();">
+  <main id="view-ue31" style="display:none">
+    <div class="card">
+      <h2>UE 3.1 — Points à corriger en priorité</h2>
+      <div class="list" id="ue31-errors"></div>
     </div>
-    <button class="chip-btn" style="width:100%;" onclick="state.showLandmarks=false;state.showMuscles=false;state.showLigaments=false;renderAnatomy();">Os nu</button>
-    <button class="chip-btn" style="width:100%;margin-top:6px;" onclick="state.showLandmarks=true;state.showMuscles=true;state.showLigaments=true;renderAnatomy();">Tout afficher</button>
-    ${best !== undefined ? `<div class="score-box" style="margin-top:12px;">Meilleur score vue : ${best}%</div>` : ''}
-  `;
+    <div class="card">
+      <h3>Prompt oral / quiz à coller</h3>
+      <textarea id="ai-prompt-31" readonly></textarea>
+      <div style="margin-top:8px; display:flex; gap:8px;">
+        <button onclick="copyPrompt('ai-prompt-31')">Copier le prompt UE 3.1</button>
+        <button onclick="speakSummary()">Lire à voix haute</button>
+      </div>
+    </div>
+  </main>
 
-  // Scène SVG
-  const items = getVisibleItems();
-  let overlays = '';
-  if (state.mode === 'explore') {
-    overlays = items.map(it => {
-      const sel = state.selectedId === it.id;
-      const dim = state.selectedId && !sel;
-      if (it.cat === 'landmark') {
-        return `<circle class="landmark-dot ${sel ? 'selected' : ''}" cx="${it.x}" cy="${it.y}" r="${sel ? 10 : 7}" fill="${it.color}" stroke="#0b1220" stroke-width="2" onclick="selectItem('${it.id}')"/>`;
+  <script>
+    const BONES = {
+      coxal: {
+        name: "Os coxal (Face externe & interne)",
+        rule: "Règle : repères osseux + muscles / ligaments.",
+        landmarks: [
+          { x: 155, y: 78, label: "Crête iliaque" },
+          { x: 225, y: 120, label: "EIAS" },
+          { x: 232, y: 165, label: "EIAI" },
+          { x: 175, y: 215, label: "Acétabulum" },
+          { x: 145, y: 295, label: "Tubérosité ischiatique" },
+          { x: 470, y: 155, label: "Surface auriculaire" },
+          { x: 430, y: 245, label: "Ligne arquée" }
+        ],
+        layers: [
+          { id: "fessiers", name: "Glutéaux (grand, moyen, petit)", color: "#ef4444", d: "M85,95 Q165,45 235,115 L195,180 L95,170 Z" },
+          { id: "droit_fem", name: "Droit fémoral (direct / réfléchi)", color: "#f59e0b", d: "M215,155 L252,172 L225,205 L198,185 Z" },
+          { id: "iliaque", name: "Muscle iliaque (face interne)", color: "#3b82f6", d: "M375,110 Q450,70 495,130 L450,220 L385,205 Z" },
+          { id: "obturateur", name: "Obturateur interne / membrane", color: "#10b981", d: "M425,250 L505,255 L495,315 L418,308 Z" }
+        ],
+        slots: [
+          { x: 265, y: 65, answer: "Crête iliaque" },
+          { x: 265, y: 125, answer: "EIAS" },
+          { x: 265, y: 215, answer: "Acétabulum" },
+          { x: 525, y: 155, answer: "Surface auriculaire" }
+        ]
+      },
+      femur: {
+        name: "Fémur (Muscles & insertions)",
+        rule: "Règle : muscles, tendons et ligaments uniquement.",
+        landmarks: [],
+        layers: [
+          { id: "piriforme", name: "Piriforme & moyen fessier", color: "#ef4444", d: "M220,75 L315,75 L305,115 L235,115 Z" },
+          { id: "vastes", name: "Vaste latéral / médial / intermédiaire", color: "#38bdf8", d: "M250,120 L315,120 L335,285 L235,285 Z" },
+          { id: "gastro", name: "Gastrocnémiens & plantaire", color: "#a855f7", d: "M225,285 L345,285 L335,335 L235,335 Z" }
+        ],
+        slots: [
+          { x: 365, y: 95, answer: "Piriforme & moyen fessier" },
+          { x: 365, y: 205, answer: "Vaste latéral / médial / intermédiaire" },
+          { x: 365, y: 310, answer: "Gastrocnémiens & plantaire" }
+        ]
+      },
+      patella: {
+        name: "Patella (Insertions & rétinaculums)",
+        rule: "Règle : muscles, tendons et ligaments uniquement.",
+        landmarks: [],
+        layers: [
+          { id: "quad", name: "Tendon quadricipital (droit fémoral + vastes)", color: "#ef4444", d: "M250,55 L390,55 L370,125 L270,125 Z" },
+          { id: "retin", name: "Rétinaculums patellaires médial & latéral", color: "#f59e0b", d: "M185,155 L265,145 L265,220 L185,230 Z" },
+          { id: "pat_lig", name: "Tendon patellaire", color: "#22c55e", d: "M275,230 L365,230 L350,325 L290,325 Z" }
+        ],
+        slots: [
+          { x: 420, y: 90, answer: "Tendon quadricipital (droit fémoral + vastes)" },
+          { x: 420, y: 185, answer: "Rétinaculums patellaires médial & latéral" },
+          { x: 420, y: 280, answer: "Tendon patellaire" }
+        ]
+      },
+      tibia: {
+        name: "Tibia (Muscles & insertions)",
+        rule: "Règle : muscles, tendons et ligaments uniquement.",
+        landmarks: [],
+        layers: [
+          { id: "patte_oie", name: "Patte d'oie (sartorius, gracile, semi-tendineux)", color: "#f59e0b", d: "M330,115 L395,120 L385,175 L325,170 Z" },
+          { id: "tib_ant", name: "Tibial antérieur", color: "#38bdf8", d: "M240,175 L295,175 L285,295 L245,295 Z" },
+          { id: "soleaire", name: "Soléaire / LFO / LFH (postérieur)", color: "#ef4444", d: "M310,180 L365,180 L360,305 L315,305 Z" }
+        ],
+        slots: [
+          { x: 425, y: 145, answer: "Patte d'oie (sartorius, gracile, semi-tendineux)" },
+          { x: 425, y: 230, answer: "Tibial antérieur" },
+          { x: 425, y: 295, answer: "Soléaire / LFO / LFH (postérieur)" }
+        ]
+      },
+      fibula: {
+        name: "Fibula (Muscles & ligaments)",
+        rule: "Règle : muscles, tendons et ligaments uniquement.",
+        landmarks: [],
+        layers: [
+          { id: "fibulaires", name: "Long & court fibulaires", color: "#ef4444", d: "M250,95 L295,95 L290,265 L255,265 Z" },
+          { id: "extenseurs", name: "LEO, LEH & 3e fibulaire", color: "#3b82f6", d: "M310,120 L350,120 L345,265 L315,265 Z" },
+          { id: "lig_lat", name: "Ligaments talo-fibulaires & calcanéo-fibulaire", color: "#22c55e", d: "M255,275 L345,275 L330,335 L270,335 Z" }
+        ],
+        slots: [
+          { x: 390, y: 150, answer: "Long & court fibulaires" },
+          { x: 390, y: 215, answer: "LEO, LEH & 3e fibulaire" },
+          { x: 390, y: 305, answer: "Ligaments talo-fibulaires & calcanéo-fibulaire" }
+        ]
+      },
+      calcaneus: {
+        name: "Calcanéus (Insertions principales)",
+        rule: "Règle : muscles, tendons et aponévroses uniquement.",
+        landmarks: [],
+        layers: [
+          { id: "achille", name: "Tendon calcanéen (d'Achille)", color: "#ef4444", d: "M120,125 L195,125 L215,210 L145,220 Z" },
+          { id: "plantaire", name: "Aponévrose plantaire & court fléchisseur", color: "#f59e0b", d: "M165,245 L445,245 L430,295 L180,295 Z" },
+          { id: "abd_hal", name: "Abducteur de l'hallux / 5e orteil", color: "#22c55e", d: "M210,190 L435,190 L445,235 L220,235 Z" }
+        ],
+        slots: [
+          { x: 470, y: 165, answer: "Tendon calcanéen (d'Achille)" },
+          { x: 470, y: 220, answer: "Abducteur de l'hallux / 5e orteil" },
+          { x: 470, y: 275, answer: "Aponévrose plantaire & court fléchisseur" }
+        ]
       }
-      const op = sel ? 0.96 : (dim ? 0.16 : state.opacity);
-      const attrs = `class="layer-shape ${sel ? 'selected' : ''} ${dim ? 'dimmed' : ''}" fill="${it.color}" stroke="${sel ? '#ffffff' : it.color}" stroke-width="1.8" style="opacity:${op}" onclick="selectItem('${it.id}')"`;
-      if (it.shape === 'path') return `<path ${attrs} d="${it.d}"/>`;
-      if (it.shape === 'ellipse') return `<ellipse ${attrs} cx="${it.cx}" cy="${it.cy}" rx="${it.rx}" ry="${it.ry}"/>`;
-      if (it.shape === 'rect') return `<rect ${attrs} x="${it.x}" y="${it.y}" width="${it.width}" height="${it.height}" rx="${it.rx || 6}"/>`;
-      return '';
-    }).join('');
-  } else {
-    overlays = items.map((it, idx) => {
-      const pt = getItemCenter(it);
-      const chosen = state.quizAssign[it.id];
-      let cls = 'quiz-pin';
-      if (state.quizChecked) cls += (chosen === it.id) ? ' correct' : ' wrong';
-      else if (state.activeSlotId === it.id) cls += ' active';
-      else if (chosen) cls += ' filled';
-      return `<g class="${cls}" onclick="clickQuizSlot('${it.id}')"><circle cx="${pt.x}" cy="${pt.y}" r="14"/><text x="${pt.x}" y="${pt.y}">${idx + 1}</text></g>`;
-    }).join('');
-  }
+    };
 
-  document.getElementById('svgStage').innerHTML = `<svg viewBox="0 0 460 480" xmlns="http://www.w3.org/2000/svg">${SVG_DEFS}${bone.baseSvg[state.viewId]}${overlays}</svg>`;
+    const UE31_ERRORS = [
+      { q: "Clé POD", mine: "Podoscope connecté", ok: "Autoclave de classe B" },
+      { q: "Diabète grade 3", mine: "5 séances / an", ok: "8 séances / an" },
+      { q: "Ordre (2002)", mine: "Convention HAS", ok: "Suppression temporaire de l'Ordre" },
+      { q: "Adaptation fonction", mine: "Déficience organique", ok: "Réadaptation fonctionnelle" },
+      { q: "Rôle du DMP", mine: "Cotations diabète", ok: "Continuité et partage d'infos" }
+    ];
 
-  // Panneau droit
-  const right = document.getElementById('rightPanel');
-  if (state.mode === 'explore') {
-    const sel = items.find(i => i.id === state.selectedId);
-    const detail = sel ? `
-      <div class="detail-card">
-        <span class="cat-pill cat-${sel.cat}">${sel.cat}</span>
-        <h3>${sel.name}</h3>
-        <p style="margin:0;font-size:13px;color:#e2e8f0;">${sel.desc}</p>
-        <div class="memo-box">💡 ${sel.memo}</div>
-      </div>` : `
-      <div class="detail-card" style="background:var(--bg-elevated);border-color:var(--border);">
-        <p style="margin:0;font-size:13px;color:var(--text-muted);">Touchez un calque ou un repère sur l’os 3D (ou dans la liste) pour afficher sa fiche.</p>
-      </div>`;
-    right.innerHTML = `${detail}<h2 class="panel-title">Éléments affichés (${items.length})</h2><div class="items-list">${items.map(it =>
-      `<button class="item-btn ${it.id === state.selectedId ? 'selected' : ''}" onclick="selectItem('${it.id}')"><span class="swatch" style="background:${it.color}"></span><span>${it.name}</span></button>`
-    ).join('')}</div>`;
-  } else {
-    const shuffled = [...items].sort((a, b) => a.name.localeCompare(b.name));
-    const used = Object.values(state.quizAssign);
-    const bank = shuffled.map(it => `<button class="bank-chip ${state.selectedBankId === it.id ? 'selected' : ''} ${used.includes(it.id) ? 'used' : ''}" onclick="clickBankChip('${it.id}')">${it.name}</button>`).join('');
-    const slots = items.map((it, idx) => {
-      const chId = state.quizAssign[it.id];
-      const ch = items.find(x => x.id === chId);
-      let cls = 'slot-row';
-      if (state.quizChecked) cls += (chId === it.id) ? ' correct' : ' wrong';
-      else if (state.activeSlotId === it.id) cls += ' active';
-      return `<div class="${cls}" onclick="clickQuizSlot('${it.id}')"><div><span class="slot-num">${idx + 1}</span> <span>${ch ? ch.name : '<em style="color:var(--text-muted)">Vide</em>'}</span></div>${state.quizChecked && chId !== it.id ? `<span style="color:#fca5a5;font-size:11px;font-weight:700;">→ ${it.name}</span>` : ''}</div>`;
-    }).join('');
-    let scoreHtml = '';
-    if (state.quizChecked) {
-      const ok = items.filter(i => state.quizAssign[i.id] === i.id).length;
-      const pct = items.length ? Math.round((ok / items.length) * 100) : 0;
-      const key = `${state.boneId}_${state.viewId}`;
-      if (state.scores[key] === undefined || pct > state.scores[key]) { state.scores[key] = pct; saveScores(); }
-      scoreHtml = `<div class="score-box">Score : ${ok} / ${items.length} (${pct}%)</div>`;
+    let currentBone = "coxal";
+    let mode = "layers";
+    let hiddenLayers = new Set();
+    let activeLayer = null;
+    let selectedChip = null;
+    let placedSlots = {};
+
+    function init() {
+      const wrap = document.getElementById("bone-buttons");
+      Object.entries(BONES).forEach(([key, b]) => {
+        const btn = document.createElement("button");
+        btn.id = "bone-" + key;
+        btn.textContent = b.name.split(" ")[0] + (key === "coxal" ? " coxal" : "");
+        if (key === currentBone) btn.classList.add("active");
+        btn.onclick = () => selectBone(key);
+        wrap.appendChild(btn);
+      });
+
+      const errList = document.getElementById("ue31-errors");
+      UE31_ERRORS.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `<div><strong>${e.q}</strong><div class="muted"><span class="badge-err">Erreur :</span> ${e.mine}</div></div><div class="badge-ok">${e.ok}</div>`;
+        errList.appendChild(div);
+      });
+
+      document.getElementById("ai-prompt-31").value =
+        "Interroge-moi à l'oral sur l'UE 3.1 en pédicurie-podologie, une question à la fois, en insistant sur mes erreurs : " +
+        UE31_ERRORS.map(e => `${e.q} (${e.ok})`).join(", ") + ".";
+
+      render();
     }
-    right.innerHTML = `
-      <h2 class="panel-title">1. Banque de termes</h2>
-      <div class="bank-wrap">${bank}</div>
-      <h2 class="panel-title">2. Pastilles numérotées</h2>
-      <div style="max-height:240px;overflow-y:auto;">${slots}</div>
-      ${state.quizHint ? `<div class="memo-box" style="margin-top:8px;">💡 ${state.quizHint}</div>` : ''}
-      ${scoreHtml}
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <button class="btn-primary" onclick="checkQuiz()">Vérifier mes réponses</button>
-        <button class="btn-secondary" onclick="showHint()">Indice</button>
-        <button class="btn-secondary" onclick="resetQuiz(true)">Réinitialiser</button>
-      </div>`;
-  }
-}
 
-function selectItem(id) {
-  state.selectedId = (state.selectedId === id) ? null : id;
-  renderAnatomy();
-}
-function clickBankChip(id) {
-  if (state.quizChecked) return;
-  if (state.activeSlotId) { state.quizAssign[state.activeSlotId] = id; state.activeSlotId = null; state.selectedBankId = null; }
-  else state.selectedBankId = (state.selectedBankId === id) ? null : id;
-  renderAnatomy();
-}
-function clickQuizSlot(slotId) {
-  if (state.quizChecked) return;
-  if (state.selectedBankId) { state.quizAssign[slotId] = state.selectedBankId; state.selectedBankId = null; state.activeSlotId = null; }
-  else state.activeSlotId = (state.activeSlotId === slotId) ? null : slotId;
-  renderAnatomy();
-}
-function checkQuiz() { state.quizChecked = true; renderAnatomy(); }
-function showHint() {
-  const items = getVisibleItems();
-  const target = items.find(i => state.quizAssign[i.id] !== i.id);
-  state.quizHint = target ? `Pastille #${items.indexOf(target) + 1} : ${target.memo}` : 'Tout semble complet ! Clique sur Vérifier.';
-  renderAnatomy();
-}
-function resetQuiz(draw) {
-  state.quizAssign = {}; state.selectedBankId = null; state.activeSlotId = null; state.quizChecked = false; state.quizHint = '';
-  if (draw) renderAnatomy();
-}
+    function setTab(tab) {
+      document.getElementById("tab-ue13").classList.toggle("active", tab === "ue13");
+      document.getElementById("tab-ue31").classList.toggle("active", tab === "ue31");
+      document.getElementById("view-ue13").style.display = tab === "ue13" ? "" : "none";
+      document.getElementById("view-ue31").style.display = tab === "ue31" ? "" : "none";
+    }
 
-// ============================================================================
-// RENDU UE 3.1 & UE 4.5
-// ============================================================================
-function renderUE(ue) {
-  const data = UE_DATA[ue];
-  const sec = document.getElementById('sec-' + ue);
-  const idx = state.fcIdx[ue] % data.flashcards.length;
-  const fc = data.flashcards[idx];
-  const flipped = state.fcFlip[ue];
+    function selectBone(key) {
+      currentBone = key;
+      activeLayer = null;
+      selectedChip = null;
+      placedSlots = {};
+      document.querySelectorAll("#bone-buttons button").forEach(b => b.classList.remove("active"));
+      document.getElementById("bone-" + key).classList.add("active");
+      render();
+    }
 
-  sec.innerHTML = `
-    <h2 style="margin:0 0 14px 0;font-size:20px;">${data.title}</h2>
-    <div class="ue-grid">${data.fiches.map(f => `<div class="fiche-card"><h3>${f.h}</h3><ul>${f.li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="flashcard-wrap">
-      <div class="flashcard" onclick="state.fcFlip['${ue}']=!state.fcFlip['${ue}'];renderUE('${ue}');">
-        <div class="flashcard-tag">Flashcard ${idx + 1} / ${data.flashcards.length} • ${flipped ? 'Réponse' : 'Question'}</div>
-        <div class="flashcard-text">${flipped ? fc.a : fc.q}</div>
-        <div class="flashcard-sub">Touchez la carte pour retourner</div>
-      </div>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:10px;">
-        <button class="btn-secondary" onclick="state.fcIdx['${ue}']=(state.fcIdx['${ue}']-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlip['${ue}']=false;renderUE('${ue}');">← Précédente</button>
-        <button class="btn-primary" onclick="state.fcIdx['${ue}']=(state.fcIdx['${ue}']+1)%${data.flashcards.length};state.fcFlip['${ue}']=false;renderUE('${ue}');">Suivante →</button>
-      </div>
-    </div>
-    <div class="fiche-card" style="max-width:780px;margin:0 auto;">
-      <h3>Quiz rapide</h3>
-      ${data.qcm.map((q, qi) => `<div style="margin-bottom:14px;"><p style="font-weight:600;color:#fff;margin-bottom:8px;">${qi + 1}. ${q.q}</p>${q.opts.map((o, oi) => `<button class="qcm-opt" onclick="this.classList.add('${oi === q.ans ? 'correct' : 'wrong'}')">${o}</button>`).join('')}</div>`).join('')}
-    </div>`;
-}
+    function setMode(m) {
+      mode = m;
+      document.getElementById("mode-layers").classList.toggle("active", m === "layers");
+      document.getElementById("mode-tap").classList.toggle("active", m === "tap");
+      document.getElementById("tap-bank-wrap").style.display = m === "tap" ? "" : "none";
+      render();
+    }
 
-window.addEventListener('DOMContentLoaded', () => { loadState(); renderAnatomy(); });
-</script>
+    function toggleAllLayers() {
+      const bone = BONES[currentBone];
+      const allHidden = bone.layers.every(l => hiddenLayers.has(l.id));
+      hiddenLayers.clear();
+      if (!allHidden) bone.layers.forEach(l => hiddenLayers.add(l.id));
+      render();
+    }
+
+    function resetTap() {
+      placedSlots = {};
+      selectedChip = null;
+      document.getElementById("tap-score").textContent = "";
+      render();
+    }
+
+    function render() {
+      const bone = BONES[currentBone];
+      document.getElementById("bone-title").textContent = bone.name;
+      document.getElementById("bone-rule").textContent = bone.rule;
+
+      const svg = document.getElementById("schema-svg");
+      svg.innerHTML = "";
+
+      if (currentBone === "coxal") {
+        svg.innerHTML += `<ellipse cx="165" cy="195" rx="115" ry="135" class="bone-outline"/>`;
+        svg.innerHTML += `<ellipse cx="445" cy="195" rx="105" ry="130" class="bone-outline"/>`;
+        svg.innerHTML += `<text x="165" y="34" fill="#9fb0c3" font-size="13" text-anchor="middle">Face externe</text>`;
+        svg.innerHTML += `<text x="445" y="34" fill="#9fb0c3" font-size="13" text-anchor="middle">Face interne</text>`;
+      } else {
+        svg.innerHTML += `<rect x="215" y="45" width="165" height="295" rx="48" class="bone-outline"/>`;
+      }
+
+      bone.layers.forEach(l => {
+        const isHidden = hiddenLayers.has(l.id);
+        const isActive = activeLayer === l.id;
+        svg.innerHTML += `<path d="${l.d}" fill="${l.color}" class="layer-zone ${isHidden ? "hidden-layer" : ""} ${isActive ? "active" : ""}" onclick="toggleLayer('${l.id}')"/>`;
+      });
+
+      if (mode === "layers") {
+        bone.landmarks.forEach(pt => {
+          svg.innerHTML += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" class="landmark-dot"/>`;
+          svg.innerHTML += `<text x="${pt.x + 8}" y="${pt.y + 4}" fill="#e2e8f0" font-size="11">${pt.label}</text>`;
+        });
+      } else {
+        bone.slots.forEach((s, idx) => {
+          const val = placedSlots[idx] || "";
+          const cls = s._status ? "slot-box " + s._status : "slot-box";
+          svg.innerHTML += `<rect x="${s.x}" y="${s.y - 18}" width="155" height="28" rx="6" class="${cls}" onclick="placeInSlot(${idx})"/>`;
+          svg.innerHTML += `<text x="${s.x + 8}" y="${s.y}" class="slot-text">${val ? val.slice(0, 24) : "Zone " + (idx + 1)}</text>`;
+        });
+      }
+
+      const list = document.getElementById("layer-list");
+      list.innerHTML = "";
+      bone.layers.forEach(l => {
+        const isHidden = hiddenLayers.has(l.id);
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `<span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${l.color};margin-right:8px;"></span>${l.name}</span>`;
+        const btn = document.createElement("button");
+        btn.textContent = isHidden ? "Afficher" : "Masquer";
+        btn.onclick = () => {
+          if (hiddenLayers.has(l.id)) hiddenLayers.delete(l.id);
+          else hiddenLayers.add(l.id);
+          render();
+        };
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+
+      const bank = document.getElementById("tap-bank");
+      bank.innerHTML = "";
+      const usedSet = new Set(Object.values(placedSlots));
+      bone.slots.forEach(s => {
+        const chip = document.createElement("div");
+        chip.className = "chip" + (selectedChip === s.answer ? " selected" : "") + (usedSet.has(s.answer) ? " used" : "");
+        chip.textContent = s.answer;
+        chip.onclick = () => {
+          selectedChip = selectedChip === s.answer ? null : s.answer;
+          render();
+        };
+        bank.appendChild(chip);
+      });
+
+      document.getElementById("ai-prompt-13").value =
+        `Fais-moi réviser à l'oral l'os suivant : ${bone.name}. Pose-moi 3 questions courtes (insertions, pièges, orientation) et attends ma réponse.`;
+    }
+
+    function toggleLayer(id) {
+      activeLayer = activeLayer === id ? null : id;
+      render();
+    }
+
+    function placeInSlot(idx) {
+      if (!selectedChip) return;
+      delete BONES[currentBone].slots[idx]._status;
+      placedSlots[idx] = selectedChip;
+      selectedChip = null;
+      render();
+    }
+
+    function checkTap() {
+      const slots = BONES[currentBone].slots;
+      let ok = 0;
+      slots.forEach((s, idx) => {
+        if (placedSlots[idx] === s.answer) {
+          s._status = "ok";
+          ok++;
+        } else {
+          s._status = "err";
+        }
+      });
+      document.getElementById("tap-score").textContent = `Score : ${ok} / ${slots.length}`;
+      render();
+    }
+
+    function copyPrompt(id) {
+      const el = document.getElementById(id);
+      navigator.clipboard?.writeText(el.value);
+    }
+
+    function speakSummary() {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(document.getElementById("ai-prompt-31").value);
+      u.lang = "fr-FR";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+
+    init();
+  </script>
 </body>
 </html>
