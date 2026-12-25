@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PodoRévision Strasbourg — Complet</title>
+  <title>PodoRévision Strasbourg — Cours, Flashcards, Quiz & Kahoot!</title>
   <style>
     :root{
       --bg:#0b1220;--panel:#111a2e;--card:#16223b;--txt:#e2e8f0;--mut:#94a3b8;
-      --line:#273859;--b13:#38bdf8;--b31:#a78bfa;--b45:#2dd4bf;--ok:#22c55e;--err:#ef4444;
+      --line:#273859;--b13:#38bdf8;--b31:#a78bfa;--b45:#2dd4bf;--kah:#f59e0b;--ok:#22c55e;--err:#ef4444;
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.48}
@@ -19,6 +19,7 @@
     button.a31{background:var(--b31);color:#14082b;border-color:var(--b31);font-weight:700}
     button.a45{background:var(--b45);color:#04211e;border-color:var(--b45);font-weight:700}
     button.act{background:#e2e8f0;color:#0b1220;border-color:#e2e8f0;font-weight:700}
+    button.kah{background:var(--kah);color:#1f1300;border-color:var(--kah);font-weight:700}
     main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:14px}
     .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
     .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
@@ -41,7 +42,9 @@
     .exp.err{border-color:var(--err);background:rgba(239,68,68,.12)}
     .mut{color:var(--mut);font-size:.9rem}
     .pill{padding:6px 10px;border-radius:999px;font-size:.84rem}
-    ul{margin:6px 0 0 18px;padding:0}
+    .flash{min-height:140px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+    .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;background:rgba(255,255,255,.08);color:var(--mut)}
+    .hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
   </style>
 </head>
 <body>
@@ -61,18 +64,17 @@
         <div class="row" id="bones"></div>
         <div class="row" style="margin-top:10px">
           <button id="m13-board" class="act" onclick="setM13('board')">Planches & Placement</button>
-          <button id="m13-cours" onclick="setM13('cours')">Cours UE 1.3 (complet)</button>
-          <button id="m13-quiz" onclick="setM13('quiz')">Quiz renouvelé (14 Q)</button>
+          <button id="m13-cours" onclick="setM13('cours')">Cours UE 1.3</button>
+          <button id="m13-flash" onclick="setM13('flash')">Flashcards</button>
+          <button id="m13-quiz" onclick="setM13('quiz')">Quiz renouvelé</button>
+          <button id="m13-kah" onclick="setM13('kah')">Kahoot! Chrono</button>
         </div>
       </div>
 
       <div id="v13-board" class="grid">
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:10px">
-            <div>
-              <strong id="btitle"></strong>
-              <div class="mut" id="bimgname"></div>
-            </div>
+            <div><strong id="btitle"></strong><div class="mut" id="bimgname"></div></div>
             <div class="row">
               <button id="calbtn" onclick="toggleCal()">Régler points</button>
               <button onclick="resetCoords()">Reset points</button>
@@ -107,80 +109,141 @@
       </div>
 
       <div id="v13-cours" class="card" style="display:none"><div class="list" id="c13"></div></div>
+      <div id="v13-flash" class="card" style="display:none"></div>
       <div id="v13-quiz" class="card" style="display:none"></div>
+      <div id="v13-kah" class="card" style="display:none"></div>
     </section>
 
     <!-- UE 3.1 -->
     <section id="s31" style="display:none;gap:14px">
       <div class="card">
         <div class="row">
-          <button id="m31-q" class="act" onclick="setM31('q')">Quiz renouvelé (12 Q)</button>
+          <button id="m31-q" class="act" onclick="setM31('q')">Quiz renouvelé</button>
+          <button id="m31-kah" onclick="setM31('kah')">Kahoot! Chrono</button>
+          <button id="m31-flash" onclick="setM31('flash')">Flashcards</button>
           <button id="m31-c" onclick="setM31('c')">Cours & 5 pièges</button>
         </div>
       </div>
       <div id="v31-q" class="card"></div>
+      <div id="v31-kah" class="card" style="display:none"></div>
+      <div id="v31-flash" class="card" style="display:none"></div>
       <div id="v31-c" class="card" style="display:none"><div class="list" id="c31"></div></div>
     </section>
 
     <!-- UE 4.5 -->
     <section id="s45" style="display:none;gap:14px">
-      <div class="card"><h3 style="margin-top:0">Cours & Fiches UE 4.5</h3><div class="list" id="c45"></div></div>
-      <div class="card"><h3 style="margin-top:0">Exercices Vrai / Faux expliqués (8 exos)</h3><div class="list" id="e45"></div></div>
+      <div class="card">
+        <div class="row">
+          <button id="m45-c" class="act" onclick="setM45('c')">Cours Ch. 1 à 9</button>
+          <button id="m45-flash" onclick="setM45('flash')">Flashcards</button>
+          <button id="m45-kah" onclick="setM45('kah')">Kahoot! Chrono</button>
+          <button id="m45-e" onclick="setM45('e')">Exercices Vrai / Faux</button>
+        </div>
+      </div>
+      <div id="v45-c" class="card"><div class="list" id="c45"></div></div>
+      <div id="v45-flash" class="card" style="display:none"></div>
+      <div id="v45-kah" class="card" style="display:none"></div>
+      <div id="v45-e" class="card" style="display:none"><div class="list" id="e45"></div></div>
     </section>
   </main>
 
   <script>
     const B = [
-      {k:'coxal_ext',n:'Coxal ext',t:'Os coxal — Face externe',img:'IMG_1270.jpeg',f:'Acétabulum (tendon réfléchi du droit fémoral), EIAS (sartorius, tenseur du fascia lata), EIAI (chef direct du droit fémoral), crête iliaque (fessiers), tubérosité ischiatique (ischio-jambiers).',pi:'Piège : ne pas confondre EIAS (en haut, sartorius) et EIAI (juste au-dessous, droit fémoral).',p:[[48,12,'Crête iliaque'],[76,27,'EIAS'],[74,39,'EIAI'],[52,54,'Acétabulum'],[38,80,'Tubérosité ischiatique']]},
-      {k:'coxal_int',n:'Coxal int',t:'Os coxal — Face interne',img:'IMG_1271.jpeg',f:'Fosse iliaque (muscle iliaque), surface auriculaire (articulation sacro-iliaque), ligne arquée (limite détroit supérieur), foramen obturé (membrane & muscles obturateurs).',pi:'Piège : la surface auriculaire est médiale/postérieure (sacrum), l’acétabulum est latéral.',p:[[44,26,'Fosse iliaque'],[72,36,'Surface auriculaire'],[52,52,'Ligne arquée'],[40,74,'Foramen obturé']]},
-      {k:'tibia_ant',n:'Tibia face',t:'Tibia droit — Vue de face',img:'IMG_1272.jpeg',f:'Tubérosité tibiale (tendon patellaire), patte d’oie en médial (sartorius, gracile, semi-tendineux), tibial antérieur (loge antérieure, dorsiflexion + inversion), malléole médiale.',pi:'Piège : la patte d’oie s’insère sur la face médiale proximale du tibia, pas en latéral.',p:[[50,24,'Tubérosité tibiale'],[34,30,'Patte d’oie'],[60,54,'Tibial antérieur'],[36,88,'Malléole médiale']]},
-      {k:'tibia_post',n:'Tibia post',t:'Tibia — Face postérieure',img:'IMG_1273.jpeg',f:'Ligne du soléaire (insertion proximale du soléaire), tibial postérieur, LFO (long fléchisseur des orteils, médial), LFH (long fléchisseur de l’hallux, latéral).',pi:'Piège : en distal postérieur, LFO est plus médial et LFH plus latéral.',p:[[50,30,'Ligne du soléaire'],[52,52,'Tibial postérieur'],[42,66,'LFO'],[62,68,'LFH']]},
-      {k:'femur_med',n:'Fémur méd',t:'Fémur — Face médiale',img:'IMG_1274.jpeg',f:'Tête fémorale (ligament de la tête), col, vaste médial (quadriceps), tubercule des adducteurs (faisceau ischio-condylien du grand adducteur).',pi:'Piège : le tubercule des adducteurs se situe au-dessus du condyle médial.',p:[[35,22,'Tête fémorale'],[52,54,'Vaste médial'],[46,82,'Tubercule des adducteurs']]},
-      {k:'femur_lat',n:'Fémur lat',t:'Fémur — Face latérale',img:'IMG_1275.jpeg',f:'Grand trochanter (fessiers & piriforme), vaste latéral, gastrocnémiens & plantaire sur la face postérieure des condyles.',pi:'Piège : le piriforme et le moyen/petit fessier ciblent le grand trochanter, pas le petit.',p:[[42,24,'Grand trochanter'],[54,55,'Vaste latéral'],[52,86,'Gastrocnémiens']]},
-      {k:'fibula',n:'Fibula',t:'Fibula — 3 faces',img:'IMG_1276.jpeg',f:'Face externe : long & court fibulaires. Face postérieure : soléaire / LFH. Face interne : LEO, LEH & 3e fibulaire. Distal : malléole latérale & ligaments collatéraux.',pi:'Piège : la fibula ne porte pas le quadriceps et ne participe pas directement au genou porteur.',p:[[30,48,'Long & court fibulaires'],[52,52,'Soléaire / LFH'],[74,56,'LEO, LEH & 3e fibulaire'],[52,88,'Malléole latérale']]}
+      {k:'coxal_ext',n:'Coxal ext',t:'Os coxal — Face externe',img:'IMG_1270.jpeg',f:'Acétabulum (tendon réfléchi du droit fémoral), EIAS (sartorius, tenseur du fascia lata), EIAI (chef direct du droit fémoral), crête iliaque, tubérosité ischiatique.',p:[[48,12,'Crête iliaque'],[76,27,'EIAS'],[74,39,'EIAI'],[52,54,'Acétabulum'],[38,80,'Tubérosité ischiatique']]},
+      {k:'coxal_int',n:'Coxal int',t:'Os coxal — Face interne',img:'IMG_1271.jpeg',f:'Fosse iliaque (muscle iliaque), surface auriculaire (articulation sacro-iliaque), ligne arquée, foramen obturé (membrane & muscles obturateurs).',p:[[44,26,'Fosse iliaque'],[72,36,'Surface auriculaire'],[52,52,'Ligne arquée'],[40,74,'Foramen obturé']]},
+      {k:'tibia_ant',n:'Tibia face',t:'Tibia droit — Vue de face',img:'IMG_1272.jpeg',f:'Tubérosité tibiale (tendon patellaire), patte d’oie en médial (SerGenT), tibial antérieur, malléole médiale. > 80 % de la charge.',p:[[50,24,'Tubérosité tibiale'],[34,30,'Patte d’oie'],[60,54,'Tibial antérieur'],[36,88,'Malléole médiale']]},
+      {k:'tibia_post',n:'Tibia post',t:'Tibia — Face postérieure',img:'IMG_1273.jpeg',f:'Ligne du soléaire (poplité au-dessus), tibial postérieur, LFO (médial), LFH (latéral).',p:[[50,30,'Ligne du soléaire'],[52,52,'Tibial postérieur'],[42,66,'LFO'],[62,68,'LFH']]},
+      {k:'femur_med',n:'Fémur méd',t:'Fémur — Face médiale',img:'IMG_1274.jpeg',f:'Tête fémorale (fovéa), vaste médial (sur lèvre médiale ligne âpre), tubercule des adducteurs. Angle cervico-diaphysaire ~125–130°.',p:[[35,22,'Tête fémorale'],[52,54,'Vaste médial'],[46,82,'Tubercule des adducteurs']]},
+      {k:'femur_lat',n:'Fémur lat',t:'Fémur — Face latérale',img:'IMG_1275.jpeg',f:'Grand trochanter (fessiers & piriforme), vaste latéral, gastrocnémiens & plantaire. Antéversion adulte ~10–15°.',p:[[42,24,'Grand trochanter'],[54,55,'Vaste latéral'],[52,86,'Gastrocnémiens']]},
+      {k:'fibula',n:'Fibula',t:'Fibula — 3 faces',img:'IMG_1276.jpeg',f:'6–17 % de charge. Externe : long & court fibulaires. Post : soléaire/LFH. Interne : LEO, LEH, 3e fibulaire. Nerf fibulaire commun au col.',p:[[30,48,'Long & court fibulaires'],[52,52,'Soléaire / LFH'],[74,56,'LEO, LEH & 3e fibulaire'],[52,88,'Malléole latérale']]}
+    ];
+
+    const COURS13 = [
+      ['Introduction — Plans & tissus','Position anatomique de référence. 3 plans : sagittal (flexion/extension), frontal (abduction/adduction), transversal (rotations). 4 tissus : épithélial, conjonctif, musculaire, nerveux. Dorsal au pied = face supérieure.'],
+      ['Fémur — Angles & clinique','~45 cm, > 20 muscles. Angle cervico-diaphysaire ~125–130° (coxa vara/valga). Antéversion adulte ~10–15° (excès = pieds en dedans). Triangle de Ward = zone fragile. Épiphyse distale : apparaît 1re, fusionne dernière (~70 % croissance).'],
+      ['Tibia — Charge & repères','2e os le plus long, > 80 % du poids. Patte d’oie : Sartorius, Gracile, Semi-tendineux (SerGenT). Ligne du soléaire (poplité au-dessus). Malléole médiale plus haute et plus antérieure que la latérale.'],
+      ['Fibula — Exception & nerfs','6–17 % du poids, 9 muscles. Nerf fibulaire commun contourne le col (risque steppage). LCL : ATFL first (entorse inversion). Exception : épiphyse distale apparaît 1re et fusionne 1re.'],
+      ['Calcanéus — Talon & bioméca','~7–8 cm, ~50 % du poids (3+1 surfaces). Orientation : tubérosité arrière, surfaces haut, sustentaculum dedans. Angle de Böhler normal ~20–40° (diminué en fracture). Enfant : maladie de Sever (8–14 ans).']
+    ];
+
+    const FLASH13 = [
+      ['SerGenT (patte d’oie)','Sartorius, Gracile, Semi-tendineux (face médiale proximale du tibia).'],
+      ['ATFL first','Faisceau talo-fibulaire antérieur : le plus souvent lésé lors d’une entorse latérale.'],
+      ['Angle de Böhler normal','~20–40° (diminue en cas de fracture thalamique du calcanéus).'],
+      ['Nerf fibulaire commun','Contourne le col de la fibula → compression = pied tombant / steppage.'],
+      ['Triangle de Ward','Zone pauvre en travées du col fémoral (point faible en ostéoporose).'],
+      ['Maladie de Sever','Apophysite calcanéenne de l’enfant sportif (8–14 ans), diagnostic clinique.']
     ];
 
     const Q13 = [
-      ['13_1','Quel repère s’articule avec le sacrum sur la face interne de l’os coxal ?',['Surface auriculaire','Acétabulum','EIAS'],0,'La surface auriculaire forme l’articulation sacro-iliaque. L’acétabulum est latéral (hanche).'],
-      ['13_2','Quel tendon du droit fémoral passe au-dessus de l’acétabulum ?',['Tendon réfléchi','Tendon calcanéen','Tendon patellaire'],0,'Deux chefs : direct (EIAI) et réfléchi (gouttière supra-acétabulaire).'],
-      ['13_3','Quel repère marque l’insertion du soléaire en arrière du tibia ?',['Ligne du soléaire','Tubérosité tibiale','Malléole latérale'],0,'La ligne du soléaire traverse obliquement la face postérieure du tibia.'],
+      ['13_1','Quel repère s’articule avec le sacrum sur la face interne de l’os coxal ?',['Surface auriculaire','Acétabulum','EIAS'],0,'La surface auriculaire forme l’articulation sacro-iliaque.'],
+      ['13_2','Quel tendon du droit fémoral passe au-dessus de l’acétabulum ?',['Tendon réfléchi','Tendon calcanéen','Tendon patellaire'],0,'Deux chefs : direct (EIAI) et réfléchi (supra-acétabulaire).'],
+      ['13_3','Quel repère marque l’insertion du soléaire en arrière du tibia ?',['Ligne du soléaire','Tubérosité tibiale','Malléole latérale'],0,'Ligne oblique postérieure ; au-dessus s’insère le poplité.'],
       ['13_4','Quel muscle recouvre la face médiale du fémur ?',['Vaste médial','Tibial postérieur','Long fibulaire'],0,'Le vaste médial appartient au quadriceps fémoral.'],
-      ['13_5','Quels muscles longent la face externe de la fibula ?',['Long et court fibulaires','Gastrocnémiens','Sartorius et gracile'],0,'Loge latérale de jambe : long et court fibulaires (éversion/flexion plantaire).'],
-      ['13_6','Quel relief proximal reçoit les fessiers et le piriforme sur le fémur ?',['Grand trochanter','Malléole médiale','Tubercule des adducteurs'],0,'Le grand trochanter reçoit notamment le piriforme et les fessiers.'],
-      ['13_7','Quels 3 muscles forment la patte d’oie sur le tibia ?',['Sartorius, gracile, semi-tendineux','Long fibulaire, soléaire, LFH','Droit fémoral, vaste latéral, poplité'],0,'Mnémo : "SGT" (Sartorius, Gracile, semi-Tendineux) en face médiale proximale.'],
-      ['13_8','Quel muscle s’insère dans la fosse iliaque (face interne du coxal) ?',['Muscle iliaque','Grand glutéal','Tibial antérieur'],0,'L’iliaque + le psoas forment l’ilio-psoas (fléchisseur de hanche).'],
-      ['13_9','Quel muscle est en médial de la face postérieure du tibia en distal ?',['Long fléchisseur des orteils (LFO)','Long fibulaire','Troisième fibulaire'],0,'LFO est médial, LFH est latéral en distal postérieur.'],
-      ['13_10','Quelle structure ferme en grande partie le foramen obturé ?',['Membrane obturatrice','Labrum acétabulaire','Ligne arquée'],0,'La membrane obturatrice laisse un petit canal obturé pour le paquet vasculo-nerveux.'],
-      ['13_11','Sur quel repère s’insère le chef direct du droit fémoral ?',['EIAI','Crête iliaque','Malléole médiale'],0,'Épine iliaque antéro-inférieure (EIAI) pour le chef direct.'],
-      ['13_12','Quel muscle de la loge antérieure est associé à la fibula (face interne) ?',['LEO, LEH & 3e fibulaire','Gastrocnémiens','Semi-membraneux'],0,'Long extenseur des orteils, long extenseur de l’hallux et 3e fibulaire.'],
-      ['13_13','Quel repère sépare la grande et la petite fosse iliaque en dedans ?',['Ligne arquée','Tubérosité ischiatique','Épicondyle latéral'],0,'La ligne arquée participe à la limite du détroit supérieur.'],
-      ['13_14','Où s’insèrent les gastrocnémiens et le plantaire au niveau du fémur ?',['Condyles fémoraux (postérieur)','Petit trochanter','Col chirurgical'],0,'Ils franchissent le genou en arrière et participent à la flexion plantaire.']
+      ['13_5','Quels muscles longent la face externe de la fibula ?',['Long et court fibulaires','Gastrocnémiens','Sartorius et gracile'],0,'Loge latérale : éverseurs et fléchisseurs plantaires.'],
+      ['13_6','Quel relief proximal reçoit les fessiers et le piriforme sur le fémur ?',['Grand trochanter','Malléole médiale','Tubercule des adducteurs'],0,'Le grand trochanter reçoit les pelvi-trochantériens.'],
+      ['13_7','Moyen mnémotechnique de la patte d’oie ?',['SerGenT','ATFL','Böhler'],0,'Sartorius, Gracile, Semi-tendineux.'],
+      ['13_8','Quel pourcentage du poids passe par le tibia ?',['> 80 %','~10 %','~30 %'],0,'Le tibia porte l’essentiel de la charge (> 80 %).'],
+      ['13_9','Angle cervico-diaphysaire normal chez l’adulte ?',['~125–130°','~90°','~165°'],0,'En dessous : coxa vara ; au-dessus : coxa valga.'],
+      ['13_10','Exception d’ossification de la fibula ?',['Épiphyse distale apparaît et fusionne en 1er','Aucune épiphyse','Fusionne à 40 ans'],0,'Contrairement à la règle générale, la distale fusionne la 1re.'],
+      ['13_11','Angle de Böhler dans une fracture thalamique ?',['Diminué','Augmenté','Inchangé'],0,'Normal ~20–40°, il chute lors de l’enfoncement.'],
+      ['13_12','Au pied, « dorsal » désigne :',['La face supérieure','La face postérieure','La plante'],0,'Dorsal = dos du pied ; palmaire/plantaire = face inférieure.']
+    ];
+
+    const COURS31 = [
+      ['Cadre & histoire','Article L4322-1 CSP. Papyrus d’Ebers (-1600). Laforest (1781, Invalides). Loi du 30 avril 1946 : Diplôme d’État. 2002 : suppression temporaire de l’Ordre. 2004 : loi créant l’ONPP.'],
+      ['Clé POD & diabète','Prérequis clé POD : autoclave de classe B + formation. Grade 2 : 5 séances/an (POD 1.19). Grade 3 : 8 séances/an (POD 1.19). Actes unguéaux : absence d’effusion de sang.'],
+      ['Fonctionnement humain','Déficience = atteinte organique. Rééducation = récupérer/maintenir la fonction. Réadaptation fonctionnelle = adaptation quand la fonction est altérée et suppléée. Réinsertion = volet social/pro.'],
+      ['Démarche clinique & DMP','Recueil → analyse → objectifs → actes → évaluation → réajustement. DMP = continuité et partage d’infos. Exercice libéral exclusif majoritaire (~96,8 % en 2019).']
+    ];
+
+    const FLASH31 = [
+      ['Clé POD (prérequis)','Autoclave de classe B (pas le podoscope).'],
+      ['Diabète grade 3','8 séances / an (grade 2 = 5 séances / an).'],
+      ['Ordre 2002','Suppression temporaire de l’Ordre (loi du 4 mars 2002).'],
+      ['Réadaptation fonctionnelle','Adaptation quand la fonction antérieure est altérée et suppléée.'],
+      ['DMP','Continuité et partage d’informations médicales.'],
+      ['Loi du 30 avril 1946','Texte fondateur instaurant le Diplôme d’État.']
     ];
 
     const Q31 = [
-      ['31_1','Prérequis matériel de la clé POD ?',['Autoclave de classe B','Podoscope connecté','Scanner plantaire'],0,'Piège (tu avais mis podoscope) : la clé POD exige un autoclave de classe B.'],
-      ['31_2','Suivi annuel diabète grade 3 ?',['8 séances / an','5 séances / an','2 séances / an'],0,'Piège (tu avais mis 5) : grade 3 = jusqu’à 8 séances/an.'],
-      ['31_3','Événement de l’Ordre en 2002 ?',['Suppression temporaire','Convention HAS','Création DMP'],0,'Piège (tu avais mis convention HAS) : suppression temporaire en 2002.'],
-      ['31_4','Fonction altérée et suppléée ?',['Réadaptation fonctionnelle','Déficience organique','Cotation NGAP'],0,'Piège (tu avais mis déficience) : adaptation/compensation = réadaptation fonctionnelle.'],
-      ['31_5','Rôle direct du DMP ?',['Continuité & partage d’infos','Cotations diabétiques','Stérilisation'],0,'Piège (tu avais mis cotations) : le DMP sert à la continuité et au partage d’infos.'],
-      ['31_6','Limite sur les actes unguéaux ?',['Absence d’effusion de sang','Anesthésie locale','Prescription radio'],0,'Soin de pédicurie sans effusion de sang provoquée.'],
-      ['31_7','Texte instaurant le DE en 1946 ?',['Loi du 30 avril 1946','Décret de 2002','Charte HAS'],0,'Fondement historique du Diplôme d’État en France.'],
-      ['31_8','Couple d’évaluation à risque ?',['Facteurs de risque & bénéfice','Prix & durée','Couleur & taille'],0,'Toujours mettre en balance terrain à risque et bénéfice.'],
-      ['31_9','Auteur de L’Art de soigner les pieds (XVIIIe s.) ?',['Laforest','Paré','Vésale'],0,'Jean-Louis Laforest, cours aux Invalides.'],
-      ['31_10','Mode d’exercice majoritaire (2019) ?',['Activité libérale exclusive','Hospitalier exclusif','Mixte obligatoire'],0,'La majorité des pédicures-podologues exercent en libéral exclusif.'],
-      ['31_11','Grade diabétique avec risque de plaie/amputation antérieure ?',['Grade 3','Grade 1','Grade 0'],0,'Le grade 3 correspond au risque podologique maximal.'],
-      ['31_12','Outil clé de coordination pluriprofessionnelle ?',['DMP','Autoclave classe B','Tourne-vis'],0,'Le DMP facilite le suivi partagé entre médecins, IDE et podologues.']
+      ['31_1','Prérequis matériel de la clé POD ?',['Autoclave de classe B','Podoscope connecté','Scanner plantaire'],0,'Piège : la clé POD exige un autoclave de classe B.'],
+      ['31_2','Suivi annuel diabète grade 3 ?',['8 séances / an','5 séances / an','2 séances / an'],0,'Grade 3 = 8 séances/an (grade 2 = 5 séances/an).'],
+      ['31_3','Événement de l’Ordre en 2002 ?',['Suppression temporaire','Convention HAS','Création DMP'],0,'Loi du 4 mars 2002 : suppression temporaire.'],
+      ['31_4','Fonction altérée et suppléée ?',['Réadaptation fonctionnelle','Déficience organique','Cotation NGAP'],0,'Adaptation/compensation = réadaptation fonctionnelle.'],
+      ['31_5','Rôle direct du DMP ?',['Continuité & partage d’infos','Cotations diabétiques','Stérilisation'],0,'Partage sécurisé des informations de santé.'],
+      ['31_6','Limite sur les actes unguéaux ?',['Absence d’effusion de sang','Anesthésie locale','Prescription radio'],0,'Article 2 : hors effusion de sang.'],
+      ['31_7','Loi instaurant le DE en France ?',['30 avril 1946','9 août 2004','4 mars 2002'],0,'Texte fondateur de la profession.'],
+      ['31_8','Loi recréant l’Ordre après 2002 ?',['9 août 2004','30 avril 1946','19 juin 1985'],0,'L’ONPP est recréé en 2004.'],
+      ['31_9','Auteur de L’Art de soigner les pieds (1781) ?',['Laforest','Paré','Vésale'],0,'Élève de Rousselot, cours aux Invalides.'],
+      ['31_10','Mode d’exercice majoritaire (2019) ?',['Libéral exclusif','Salarié exclusif','Hospitalier'],0,'~96,8 % en activité libérale exclusive.']
+    ];
+
+    const COURS45 = [
+      ['Ch. 1 — Stérilisation','Prédésinfection → nettoyage (manuel/ultrasons) → rinçage → séchage → emballage → autoclave (chaleur humide, vapeur sous pression, 134°C). Poupinel = chaleur sèche.'],
+      ['Ch. 2 — Instruments','Kit standard (péan, pince à ongle, manches bistouri/gouge, gouge mousse, fraise). Kit pansement (ciseaux, spatule). Kit individuel (burin de Manet, pinces peaux/épiler). Acier inox > 10,5 % chrome.'],
+      ['Ch. 3 — Sécurité','Soin du plus sain au plus souillé. Jamais vers ses doigts ni proximal → distal. Haut → bas en plantaire. Changer la lame après suffusion.'],
+      ['Ch. 4 & 5 — Poste & soin','Champs non stériles, ouverture kit standard, lames UU. Interrogatoire → mise en place → geste → physiopathologie → conseils → dossier → stérilisation.'],
+      ['Ch. 6 & 7 — Sortie & déchets','Détergent surfaces, récup’lames (OPCT) pour bistouri/gouges/burins, DASRI (liquides corporels compactés dans gant), poubelle noire (non contaminés).'],
+      ['Ch. 8 & 9 — Rotatifs & physio','Micro-moteur ~40 000 tr/min ; turbine jusqu’à 310 000 tr/min. Physio : thermothérapie (chaud/froid), ionophorèse (hyperhidrose, CI pacemaker/grossesse), TENS, ultrasons, hydrothérapie.']
+    ];
+
+    const FLASH45 = [
+      ['Autoclave (chaleur humide)','Température de référence citée : 134°C (vapeur saturée sous pression).'],
+      ['Turbine vs micro-moteur','Turbine : jusqu’à 310 000 tr/min (énucléation, spray). Micro-moteur : ~40 000 tr/min.'],
+      ['Récup’lames (OPCT)','Lames de bistouri, gouges, burins, seringues (phlyctène).'],
+      ['DASRI','Déchets contaminés par liquides corporels (compactés dans un gant).'],
+      ['Ionophorèse — CI','Pacemaker, grossesse (prudence orthèses). Effet symptomatique.'],
+      ['Sens du soin','Du plus sain au plus souillé ; jamais vers ses doigts.']
     ];
 
     const E45 = [
-      ['Avant un soin à risque, on vérifie l’anamnèse et l’état cutané.','Vrai','Indispensable pour adapter l’instrumentation.'],
-      ['Un sachet humide ou déchiré reste utilisable.','Faux','La barrière stérile est compromise : il faut reconditionner.'],
-      ['Les consignes post-soin doivent être comprises par le patient.','Vrai','Garantit la prévention et la détection précoce.'],
-      ['Le tri des déchets (DASRI) se fait après le soin dans un collecteur dédié.','Vrai','Sécurise l’équipe et évite les AES.'],
-      ['On peut mélanger instruments souillés et stériles dans la même boîte.','Faux','Les circuits sale et propre doivent rester strictement séparés.'],
-      ['Chez un patient diabétique neuropathique, la douleur est toujours un signal d’alarme fiable.','Faux','La neuropathie peut masquer la douleur : l’inspection visuelle est capitale.'],
-      ['La traçabilité du cycle d’autoclave fait partie de la démarche qualité.','Vrai','Permet de prouver la conformité en cas de contrôle.'],
-      ['En cas de signe d’infection aiguë ou d’ischémie critique, on oriente vers le médecin.','Vrai','La réorientation médicale fait partie de la sécurité du patient.']
+      ['Avant un soin à risque, on vérifie l’anamnèse et l’état cutané.','Vrai','Adapte l’instrumentation et la sécurité.'],
+      ['Le poupinel correspond à une stérilisation par chaleur humide.','Faux','Le poupinel = chaleur sèche ; l’autoclave = chaleur humide.'],
+      ['On retire les lames dans le récup’lames (OPCT) en fin de soin.','Vrai','Évite les AES lors du nettoyage/stérilisation.'],
+      ['Les déchets contaminés par liquides corporels vont dans la poubelle noire.','Faux','Ils vont dans les DASRI (souvent compactés dans un gant).'],
+      ['La turbine peut atteindre jusqu’à 310 000 tours/min.','Vrai','Utilisée pour l’énucléation avec spray.'],
+      ['L’ionophorèse est indiquée chez un patient porteur de pacemaker.','Faux','Le pacemaker est une contre-indication.']
     ];
 
     let bi=0, sub='rev', pin=0, cal=false, chip=null, put={}, chk={}, coords={};
@@ -193,7 +256,7 @@
       });
     }
     function setM13(m){
-      ['board','cours','quiz'].forEach(k=>{
+      ['board','cours','flash','quiz','kah'].forEach(k=>{
         document.getElementById('v13-'+k).style.display=k===m?(k==='board'?'grid':'block'):'none';
         document.getElementById('m13-'+k).className=k===m?'act':'';
       });
@@ -208,10 +271,16 @@
       draw13();
     }
     function setM31(m){
-      document.getElementById('v31-q').style.display=m==='q'?'block':'none';
-      document.getElementById('v31-c').style.display=m==='c'?'block':'none';
-      document.getElementById('m31-q').className=m==='q'?'act':'';
-      document.getElementById('m31-c').className=m==='c'?'act':'';
+      ['q','kah','flash','c'].forEach(k=>{
+        document.getElementById('v31-'+k).style.display=k===m?'block':'none';
+        document.getElementById('m31-'+k).className=k===m?'act':'';
+      });
+    }
+    function setM45(m){
+      ['c','flash','kah','e'].forEach(k=>{
+        document.getElementById('v45-'+k).style.display=k===m?'block':'none';
+        document.getElementById('m45-'+k).className=k===m?'act':'';
+      });
     }
     function toggleCal(){ cal=!cal; document.getElementById('calbtn').textContent=cal?'OK réglage':'Régler points'; }
     function clickStage(e){
@@ -227,7 +296,7 @@
       document.querySelectorAll('#bones button').forEach((btn,i)=>btn.className=i===bi?'act':'');
       document.getElementById('btitle').textContent=b.t;
       document.getElementById('bimgname').textContent='Fichier : '+b.img;
-      document.getElementById('fiche13').innerHTML='<strong>Fiche :</strong> '+b.f+'<div class="mut" style="margin-top:6px">'+b.pi+'</div>';
+      document.getElementById('fiche13').innerHTML='<strong>Fiche :</strong> '+b.f;
       const img=document.getElementById('bimg'), err=document.getElementById('imgerr');
       err.textContent='';
       img.onerror=()=>{ err.textContent='Image non chargée : vérifie '+b.img+' à la racine du dépôt.'; };
@@ -265,6 +334,19 @@
     function checkTap(){ let ok=0; B[bi].p.forEach(([, ,n],i)=>{ if(put[i]===n){chk[i]='ok';ok++;}else chk[i]='err'; }); document.getElementById('tapres').textContent=ok+'/'+B[bi].p.length; draw13(); }
     function clearTap(){ put={}; chk={}; chip=null; document.getElementById('tapres').textContent=''; draw13(); }
 
+    function makeFlash(elId,cards){
+      let idx=0, flip=false, deck=[...cards];
+      function draw(){
+        const [q,a]=deck[idx];
+        const el=document.getElementById(elId);
+        el.innerHTML='<div class="hud"><span class="mut">Carte '+(idx+1)+'/'+deck.length+' • Cliquer pour retourner</span><div class="row"><button id="'+elId+'_sh">Mélanger</button><button id="'+elId+'_nx">Suivante</button></div></div><div class="flash" id="'+elId+'_c"><span class="tag">'+(flip?'VERSO':'RECTO')+'</span><h3 style="margin:0">'+(flip?a:q)+'</h3></div>';
+        document.getElementById(elId+'_c').onclick=()=>{ flip=!flip; draw(); };
+        document.getElementById(elId+'_nx').onclick=()=>{ flip=false; idx=(idx+1)%deck.length; draw(); };
+        document.getElementById(elId+'_sh').onclick=()=>{ deck=[...cards].sort(()=>Math.random()-.5); idx=0; flip=false; draw(); };
+      }
+      draw();
+    }
+
     function makeQuiz(elId,bank,storeKey,batchSize=6){
       let order=[],idx=0,score=0;
       function seenSet(){ try{return new Set(JSON.parse(localStorage.getItem(storeKey)||'[]'));}catch{return new Set();} }
@@ -272,14 +354,13 @@
       function start(){
         const s=seenSet();
         const sh=[...bank].sort(()=>Math.random()-.5);
-        const pool=[...sh.filter(x=>!s.has(x[0])),...sh.filter(x=>s.has(x[0]))];
-        order=pool.slice(0,batchSize);
+        order=[...sh.filter(x=>!s.has(x[0])),...sh.filter(x=>s.has(x[0]))].slice(0,batchSize);
         idx=0; score=0; render();
       }
       function render(){
         const [id,q,opts,ans,why]=order[idx];
         const el=document.getElementById(elId);
-        el.innerHTML='<div class="row" style="justify-content:space-between"><span class="mut">Q '+(idx+1)+'/'+order.length+' • Score '+score+' • Banque '+bank.length+' Q</span><button id="'+elId+'_rst">Reset historique</button></div><h3>'+q+'</h3><div id="'+elId+'_o"></div><div id="'+elId+'_e" class="exp" style="display:none"></div><div class="row" style="margin-top:12px"><button id="'+elId+'_n" disabled>Suivante</button></div>';
+        el.innerHTML='<div class="hud"><span class="mut">Q '+(idx+1)+'/'+order.length+' • Score '+score+' • Banque '+bank.length+' Q</span><button id="'+elId+'_rst">Reset historique</button></div><h3>'+q+'</h3><div id="'+elId+'_o"></div><div id="'+elId+'_e" class="exp" style="display:none"></div><div class="row" style="margin-top:12px"><button id="'+elId+'_n" disabled>Suivante</button></div>';
         document.getElementById(elId+'_rst').onclick=()=>{ try{localStorage.removeItem(storeKey);}catch{} start(); };
         const oWrap=document.getElementById(elId+'_o');
         opts.forEach((o,i)=>{
@@ -300,26 +381,55 @@
       start();
     }
 
+    function makeKahoot(elId,bank){
+      let deck=[],idx=0,pts=0,streak=0,timer=null,left=15,locked=false;
+      function start(){
+        clearInterval(timer);
+        deck=[...bank].sort(()=>Math.random()-.5).slice(0,6);
+        idx=0; pts=0; streak=0; nextQ();
+      }
+      function nextQ(){
+        clearInterval(timer); locked=false; left=15;
+        const [,q,opts,ans,why]=deck[idx];
+        const el=document.getElementById(elId);
+        el.innerHTML='<div class="hud"><span class="mut">Kahoot! '+(idx+1)+'/'+deck.length+' • Points '+pts+' • Série '+streak+'</span><span class="tag" id="'+elId+'_t">15s</span></div><h3>'+q+'</h3><div id="'+elId+'_o"></div><div id="'+elId+'_e" class="exp" style="display:none"></div><div class="row" style="margin-top:12px"><button class="kah" id="'+elId+'_go">'+(idx===deck.length-1?'Rejouer':'Question suivante')+'</button></div>';
+        const go=document.getElementById(elId+'_go'); go.style.display='none';
+        go.onclick=()=>{ if(idx<deck.length-1){idx++;nextQ();}else start(); };
+        const oWrap=document.getElementById(elId+'_o');
+        opts.forEach((o,i)=>{
+          const btn=document.createElement('button'); btn.className='opt'; btn.textContent=o;
+          btn.onclick=()=>answer(i===ans,opts[ans],why,btn,oWrap,go);
+          oWrap.appendChild(btn);
+        });
+        timer=setInterval(()=>{
+          left--; const t=document.getElementById(elId+'_t'); if(t)t.textContent=left+'s';
+          if(left<=0){ clearInterval(timer); answer(false,opts[ans],why,null,oWrap,go); }
+        },1000);
+      }
+      function answer(ok,correct,why,btn,oWrap,go){
+        if(locked)return; locked=true; clearInterval(timer);
+        if(ok){ streak++; pts+=500+left*30; } else streak=0;
+        [...oWrap.children].forEach(b=>{ if(b.textContent===correct)b.classList.add('ok'); else if(b===btn)b.classList.add('err'); b.disabled=true; });
+        const exp=document.getElementById(elId+'_e'); exp.style.display='block'; exp.className='exp '+(ok?'ok':'err');
+        exp.innerHTML='<strong>'+(ok?'Bravo !':'Temps écoulé / Raté')+' — '+correct+'</strong><div style="margin-top:4px">'+why+'</div>';
+        go.style.display='inline-block';
+      }
+      start();
+    }
+
     const bonesBar=document.getElementById('bones');
     B.forEach((b,i)=>{ const btn=document.createElement('button'); btn.textContent=b.n; btn.onclick=()=>{ bi=i; pin=0; put={}; chk={}; draw13(); }; bonesBar.appendChild(btn); });
 
     const c13=document.getElementById('c13');
-    B.forEach(b=>{ const d=document.createElement('div'); d.className='fiche f13'; d.innerHTML='<strong>'+b.t+'</strong><div class="mut" style="margin-top:4px">'+b.f+'</div><div class="mut" style="margin-top:4px">'+b.pi+'</div>'; c13.appendChild(d); });
+    B.forEach(b=>{ const d=document.createElement('div'); d.className='fiche f13'; d.innerHTML='<strong>'+b.t+'</strong><div class="mut">'+b.f+'</div>'; c13.appendChild(d); });
+    COURS13.forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche f13'; d.innerHTML='<strong>'+t+'</strong><div class="mut">'+f+'</div>'; c13.appendChild(d); });
 
     const c31=document.getElementById('c31');
-    [
-      ['5 pièges à corriger (dernier quiz 5/10)',['Clé POD = autoclave de classe B (pas podoscope)','Diabète grade 3 = 8 séances/an (pas 5)','Ordre 2002 = suppression temporaire (pas convention HAS)','Fonction altérée = réadaptation fonctionnelle (pas déficience)','DMP = continuité & partage d’infos (pas cotations)']],
-      ['Histoire & cadre réglementaire',['Laforest (XVIIIe s.) : L’Art de soigner les pieds','Loi du 30 avril 1946 : Diplôme d’État','Exercice libéral majoritaire en France']],
-      ['Démarche clinique & limites',['Balance bénéfice / facteurs de risque avant tout geste','Actes unguéaux : absence d’effusion de sang']]
-    ].forEach(([t,arr])=>{ const d=document.createElement('div'); d.className='fiche f31'; d.innerHTML='<strong>'+t+'</strong><ul>'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; c31.appendChild(d); });
+    [['5 pièges à corriger (dernier quiz 5/10)','Clé POD = autoclave classe B • Grade 3 = 8 séances/an • Ordre 2002 = suppression temporaire • Fonction altérée = réadaptation fonctionnelle • DMP = continuité & partage']].concat(COURS31)
+      .forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche f31'; d.innerHTML='<strong>'+t+'</strong><div class="mut">'+f+'</div>'; c31.appendChild(d); });
 
     const c45=document.getElementById('c45');
-    [
-      ['Hygiène, circuits & stérilisation','Séparation stricte zones sale/propre, sachets intacts et secs, traçabilité des cycles d’autoclave.'],
-      ['Anamnèse & examen du terrain','Diabète, neuropathie, AOMI, anticoagulants, état cutané et unguéal avant de choisir l’instrumentation.'],
-      ['Traçabilité & éducation thérapeutique','Noter l’acte, les incidents, le suivi prévu et vérifier la bonne compréhension des consignes.'],
-      ['Sécurité & réorientation médicale','Détecter les signes d’alerte (infection aiguë, ischémie, plaie profonde) et orienter sans tarder.']
-    ].forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche'; d.innerHTML='<strong>'+t+'</strong><div class="mut" style="margin-top:4px">'+f+'</div>'; c45.appendChild(d); });
+    COURS45.forEach(([t,f])=>{ const d=document.createElement('div'); d.className='fiche'; d.innerHTML='<strong>'+t+'</strong><div class="mut">'+f+'</div>'; c45.appendChild(d); });
 
     const e45=document.getElementById('e45');
     E45.forEach(([q,a,w])=>{
@@ -330,9 +440,19 @@
       e45.appendChild(d);
     });
 
+    const Q45 = E45.map(([q,a,w],i)=>['45_'+i,q,['Vrai','Faux'],a==='Vrai'?0:1,w]);
+
     draw13();
-    makeQuiz('v13-quiz',Q13,'podo_s13_v2',6);
-    makeQuiz('v31-q',Q31,'podo_s31_v2',6);
+    makeFlash('v13-flash',FLASH13);
+    makeQuiz('v13-quiz',Q13,'podo_13_v3',6);
+    makeKahoot('v13-kah',Q13);
+
+    makeQuiz('v31-q',Q31,'podo_31_v3',6);
+    makeKahoot('v31-kah',Q31);
+    makeFlash('v31-flash',FLASH31);
+
+    makeFlash('v45-flash',FLASH45);
+    makeKahoot('v45-kah',Q45);
   </script>
 </body>
 </html>
